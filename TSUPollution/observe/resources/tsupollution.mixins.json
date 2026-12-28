@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "su.tactics.tsupollution.observe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "su.tactics.tsupollution.observe.mixin.Integrations",
+  "mixins": ["Furnace"],
+  "injectors": {"defaultRequire": 1}
+}
