@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="tsugeology"
+version="0.8.0"
+displayName="TSUGeology"
+authors="TSU"
+description="Finite deposits in new chunks, field sampling and a pilot resource map for existing TSUGeology worlds."
+[[dependencies.tsugeology]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+side="BOTH"
+[[dependencies.tsugeology]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"

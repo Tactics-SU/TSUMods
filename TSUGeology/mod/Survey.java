@@ -1,0 +1,78 @@
+package tsu.geology.mod;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.network.PacketDistributor;
+import tsu.geology.*;
+import static tsu.geology.mod.Probe.*;
+
+/** Server thread. One pending sample per operator, with a round-robin budget per server. */
+final class Survey {
+    private final Set<ServerPlayer> active=Collections.newSetFromMap(new WeakHashMap<>());
+    private final ArrayDeque<Job> jobs=new ArrayDeque<>();
+    void clear(){active.clear();jobs.clear();}
+    int toggle(ServerPlayer p){
+        boolean on=active.add(p);if(!on)active.remove(p);
+        jobs.removeIf(j->j.player==p);
+        PacketDistributor.sendToPlayer(p,Probe.toggle(on));
+        p.sendSystemMessage(Component.literal("Геология: диагностика "+(on?"включена · ПКМ молотком в обычном мире":"выключена")));
+        return 1;
+    }
+    Job begin(Player player,BlockPos pos,Map<String,Block[]> ores,WorldPlan plan){
+        if(!(player instanceof ServerPlayer p)||!active.contains(p)||p.level().dimension()!=Level.OVERWORLD||plan==null)return null;
+        if(ores.size()>250||ores.keySet().stream().anyMatch(s->s.length()>64))return null;
+        jobs.removeIf(j->j.player==p);
+        var j=new Job(p,pos,ores,plan);jobs.add(j);return j;
+    }
+    void tick(){
+        int turns=Math.min(4,jobs.size());
+        for(int i=0;i<turns;i++){
+            var j=jobs.remove();var p=j.player;
+            if(p.isRemoved()||p.level().dimension()!=Level.OVERWORLD||!active.contains(p))continue;
+            if(j.advance(64))PacketDistributor.sendToPlayer(p,j.probe);else jobs.add(j);
+        }
+    }
+    static final class Job {
+        final ServerPlayer player;final Probe probe;
+        final Map<Block,Integer> palette=new IdentityHashMap<>();
+        final List<Region.Deposit> deposits;int cursor;
+        Job(ServerPlayer p,BlockPos b,Map<String,Block[]> ores,WorldPlan plan){
+            player=p;probe=new Probe(true,b.getX(),b.getY(),b.getZ(),List.copyOf(ores.keySet()),new byte[SIZE],new byte[SIZE]);
+            int code=ORE;for(var pair:ores.values()){for(var block:pair)palette.put(block,code);code++;}
+            int pad=WorldPlan.MAX_SIDE/2+8;
+            deposits=plan.query(probe.x()-pad,probe.z()-pad,probe.x()+pad+1,probe.z()+pad+1);
+        }
+        void record(BlockPos b,BlockState s){
+            Integer ore=palette.get(s.getBlock());
+            int code=ore!=null?ore:s.isAir()?AIR:!s.getFluidState().isEmpty()?FLUID:
+                s.is(BlockTags.DIRT)||s.is(BlockTags.SAND)?SOIL:s.is(BlockTags.STONE_ORE_REPLACEABLES)||s.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)?STONE:OTHER;
+            probe.cells()[index(b.getX()-probe.x(),b.getY()-probe.y(),b.getZ()-probe.z())]=(byte)code;
+        }
+        boolean advance(int budget){
+            var level=player.serverLevel();var at=new BlockPos.MutableBlockPos();
+            for(;cursor<AREA&&budget-->0;cursor++){
+                int dx=cursor%17-8,dz=cursor/17-8,x=probe.x()+dx,z=probe.z()+dz;
+                var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);if(chunk==null)continue;
+                for(int dy=-DOWN;dy< -8;dy++){
+                    at.set(x,probe.y()+dy,z);if(!level.isOutsideBuildHeight(at))record(at,chunk.getBlockState(at));
+                }
+                int surface=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
+                var column=new Geology.Column(){public int surface(){return surface;}public int floor(){return level.getMinBuildHeight();}public boolean replaceable(int y){return true;}};
+                for(var d:deposits){
+                    var geo=new Geology(d.family().profile(d.seed()),Starter.is(d));
+                    var body=geo.body(x-d.x(),z-d.z(),column);
+                    for(int dy=-DOWN;dy<=8;dy++)if(body.contains(probe.y()+dy))probe.model()[index(dx,dy,dz)]=1;
+                }
+            }
+            return cursor==AREA;
+        }
+    }
+}
