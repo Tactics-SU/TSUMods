@@ -1,0 +1,50 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LicenseRef-MITNC-1.0"
+showAsResourcePack = false
+
+[[mods]]
+modId = "tsuclaimsmap"
+version = "0.2.1"
+displayName = "TSU Claims Map"
+authors = "TSU (Tactics Su Universe)"
+description = "Read-only FTB Chunks claim contours and public display names for squaremap on dedicated servers."
+displayTest = "IGNORE_ALL_VERSION"
+
+[[mixins]]
+config = "tsuclaimsmap.mixins.json"
+
+[[dependencies.tsuclaimsmap]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.tsuclaimsmap]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.249,21.2)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.tsuclaimsmap]]
+modId = "ftbchunks"
+type = "required"
+versionRange = "[2101.1.24]"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.tsuclaimsmap]]
+modId = "ftbteams"
+type = "required"
+versionRange = "[2101.1.11]"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.tsuclaimsmap]]
+modId = "squaremap"
+type = "required"
+versionRange = "[1.3.2]"
+ordering = "AFTER"
+side = "SERVER"
