@@ -1,0 +1,30 @@
+TSU Biters — license scope
+Copyright (c) 2026 TSU (Tactics Su Universe)
+
+This is a collection of separately licensed components, not a choice
+between two licenses. See CREDITS.md for attribution and provenance.
+
+Code, build scripts, tests, documentation and configuration: MIT + NO
+CLAUDE License (LicenseRef-MITNC-1.0), reproduced in LICENSE-CODE.txt.
+
+Original TSU artwork: Creative Commons Attribution-NonCommercial 4.0
+International (CC BY-NC 4.0), reproduced in LICENSE-ART.txt.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Artwork means the PNG textures below assets/tsubiters/textures/ and the
+artistic model data (cuboids, layout and UVs) represented in these
+su.tactics.tsubiters.client classes, in source or compiled form:
+  BbBiterLayer
+  BbBig{Low,Medium,Ultra}Layer
+  BbSpitter{Low,Medium,Ultra}Layer
+  BbNestBiter{Low,Medium,Ultra}Layer
+  BbNestSpitter{Low,Medium,Ultra}Layer
+  FactorioSpawnerGeometry
+  FactorioSpitterGeometry
+The programming logic implementing loading, rendering and animation is
+code. Encoding artwork in Java does not put the artwork under the code
+license. Using or distributing the complete mod involves both sets of terms.
+
+These grants cover only rights TSU controls. No rights in third-party
+works, names or trademarks are granted. This notice applies to this
+source publication and does not change the terms of earlier releases.

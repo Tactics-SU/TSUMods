@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0 AND CC-BY-NC-4.0"
+
+[[mods]]
+modId="tsubiters"
+version="0.6.0-swarm-rc1"
+authors="TSU (Tactics Su Universe)"
+displayName="TSU Biters"
+description='''Four biter and four spitter tiers, vanilla spawn eggs and two hand-placed nests. No natural spawning.'''
+
+[[mixins]]
+config="tsubiters.structures.mixins.json"
+
+[[mixins]]
+config="tsubiters.waves.mixins.json"
+
+[[dependencies.tsubiters]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tsubiters]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
