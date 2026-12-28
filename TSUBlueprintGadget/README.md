@@ -308,11 +308,13 @@ Y удерживает высоту, X и Y оставляют движение 
 
 ## Разработка
 
+Для запуска мода на клиенте и сервере нужна Java 25. Для сборки установите JDK 25, задайте JAVA_HOME и проверьте `.\gradlew.bat --version`. Для Launcher JVM и Daemon JVM должна использоваться Java 25.
+
 [Карта исходников, жизненный цикл чертежа и примеры для разработчика](docs/DEVELOPMENT.md)
 
-Для компиляции интеграции с Domum Ornamentum нужен `libs/integration/domum-ornamentum-1.0.231-main.jar`. Во время игры мод необязателен. Для сборки 0.20.0 дополнительно положите в `libs/ae` файлы appliedenergistics2-19.2.20.jar, ae2wtlib-19.6.1.jar, guideme-21.1.22.jar и curios-neoforge-9.5.1+1.21.1.jar, а в `libs/loot` — lootr-neoforge-1.21.1-1.11.38.125.jar. Эти моды необязательны во время игры. Для сборки нужны JDK 21, FramedBlocks 10.6.2 и Copycats+ 3.0.9 в `libs/decor`, `libs/integration/create-1.21.1-6.0.10.jar` и копия `libs/buildinggadgets2-1.3.9.jar`. SHA-256 исходного мода — `acae3b628fa60ae8d34059b40c696ea282c01d20b14d32a506c4f85dd357b114`. Create, FramedBlocks и Copycats+ для игры необязательны. Зависимости не включены в итоговый JAR.
+Для компиляции интеграции с Domum Ornamentum нужен `libs/integration/domum-ornamentum-1.0.231-main.jar`. Во время игры мод необязателен. Для сборки 0.20.0 дополнительно положите в `libs/ae` файлы appliedenergistics2-19.2.20.jar, ae2wtlib-19.6.1.jar, guideme-21.1.22.jar и curios-neoforge-9.5.1+1.21.1.jar, а в `libs/loot` — lootr-neoforge-1.21.1-1.11.38.125.jar. Эти моды необязательны во время игры. Для сборки нужны JDK 25, FramedBlocks 10.6.2 и Copycats+ 3.0.9 в `libs/decor`, `libs/integration/create-1.21.1-6.0.10.jar` и копия `libs/buildinggadgets2-1.3.9.jar`. SHA-256 исходного мода — `acae3b628fa60ae8d34059b40c696ea282c01d20b14d32a506c4f85dd357b114`. Create, FramedBlocks и Copycats+ для игры необязательны. Зависимости не включены в итоговый JAR.
 
-В PowerShell из каталога проекта выполните нужные команды с JDK 21.
+В PowerShell из каталога проекта выполните нужные команды с JDK 25.
 
 ```powershell
 .\gradlew.bat -PgameTests -Pme runGameTestServer

@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'net.neoforged.moddev' version '2.0.107'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 group = 'dk.blueprint'
@@ -8,13 +8,14 @@ version = '0.20.0'
 base.archivesName = 'tsublueprintgadget'
 
 // Версия в метаданных NeoForge и имени JAR берётся из одной настройки.
+def artifactVersion = project.version
 processResources {
-    inputs.property 'modVersion', project.version
+    inputs.property 'modVersion', artifactVersion
     filesMatching('META-INF/neoforge.mods.toml') {
-        expand(modVersion: project.version)
+        expand(modVersion: artifactVersion)
     }
 }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = '21.1.262'
@@ -176,3 +177,12 @@ if (smoke) {
 }
 
 jar { from('LICENSE') { into 'META-INF' } }
+
+// NeoForm otherwise requests a separate JDK 21 for Minecraft build tools.
+def modJava = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
+tasks.withType(net.neoforged.nfrtgradle.NeoFormRuntimeTask).configureEach {
+    javaExecutable.set(modJava)
+}
+tasks.withType(net.neoforged.nfrtgradle.CreateMinecraftArtifacts).configureEach {
+    toolsJavaExecutable.set(modJava)
+}

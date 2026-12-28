@@ -78,7 +78,9 @@ ID NeoForge — `tsulongtracks`. При переходе с тестовых с�
 
 ## Разработка
 
-Нужны JDK 21, PowerShell и локальный libs/create-1.21.1-6.0.10.jar.
+Для запуска мода на клиенте и сервере нужна Java 25. Для сборки установите JDK 25, задайте JAVA_HOME и проверьте `.\gradlew.bat --version`. Для Launcher JVM и Daemon JVM должна использоваться Java 25.
+
+Нужны JDK 25, PowerShell и локальный libs/create-1.21.1-6.0.10.jar.
 В игре Blueprint Gadget не требуется.
 
 ```powershell
