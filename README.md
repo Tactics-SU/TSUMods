@@ -4,6 +4,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 
 | Mod | Purpose | Getting started |
 | --- | --- | --- |
+| [TSUAuth](TSUAuth/README.md) | Key-based login for whitelisted offline servers | [Build](TSUAuth/README.md#build-and-standalone-checks) · [Русский](TSUAuth/README.ru.md) · [MITNC-1.0](TSUAuth/LICENSE) |
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |

@@ -1,0 +1,21 @@
+{
+  "tsuauth.disconnect.reset": "TSUAuth: your administrator reset this name’s binding. Reconnect to enroll again.",
+  "tsuauth.disconnect.session": "TSUAuth: this session is no longer valid.",
+  "tsuauth.disconnect.rejected": "TSUAuth: login rejected. Check the name and profile; contact your administrator if the key was lost.",
+  "tsuauth.disconnect.missing_mod": "TSUAuth: a client with the mod and a working personal login key is required.",
+  "tsuauth.disconnect.pending": "TSUAuth: request for %1$s. Confirm this ID with your administrator through a trusted channel: %2$s. Reconnect after approval.",
+  "tsuauth.settings.title": "TSUAuth · Client keys",
+  "tsuauth.settings.global": "Key scope: one for all servers",
+  "tsuauth.settings.per_server": "Key scope: one per server",
+  "tsuauth.settings.global_info": "New logins use one personal key for this profile by default. Servers can use its public key to link your player names.",
+  "tsuauth.settings.per_server_info": "New servers get separate keys. Use aliases only for different addresses of a server you trust.",
+  "tsuauth.settings.login_info": "On first login, a whitelisted name is bound to a public key, automatically or with administrator approval.",
+  "tsuauth.settings.key_info": "Private keys stay in this profile’s .tsuauth folder. Back it up privately; never share it.",
+  "tsuauth.settings.binding_info": "Changing settings does not reset a server’s binding. If you lose a key, contact the server administrator.",
+  "tsuauth.settings.aliases": "Server address aliases…",
+  "tsuauth.settings.alias_help": "One alternate = primary address per line. Use the address whose key you want to keep on the right. Omitted ports mean 25565. Delete a line to remove an alias.",
+  "tsuauth.settings.alias_example": "lan.example = play.example:25565",
+  "tsuauth.settings.alias_error": "Check address pairs: no duplicates, chains, or overrides of configured realm addresses.",
+  "tsuauth.settings.load_error": "Cannot load settings. Check %s and, if present, %s.",
+  "tsuauth.settings.save_error": "Could not save %s. Your changes have not been saved."
+}
