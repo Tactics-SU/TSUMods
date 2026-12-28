@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MIT-Commons-Clause-Server-Donations"
+[[mods]]
+authors="DarkKlaine"
+modId="tsulongtracks"
+version="${modVersion}"
+displayName="TSU Long Tracks"
+description="Long Create track connections and temporary server chunk loading along curves."
+[[dependencies.tsulongtracks]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tsulongtracks]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[mixins]]
+config="tsulongtracks.mixins.json"

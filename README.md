@@ -5,9 +5,11 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | Mod | Purpose | Getting started |
 | --- | --- | --- |
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
+| [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
+| [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |
 
 **Русский:** моды собираются отдельно. Для TSURetrogen начни с [инструкции сборки](TSURetrogen/BUILD.md#русский). Версия в исходниках не означает, что мод выпущен.
 
-Licenses are per project. TSURetrogen uses [MIT + NO CLAUDE (MITNC-1.0)](TSURetrogen/LICENSE), not standard MIT. No repository-wide relicensing is implied.
+Licenses are per project. [TSUBlueprintGadget](TSUBlueprintGadget/LICENSE) and [TSULongTracks](TSULongTracks/LICENSE) use MIT with Commons Clause and allow voluntary server donations. TSURetrogen uses [MIT + NO CLAUDE (MITNC-1.0)](TSURetrogen/LICENSE), not standard MIT. No repository-wide relicensing is implied.
 
 [Contributing / Участие](CONTRIBUTING.md) · [Versioning](docs/versioning.md)

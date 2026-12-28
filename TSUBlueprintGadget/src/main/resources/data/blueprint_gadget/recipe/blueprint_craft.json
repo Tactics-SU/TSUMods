@@ -1,0 +1,25 @@
+{
+  "type": "blueprint_gadget:combine_gadgets",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "buildinggadgets2:gadget_building"
+    },
+    {
+      "item": "buildinggadgets2:gadget_copy_paste"
+    },
+    {
+      "item": "buildinggadgets2:gadget_exchanging"
+    },
+    {
+      "item": "buildinggadgets2:template_manager"
+    },
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "result": {
+    "id": "blueprint_gadget:blueprint_gadget",
+    "count": 1
+  }
+}

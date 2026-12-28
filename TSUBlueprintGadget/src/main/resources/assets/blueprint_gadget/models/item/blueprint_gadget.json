@@ -1,0 +1,10 @@
+{
+  "parent": "blueprint_gadget:item/copy_gadget",
+  "textures": {"layer1": "blueprint_gadget:item/screen_blue"},
+  "overrides": [
+    {"predicate": {"blueprint_gadget:terrain": 1}, "model": "blueprint_gadget:item/terrain_gadget"},
+    {"predicate": {"blueprint_gadget:exchanging": 1}, "model": "blueprint_gadget:item/exchange_gadget"},
+    {"predicate": {"blueprint_gadget:building": 1}, "model": "blueprint_gadget:item/building_gadget"},
+    {"predicate": {"blueprint_gadget:copying": 1}, "model": "blueprint_gadget:item/copy_gadget"}
+  ]
+}

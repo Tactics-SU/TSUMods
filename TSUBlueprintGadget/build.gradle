@@ -1,0 +1,178 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+
+group = 'dk.blueprint'
+version = '0.20.0'
+base.archivesName = 'tsublueprintgadget'
+
+// Версия в метаданных NeoForge и имени JAR берётся из одной настройки.
+processResources {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: project.version)
+    }
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.262'
+    runs {
+        client {
+            client()
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'blueprint_gadget'
+            gameDirectory = file('build/test-world')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        blueprint_gadget {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation files('libs/buildinggadgets2-1.3.9.jar')
+}
+
+// NeoForge загружает тестовые классы вместе с модом. Не выпускаем такой JAR.
+def gameTests = providers.gradleProperty('gameTests').isPresent()
+def integration = providers.gradleProperty('integration').isPresent()
+def smoke = providers.gradleProperty('smoke').isPresent()
+
+if (gameTests || integration || smoke) {
+    jar.enabled = false
+}
+
+if (gameTests) {
+    sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.resources.srcDir 'src/gameTest/resources'
+}
+
+// Create remains optional at runtime. Only the integration tests load its JARs.
+dependencies {
+    compileOnly fileTree('libs/loot') { include '*.jar' }
+    compileOnly fileTree('libs/ae') { include '*.jar' }
+    compileOnly files(zipTree('libs/ae/ae2wtlib-19.6.1.jar').matching {
+        include 'META-INF/jarjar/*.jar'
+    })
+    compileOnly fileTree('libs/decor') { include '*.jar' }
+    compileOnly files('libs/integration/domum-ornamentum-1.0.231-main.jar')
+    compileOnly files('libs/integration/create-1.21.1-6.0.10.jar')
+    compileOnly files(zipTree('libs/integration/create-1.21.1-6.0.10.jar').matching {
+        include 'META-INF/jarjar/*.jar'
+    })
+}
+
+if (gameTests && providers.gradleProperty('decor').isPresent()) {
+    sourceSets.main.java.srcDir 'src/decor/java'
+    dependencies {
+        implementation files('libs/integration/create-1.21.1-6.0.10.jar')
+        implementation fileTree('libs/decor') { include '*.jar' }
+    }
+    neoForge.runs.gameTestServer.gameDirectory = file("build/decor-${System.currentTimeMillis()}")
+}
+
+if (providers.gradleProperty('me').isPresent() && (gameTests || smoke)) {
+    dependencies {
+        implementation fileTree('libs/ae') { include '*.jar' }
+    }
+    if (gameTests) sourceSets.main.java.srcDir 'src/me/java'
+    if (gameTests) neoForge.runs.gameTestServer.gameDirectory = file("build/me-${System.currentTimeMillis()}")
+    if (smoke) neoForge.runs.client.systemProperty 'blueprint.me', 'true'
+}
+
+if (gameTests && providers.gradleProperty('loot').isPresent()) {
+    sourceSets.main.java.srcDir 'src/loot/java'
+    dependencies {
+        implementation fileTree('libs/loot') { include '*.jar' }
+    }
+    neoForge.runs.gameTestServer.gameDirectory = file("build/loot-${System.currentTimeMillis()}")
+}
+
+if (integration) {
+    sourceSets.main.java.srcDir 'src/integration/java'
+    dependencies {
+        implementation fileTree('libs/integration') { include '*.jar' }
+        if (providers.gradleProperty('berezka').isPresent())
+            implementation fileTree('libs/optional') { include 'railways-*.jar' }
+    }
+    // Для колонии нужен чистый мир, обычный GameTest повторно читает предыдущий мир.
+    neoForge.runs.gameTestServer.gameDirectory = file("build/integration-${System.currentTimeMillis()}")
+}
+
+if (smoke && providers.gradleProperty('domum').isPresent()) {
+    dependencies {
+        implementation files('libs/integration/domum-ornamentum-1.0.231-main.jar')
+    }
+    neoForge.runs.client.systemProperty 'blueprint.decor', 'true'
+    neoForge.runs.client.systemProperty 'blueprint.domum', 'true'
+    neoForge.runs.client.programArguments.addAll('--width', '1440', '--height', '900')
+}
+
+if (smoke && providers.gradleProperty('decor').isPresent()) {
+    dependencies {
+        implementation files('libs/integration/create-1.21.1-6.0.10.jar')
+        implementation fileTree('libs/decor') { include '*.jar' }
+    }
+    neoForge.runs.client.systemProperty 'blueprint.decor', 'true'
+    if (providers.gradleProperty('pivot').isPresent()) {
+        neoForge.runs.client.systemProperty 'blueprint.pivot', 'true'
+    }
+    neoForge.runs.client.programArguments.addAll('--width', '1440', '--height', '900')
+}
+
+if (smoke && providers.gradleProperty('rails').isPresent()) {
+    dependencies {
+        implementation files('libs/integration/create-1.21.1-6.0.10.jar')
+    }
+    neoForge.runs.client.systemProperty 'blueprint.rails', 'true'
+}
+
+if (smoke && providers.gradleProperty('ui').isPresent()) {
+    neoForge.runs.client.systemProperty 'blueprint.ui', 'true'
+    neoForge.runs.client.programArguments.addAll('--width', '1920', '--height', '1080')
+}
+
+if (smoke) {
+    if (providers.gradleProperty('natural').isPresent()) {
+        neoForge.runs.client.systemProperty 'blueprint.natural', 'true'
+        dependencies {
+            implementation fileTree('libs/optional') {
+                include 'tectonic-*.jar', 'lithostitched-*.jar', 'TerraBlender-*.jar', 'biolith-*.jar',
+                        'Oh-The-*.jar', 'Corgilib-*.jar', 'Nether-Descent-*.jar', 'geckolib-*.jar',
+                        'YungsCaveBiomes-*.jar', 'YungsApi-*.jar'
+            }
+        }
+        def settingsCopy = tasks.register('copyNaturalConfig', Copy) {
+            from 'config'
+            include 'tectonic.json', 'terrablender.toml', 'biomeswevegone/world_generation.json',
+                    'netherdescent/world_generation.json', 'yungscavebiomes-neoforge-1_21_1.toml'
+            into 'build/terrain-client/config'
+        }
+        tasks.matching { it.name == 'runClient' }.configureEach {
+            dependsOn settingsCopy
+            doFirst {
+                def dev = file('build/terrain-client/config/netherdescent/dev.json')
+                dev.parentFile.mkdirs()
+                dev.text = '{"startInNether":false}'
+            }
+        }
+    }
+    if (providers.gradleProperty('terrain').isPresent()) neoForge.runs.client.systemProperty 'blueprint.terrain', 'true'
+    if (providers.gradleProperty('offset').isPresent()) neoForge.runs.client.systemProperty 'blueprint.offset', 'true'
+    if (providers.gradleProperty('bounds').isPresent()) neoForge.runs.client.systemProperty 'blueprint.bounds', 'true'
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    neoForge.runs.client.gameDirectory = file(providers.gradleProperty('natural').isPresent()
+            ? 'build/terrain-client' : 'build/client-qa')
+}
+
+jar { from('LICENSE') { into 'META-INF' } }

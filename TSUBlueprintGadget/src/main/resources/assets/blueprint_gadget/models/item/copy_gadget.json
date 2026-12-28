@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "blueprint_gadget:item/blueprint_gadget", "layer1": "blueprint_gadget:item/screen_yellow"},
+  "display": {
+    "thirdperson_righthand": {"scale": [0.55,0.55,0.55]},
+    "thirdperson_lefthand": {"scale": [0.55,0.55,0.55]},
+    "firstperson_righthand": {"rotation": [-38,0,0], "translation": [5,0,-6], "scale": [0.55,0.55,0.55]},
+    "firstperson_lefthand": {"rotation": [-38,0,0], "translation": [5,0,-6], "scale": [0.55,0.55,0.55]}
+  }
+}

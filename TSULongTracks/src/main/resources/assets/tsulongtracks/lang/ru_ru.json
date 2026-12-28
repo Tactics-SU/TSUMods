@@ -1,0 +1,19 @@
+{
+  "tsulongtracks.mode.smart": "Умный уклон  ·  %s + колесо",
+  "tsulongtracks.mode.create": "Create  ·  %s + колесо",
+  "key.tsulongtracks.settings": "TSU Long Tracks — параметры уклона",
+  "tsulongtracks.settings.title": "TSU Long Tracks — настройки уклона",
+  "tsulongtracks.settings.radius": "Радиус изгиба, мин.",
+  "tsulongtracks.settings.radius.range": "8–128 блоков",
+  "tsulongtracks.settings.radius.tip": "Чем больше радиус, тем длиннее и плавнее переход.",
+  "tsulongtracks.settings.grade": "Предпочтительный уклон",
+  "tsulongtracks.settings.grade.range": "5:32  /  3–64 для 1:N  /  0 авто",
+  "tsulongtracks.settings.grade.tip": "Для 5:32 выбирайте 48, 80, 112 или 144 блока на 1–4 уровня по 5 блоков. Если уклон не подходит, включается автоподбор.",
+  "tsulongtracks.settings.distance": "Макс. длина по XZ",
+  "tsulongtracks.settings.distance.range": "1–362 блока  /  0 — весь предел",
+  "tsulongtracks.settings.distance.tip": "Расстояние по горизонтали между центрами крайних блоков. Высота учитывается только в общем пределе аддона. Действует и в режиме Create.",
+  "tsulongtracks.settings.scope": "Личные настройки новых соединений",
+  "tsulongtracks.settings.invalid": "Проверьте выделенные значения",
+  "tsulongtracks.settings.reset": "Сбросить",
+  "tsulongtracks.settings.apply": "Применить"
+}

@@ -1,0 +1,19 @@
+{
+  "tsulongtracks.mode.smart": "Smart grade  ·  %s + scroll",
+  "tsulongtracks.mode.create": "Create  ·  %s + scroll",
+  "key.tsulongtracks.settings": "TSU Long Tracks — Smart grade settings",
+  "tsulongtracks.settings.title": "TSU Long Tracks — Smart grade settings",
+  "tsulongtracks.settings.radius": "Minimum bend radius",
+  "tsulongtracks.settings.radius.range": "8–128 blocks",
+  "tsulongtracks.settings.radius.tip": "Larger radii require longer, gentler transitions.",
+  "tsulongtracks.settings.grade": "Preferred grade",
+  "tsulongtracks.settings.grade.range": "5:32  /  3–64 for 1:N  /  0 auto",
+  "tsulongtracks.settings.grade.tip": "For 5:32 use 48, 80, 112 or 144 blocks for drops of 5, 10, 15 or 20. Falls back to automatic selection if needed.",
+  "tsulongtracks.settings.distance": "Max. distance in XZ",
+  "tsulongtracks.settings.distance.range": "1–362 blocks  /  0 for full range",
+  "tsulongtracks.settings.distance.tip": "Horizontal distance between endpoint block centers, including in Create mode. Only the global limit counts elevation.",
+  "tsulongtracks.settings.scope": "Personal settings for new connections",
+  "tsulongtracks.settings.invalid": "Check highlighted values",
+  "tsulongtracks.settings.reset": "Reset",
+  "tsulongtracks.settings.apply": "Apply"
+}

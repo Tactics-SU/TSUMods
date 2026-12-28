@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSU Long Tracks · Профиль спуска</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1ee;color:#173633;font:16px/1.5 system-ui;margin:0}main{max-width:1000px;margin:4vh auto;padding:20px}header{font-weight:bold;letter-spacing:2px;color:#427164}h1{font-size:clamp(26px,4vw,40px);margin:8px 0 20px}section{border-radius:16px;background:white;padding:22px;margin:16px 0}label{display:inline-block;margin:4px 16px 10px 0}input,button{font:inherit;border:1px solid #bdcdc6;border-radius:8px;padding:6px 10px;background:white;color:inherit}input{width:85px}button{cursor:pointer;margin:3px}button:hover,button.active{background:#15584c;color:white}svg{display:block;width:100%;margin:12px 0}small{color:#52716c}#stat{font-size:20px;font-weight:600;margin:12px 0}b{white-space:nowrap;margin-right:14px}p{margin:8px 0}#presets{line-height:2.4}strong{display:inline-block;width:4em}svg text{font:16px system-ui;fill:#335953}
+</style><main><header>TSU LONG TRACKS　/　0.6.0 · R48 · 5:32</header><h1>Профиль спуска</h1>
+<section><label>Между центрами <input type="number" id="dx" value="48" min="1" max="362"></label>
+<label>Перепад <input type="number" id="dy" value="5" min="1" max="362"></label>
+<label><input style="width:auto" type="checkbox" id="scale" checked> Увеличить высоту</label>
+<div id="stat"></div><svg id="plot" viewBox="0 0 900 288"></svg>
+<div id="key"><b style="color:#c06212">━ Изгиб</b><b style="color:#477aba">━ Горизонталь</b><b style="color:#14856f">━ Наклонная прямая</b></div>
+<p id="info"></p><small>Все длины даны по горизонтали в блоках. Координаты отсчитываются от верхнего края пролёта по ходу движения и вниз.</small></section>
+<section><header>ПЕРЕПАДЫ ОТ ОДНОГО ДО ЧЕТЫРЁХ УРОВНЕЙ</header><p>Один уровень равен пяти блокам. Кнопки показывают расстояние между центрами и перепад.</p><div id="presets"></div></section>
+<small>Результаты перебора GameTest для прямых путей вдоль X или Z. Рабочий пролёт на блок короче расстояния между центрами. Итоговую возможность укладки проверяет Create.</small></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n.toFixed(3)).toLocaleString('ru');
+const rows=new Map(`__DATA__`.trim().split('\n').map(line=>{const [d,h,,a,y,r,v,b,z,k,w,t,f,e]=line.split(',');return [d+'-'+h,[+a,+y,+r,+v,+b,+z,k,+w,+t,+f,+e]]}));
+for(const [name,base,step] of [['5:32',48,32],['Длинные',256,0]]){
+ const row=document.createElement('div');row.innerHTML='<strong>'+name+'</strong>';
+ for(let i=0;i<4;i++){const d=base+step*i,h=step?5*(i+1):[3,40,44,85][i],button=document.createElement('button');
+ button.textContent=d+' × '+h;button.onclick=()=>{$('dx').value=d;$('dy').value=h;draw()};row.append(button)}
+ $('presets').append(row)
+}
+function draw(){
+ const D=+$('dx').value,H=+$('dy').value,d=D-1,data=rows.get(D+'-'+H);
+ for(const b of document.querySelectorAll('button'))b.classList.toggle('active',b.textContent===D+' × '+H);
+ $('plot').style.display=data?'block':'none';$('key').hidden=!data;
+ if(!data){$('stat').textContent=![D,H].every(n=>Number.isInteger(n)&&n>0)?'Введите целые положительные числа':D*D+H*H>131072?'За пределами дальности':'Умный профиль не применяется';$('info').textContent='';return}
+ const [a,y,r,v,b,z,k,w,t,f,e]=data,g=v/r;
+ $('stat').textContent='Уклон '+k+'　·　'+fmt(Math.atan(g)*180/Math.PI)+'°　·　Пролёт '+d+'　·　Наклонная прямая '+fmt(d-w-t-f-e);
+ const sx=796/d,sy=$('scale').checked?198/H:Math.min(sx,198/H),X=x=>52+x*sx,Y=y=>144+(y-H/2)*sy;
+ const bend=(x,w)=>g*w*(x/w)**3*(1-x/(2*w)),height=x=>x<f+w?bend(Math.max(0,x-f),w):x>d-t-e?H-bend(Math.max(0,d-x-e),t):y+(x-a)*g;
+ let s='';
+ for(let i=0;i<=H;i+=Math.ceil(H/12))s+='<path stroke="#e1ebe7" d="M52 '+Y(i)+'h796"/><text x="42" y="'+(Y(i)+5)+'" text-anchor="end">'+i+'</text>';
+ for(let i=0;i<=d;i+=Math.ceil(d/40))s+='<path stroke="#eef3ef" d="M'+X(i)+' 45v198"/>';
+ for(const [l,u,c] of [[0,f,'#477aba'],[f,f+w,'#c06212'],[f+w,d-e-t,'#14856f'],[d-e-t,d-e,'#c06212'],[d-e,d,'#477aba']]){
+ s+='<polyline stroke="'+c+'" stroke-linecap="round" stroke-width="5" fill="none" points="';
+ for(let i=0;i<=100;i++){const x=l+(u-l)*i/100;s+=X(x)+','+Y(height(x))+' '}s+='"/>'}
+ for(const [x,h,off] of [[f+w,height(f+w),-21],[d-e-t,height(d-e-t),32]])s+='<circle cx="'+X(x)+'" cy="'+Y(h)+'" r="6" fill="white" stroke="#173633" stroke-width="3"/><text text-anchor="middle" x="'+X(x)+'" y="'+(Y(h)+off)+'">('+fmt(x)+', '+fmt(h)+')</text>';
+ $('plot').innerHTML=s;
+ $('info').textContent='Горизонталь, изгиб, наклонная прямая, изгиб, горизонталь　'+[f,w,d-f-e-w-t,t,e].map(fmt).join(' + ');
+}
+for(const id of ['dx','dy','scale'])$(id).oninput=draw;draw();
+</script></html>

@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MIT-Commons-Clause-Server-Donations"
+[[mods]]
+authors="DarkKlaine"
+modId="blueprint_gadget"
+version="${modVersion}"
+displayName="TSU Blueprint Gadget"
+description="Copy, edit and build from a portable blueprint library with Building Gadgets 2."
+[[dependencies.blueprint_gadget]]
+modId="buildinggadgets2"
+type="required"
+versionRange="[1.3.9]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.blueprint_gadget]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[mixins]]
+config="blueprint_gadget.mixins.json"

@@ -1,0 +1,4 @@
+{
+  "parent": "blueprint_gadget:item/copy_gadget",
+  "textures": {"layer1": "blueprint_gadget:item/screen_green"}
+}
