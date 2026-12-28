@@ -1,0 +1,7 @@
+{
+  "dimension": "minecraft:the_nether",
+  "hosts": ["minecraft:netherrack"],
+  "allow": ["minecraft:ore_quartz_nether"],
+  "reviewed": [],
+  "excluded": []
+}

@@ -1,0 +1,18 @@
+{
+  "allow": [
+    "nuclearcraft:boron_ore",
+    "nuclearcraft:cobalt_ore",
+    "nuclearcraft:lithium_ore",
+    "nuclearcraft:magnesium_ore",
+    "nuclearcraft:thorium_ore"
+  ],
+  "groups": {
+    "NuclearCraft": {
+      "mode": "skip_group_if_any",
+      "rules": ["nuclearcraft:boron_ore", "nuclearcraft:cobalt_ore", "nuclearcraft:lithium_ore", "nuclearcraft:magnesium_ore", "nuclearcraft:thorium_ore"]
+    }
+  },
+  "reviewed": [],
+  "excluded": [],
+  "claimExceptions": {}
+}
