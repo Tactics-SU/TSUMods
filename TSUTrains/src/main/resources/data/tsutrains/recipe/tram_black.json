@@ -1,0 +1,26 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:tram_black",
+    "count": 1
+  },
+  "group": "tsutrains:tram",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:coach_black"
+    },
+    {
+      "item": "create:controls"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "tag": "create:seats"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ]
+}

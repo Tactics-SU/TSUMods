@@ -1,0 +1,36 @@
+{
+  "length": 20, "width": 5, "layers": 6,
+  "maxHeightFromTrackBase": 7, "bodyOffset": 1, "renderColumn": 1,
+  "paintOrder": ["cyan", "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "purple", "blue", "brown", "green", "red", "black"],
+  "endClearance": {
+    "minimumGap": 1, "endRows": 2, "centerHalfWidth": 0.75,
+    "sideSlope": 0.375, "riseFromBody": 1.5, "roofSlope": 0.15625
+  },
+  "doorZone": {"endMargin": 2, "platformHeight": 2, "openingHeight": 2},
+  "connectorZones": {
+    "tank": {"endMargin": 2, "roofColumns": [2], "sideLayersFromTrackBase": [2,3,4]}
+  },
+  "bogeys": {"standard": [3,16], "wide": [2,17], "legacy": [3,17]},
+  "profiles": {
+    "front_engine": {"doors":[2], "controls":3, "driver":4},
+    "engine": {"doors":[17], "controls":15, "driver":16},
+    "tram": {"doors":[5,6,16,17], "partition":4, "controls":1, "driver":2, "seatRows":[7,14], "seatColumns":[1,3]},
+    "passenger": {"doors":[2,3,16,17], "seatRows":[5,14], "seatColumns":[1,3]},
+    "cargo": {"doors":[]}
+  },
+  "vehicles": {
+    "locomotive": {"profile":"engine", "base":"standard"},
+    "diesel_front": {"profile":"front_engine", "base":"standard"},
+    "electric":   {"profile":"engine", "base":"standard"},
+    "steam":      {"profile":"engine", "base":"standard"},
+    "boxcar":     {"profile":"cargo", "base":"standard"},
+    "tanker":     {"profile":"cargo", "base":"wide", "zone":"tank"},
+    "hopper":     {"profile":"cargo", "base":"standard"},
+    "flatbed":    {"profile":"cargo", "base":"wide"},
+    "lumber":     {"profile":"cargo", "base":"wide"},
+    "mail":       {"profile":"cargo", "base":"standard"},
+    "tram":        {"profile":"tram", "base":"standard"},
+    "coach":      {"profile":"passenger", "base":"standard"},
+    "commuter":   {"profile":"passenger", "base":"standard"}
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSU Trains · Верстак</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4vw;max-width:1180px;background:#0d141b;color:#eff4fa;font:16px/1.45 system-ui}
+b,code{color:#50d2d7}header,nav,main{display:flex;flex-wrap:wrap;gap:8px}header{justify-content:space-between;align-items:center}h1{font-size:24px}h2{font-size:18px;margin:6px 0}
+button{color:inherit;font:inherit;cursor:pointer;background:#192934;border:1px solid #37515a;border-radius:6px;padding:7px 12px}
+button[aria-pressed=true],button:hover{border-color:#52dfe4;background:#153940;color:#70f0ee}
+main{align-items:flex-start;gap:20px;margin-top:22px}section{flex:1;min-width:min(100%,395px);background:#14212c;border-radius:10px;padding:18px}
+small,p{color:#b4c6cf}small{display:block;overflow-wrap:anywhere}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:15px 0}
+#grid div{font-weight:600;display:grid;align-content:center;text-align:center;padding:5px;background:#263947;min-height:84px;font-size:clamp(12px,1.3vw,16px);overflow-wrap:anywhere}
+#grid .part{background:#14515a}#grid .empty{background:#0d171f}
+li{margin:7px 0}ol{padding-left:22px}strong{color:#ffac56}#steps button{font-size:14px;margin:3px}
+</style>
+<header><b>TSU TRAINS　/　ВЕРСТАК 3 × 3</b><span>Создание кузовов</span></header>
+<h1>Что собираем?</h1><nav id="menu"></nav>
+<main><section><h2 id="name"></h2><code id="id"></code><p id="mode"></p><div id="grid"></div><div id="steps"></div><p id="paint"></p></section>
+<section><h2>Всего материалов на один кузов</h2><small>Включая крафт промежуточных кузовов TSU Trains</small><ol id="list"></ol></section></main>
+<p>Для установки нужны две тележки на пути. Для трамвая и обоих тепловозов установка с Shift оставляет свободное место под горелку всполоха.</p>
+<script>
+const catalog={"carriage": {"name": "Моноблок «Берёзка-07»", "grid": "IIIRBRBBB", "fixed": true, "paint": false}, "diesel_front": {"name": "Тепловоз с передней кабиной", "grid": "GCGDMDPFP", "fixed": true, "paint": true}, "locomotive": {"name": "Тепловоз с задней кабиной", "grid": "GMGDCDPFP", "fixed": true, "paint": true}, "integrated_carriage": {"name": "«Берёзка-07» со встроенным оборудованием", "grid": "FCDDDSSSG", "fixed": false, "paint": false}, "electric": {"name": "Электровоз", "grid": "FCDDGPEEK", "fixed": false, "paint": false}, "steam": {"name": "Паровоз", "grid": "FCDDGHTII", "fixed": false, "paint": false}, "coach": {"name": "Пассажирский вагон", "grid": "FDDDDSSGG", "fixed": false, "paint": true}, "commuter": {"name": "Пригородный вагон", "grid": "FDDDDSSGB", "fixed": false, "paint": false}, "tram": {"name": "Трамвай «Берёзка»", "grid": "WCPSG", "fixed": false, "paint": true}, "boxcar": {"name": "Крытый грузовой вагон", "grid": "FVOOII", "fixed": false, "paint": false}, "tanker": {"name": "Вагон-цистерна", "grid": "FTTTMII", "fixed": false, "paint": false}, "hopper": {"name": "Вагон-хоппер", "grid": "FVUUII", "fixed": false, "paint": false}, "flatbed": {"name": "Грузовая платформа", "grid": "FBBBOO", "fixed": false, "paint": false}, "lumber": {"name": "Лесовоз", "grid": "FBBLLNN", "fixed": false, "paint": false}, "mail": {"name": "Почтовый вагон", "grid": "FAAJJD", "fixed": false, "paint": false}},parts={"F": ["tsutrains:carriage", "моноблок «Берёзка-07»"], "W": ["tsutrains:coach", "пассажирский вагон любого цвета"], "R": ["create:railway_casing", "железнодорожный корпус"], "B": ["create:metal_girder", "металлическая балка"], "I": ["create:iron_sheet", "железный лист"], "P": ["create:precision_mechanism", "механизм точности"], "C": ["create:controls", "контроллер поезда"], "D": ["create:train_door", "дверь поезда"], "G": ["minecraft:glass", "стекло"], "S": ["#create:seats", "сиденье Create любого цвета"], "M": ["create:mechanical_pump", "механическая помпа"], "E": ["create:electron_tube", "электронная лампа"], "H": ["create:steam_engine", "паровой двигатель"], "V": ["create:item_vault", "хранилище предметов"], "T": ["create:fluid_tank", "жидкостный бак"], "U": ["create:chute", "жёлоб"], "L": ["#minecraft:logs", "бревно"], "O": ["#minecraft:planks", "доски"], "A": ["minecraft:barrel", "бочка"], "J": ["minecraft:paper", "бумага"], "N": ["minecraft:chain", "цепь"], "K": ["minecraft:copper_block", "медный блок"]},base={F:'carriage',W:'coach'},el=id=>document.getElementById(id);
+function link(parent,id){
+ const button=document.createElement('button');button.textContent=catalog[id].name;
+ button.onclick=()=>show(id);parent.append(button);return button;
+}
+const buttons=Object.fromEntries(Object.keys(catalog).map(k=>[k,link(el('menu'),k)]));
+function show(id){
+ for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',k===id);
+ const r=catalog[id], counts={};
+ function count(key){for(const c of catalog[key].grid){if(base[c])count(base[c]);else counts[c]=(counts[c]||0)+1}}
+ count(id);
+ el('name').textContent=r.name;
+ el('id').textContent='tsutrains:'+id;
+ el('mode').textContent=r.fixed?'Повторите раскладку точно.':'Можно разложить в любом порядке.';
+ el('grid').replaceChildren();el('list').replaceChildren();el('steps').replaceChildren();
+ for(const c of r.grid.padEnd(9)){
+  const cell=document.createElement('div');cell.className=base[c]?'part':c===' '?'empty':'';
+  if(parts[c]){cell.textContent=parts[c][1];cell.title=parts[c][0]}
+  el('grid').append(cell);
+ }
+ for(const [key,n] of Object.entries(counts)){
+  const li=document.createElement('li');
+  li.innerHTML=parts[key][1]+' <strong>× '+n+'</strong><small>'+parts[key][0]+'</small>';el('list').append(li)
+ }
+ for(const c of r.grid)if(base[c]){el('steps').append('Как сделать ');link(el('steps'),base[c])}
+ el('paint').textContent=r.paint?(id==='tram'?'Сохраняет цвет пассажирского вагона. ':'Базовый цвет — бирюзовый. ')+'Для перекраски соедините кузов с красителем другого цвета.':'';
+}
+show('tram');
+</script></html>

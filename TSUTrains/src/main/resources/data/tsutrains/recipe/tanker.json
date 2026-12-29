@@ -1,0 +1,31 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:tanker",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:mechanical_pump"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ]
+}

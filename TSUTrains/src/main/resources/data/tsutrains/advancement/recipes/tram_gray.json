@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_part": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tsutrains:coach_gray"
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "tsutrains:tram_gray"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_part",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tsutrains:tram_gray"
+    ]
+  }
+}

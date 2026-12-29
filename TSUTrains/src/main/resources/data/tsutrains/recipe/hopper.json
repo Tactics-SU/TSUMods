@@ -1,0 +1,28 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:hopper",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:chute"
+    },
+    {
+      "item": "create:chute"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ]
+}

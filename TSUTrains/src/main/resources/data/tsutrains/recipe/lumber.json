@@ -1,0 +1,31 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:lumber",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:metal_girder"
+    },
+    {
+      "item": "create:metal_girder"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:chain"
+    }
+  ]
+}

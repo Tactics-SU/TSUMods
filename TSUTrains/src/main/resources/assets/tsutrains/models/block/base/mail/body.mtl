@@ -1,0 +1,39 @@
+newmtl black
+Ka 0 0 0
+Kd 0.1488 0.1628 0.1953
+map_Kd minecraft:block/white_concrete
+
+newmtl c55a5ba
+Ka 0 0 0
+Kd 0.3953 0.7674 0.8651
+map_Kd minecraft:block/white_concrete
+
+newmtl c576878
+Ka 0 0 0
+Kd 0.4047 0.4837 0.5581
+map_Kd minecraft:block/white_concrete
+
+newmtl c626b6f
+Ka 0 0 0
+Kd 0.4558 0.4977 0.5163
+map_Kd minecraft:block/white_concrete
+
+newmtl ca6b1b3
+Ka 0 0 0
+Kd 0.7721 0.8233 0.8326
+map_Kd minecraft:block/white_concrete
+
+newmtl gold
+Ka 0 0 0
+Kd 1.0000 0.8093 0.3209
+map_Kd minecraft:block/white_concrete
+
+newmtl iron
+Ka 0 0 0
+Kd 0.2558 0.2651 0.3163
+map_Kd minecraft:block/white_concrete
+
+newmtl red
+Ka 0 0 0
+Kd 0.3116 0.5488 0.4047
+map_Kd minecraft:block/white_concrete

@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_part": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tsutrains:tram",
+              "tsutrains:tram_white",
+              "tsutrains:tram_orange",
+              "tsutrains:tram_magenta",
+              "tsutrains:tram_light_blue",
+              "tsutrains:tram_yellow",
+              "tsutrains:tram_lime",
+              "tsutrains:tram_pink",
+              "tsutrains:tram_gray",
+              "tsutrains:tram_light_gray",
+              "tsutrains:tram_purple",
+              "tsutrains:tram_blue",
+              "tsutrains:tram_brown",
+              "tsutrains:tram_red",
+              "tsutrains:tram_black"
+            ]
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "tsutrains:paint/tram/green"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_part",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tsutrains:paint/tram/green"
+    ]
+  }
+}

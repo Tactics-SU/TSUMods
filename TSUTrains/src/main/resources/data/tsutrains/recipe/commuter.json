@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:commuter",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "tag": "create:seats"
+    },
+    {
+      "tag": "create:seats"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:metal_girder"
+    }
+  ]
+}

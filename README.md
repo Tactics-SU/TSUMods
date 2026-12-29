@@ -8,6 +8,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |
+| [TSUTrains](TSUTrains/README.md) | 13 Create rolling stock models with four recolorable designs | [Build](TSUTrains/README.md#сборка) |
 | [TSUClaimsMap](TSUClaimsMap/README.md) | Show FTB Chunks claims and public display names on squaremap | [Server build](TSUClaimsMap/README.md#build--сборка) |
 | [TSUPollution](TSUPollution/README.md) | Model machine emissions, ventilation and smog | [Build](TSUPollution/README.md#build--сборка) · [API example](TSUPollution/observe/addon/Example.java) |
 | [TSUGeology](TSUGeology/README.md) | Mineral deposits, sampling and a standalone simulator | [Mod and simulator](TSUGeology/README.md#build--сборка) |
@@ -15,6 +16,6 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 
 **Русский:** моды собираются отдельно. Для TSURetrogen начни с [инструкции сборки](TSURetrogen/BUILD.md#русский). Версия в исходниках не означает, что мод выпущен.
 
-Licenses are per project. [TSUBlueprintGadget](TSUBlueprintGadget/LICENSE) and [TSULongTracks](TSULongTracks/LICENSE) use MIT with Commons Clause and allow voluntary server donations. TSURetrogen, [TSUClaimsMap](TSUClaimsMap/LICENSE), [TSUPollution](TSUPollution/LICENSE) and [TSUGeology](TSUGeology/LICENSE) use [MIT + NO CLAUDE (MITNC-1.0)](TSURetrogen/LICENSE), not standard MIT. [TSUBiters](TSUBiters/LICENSE) separates MITNC-1.0 code from CC BY-NC 4.0 artwork, including model geometry in Java. No repository-wide relicensing is implied.
+Licenses are per project. [TSUBlueprintGadget](TSUBlueprintGadget/LICENSE), [TSULongTracks](TSULongTracks/LICENSE) and [TSUTrains](TSUTrains/LICENSE) use MIT with Commons Clause and allow voluntary server donations. TSURetrogen, [TSUClaimsMap](TSUClaimsMap/LICENSE), [TSUPollution](TSUPollution/LICENSE) and [TSUGeology](TSUGeology/LICENSE) use [MIT + NO CLAUDE (MITNC-1.0)](TSURetrogen/LICENSE), not standard MIT. [TSUBiters](TSUBiters/LICENSE) separates MITNC-1.0 code from CC BY-NC 4.0 artwork, including model geometry in Java. No repository-wide relicensing is implied.
 
 [Contributing / Участие](CONTRIBUTING.md) · [Versioning](docs/versioning.md)

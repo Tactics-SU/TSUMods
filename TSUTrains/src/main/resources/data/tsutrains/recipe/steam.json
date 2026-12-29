@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:steam",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:controls"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:steam_engine"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ]
+}

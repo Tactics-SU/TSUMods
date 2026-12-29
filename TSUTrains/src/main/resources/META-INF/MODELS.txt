@@ -1,0 +1,16 @@
+TSU Trains 0.5.0 | Third-party 3D models
+kernelCAD Railway | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+The models were rescaled, recoloured and fitted to Create bogeys. New cabins and passenger interiors.
+The two diesel bodies and express coach are original geometry. diesel-locomotive and passenger-coach GLBs are retained as references only.
+Original pages and SHA-256 hashes of the GLBs
+https://kernelcad.com/catalog/railway/commuter-car/  EC31373F5F3CED22B413D299CD4E6DD3AA6E3C11790A206E2A7B96B18EDE59EA
+https://kernelcad.com/catalog/railway/diesel-locomotive/  477AEB8CEC781D24704BA9EEEAA4B7A70F46B94CA8EC42806C600A834B0BF014
+https://kernelcad.com/catalog/railway/electric-locomotive/  AA2BDAF767FA9FF7ABD074DBC5CA7CB2DDC9B3AFCE9233D6711A9763F9DCC33C
+https://kernelcad.com/catalog/railway/flatbed-wagon/  73A9AF5339027CBE4F7AFC8BC4910B1E1E9A69A831E6D6346AA5A127CEACB6A5
+https://kernelcad.com/catalog/railway/freight-boxcar/  9CEED87E305EAAE85D13864F5850CE948AC7633E611084332566E452FD266BF8
+https://kernelcad.com/catalog/railway/hopper-wagon/  0CEE7B571EC169ED6AE735BA871A3298C4DAEDDBBEDF0531AFC5ED7A3AB8B7F2
+https://kernelcad.com/catalog/railway/lumber-wagon/  8F448CC4EB262682DCFFAA84D64C15B6B313E734A0F47E9E8926C7289EE23F95
+https://kernelcad.com/catalog/railway/mail-car/  61B734F1405D2CC5CF5CA40074197FE851A53935538FE4629D241274AED2F645
+https://kernelcad.com/catalog/railway/passenger-coach/  5C9AA337D77121DDEBFBFE9924CBD29A9A6C6387A81353D0F094890B76E5F7B5
+https://kernelcad.com/catalog/railway/steam-locomotive/  26C08A3150BE8F71E946A2F4DB76E24C9C4521558630CE488D12D7A4C077AEAC
+https://kernelcad.com/catalog/railway/tank-wagon/  77BC981572148C87D5AB8CDAD2B32953D55B6C554A9834C7D2F0A2A68F7D8AE5

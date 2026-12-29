@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:locomotive",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "DCD",
+    "PFP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "M": {
+      "item": "create:mechanical_pump"
+    },
+    "D": {
+      "item": "create:train_door"
+    },
+    "C": {
+      "item": "create:controls"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "F": {
+      "item": "tsutrains:carriage"
+    }
+  }
+}

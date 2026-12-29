@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_part": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tsutrains:diesel_front",
+              "tsutrains:diesel_front_white",
+              "tsutrains:diesel_front_orange",
+              "tsutrains:diesel_front_magenta",
+              "tsutrains:diesel_front_light_blue",
+              "tsutrains:diesel_front_yellow",
+              "tsutrains:diesel_front_lime",
+              "tsutrains:diesel_front_pink",
+              "tsutrains:diesel_front_light_gray",
+              "tsutrains:diesel_front_purple",
+              "tsutrains:diesel_front_blue",
+              "tsutrains:diesel_front_brown",
+              "tsutrains:diesel_front_green",
+              "tsutrains:diesel_front_red",
+              "tsutrains:diesel_front_black"
+            ]
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "tsutrains:paint/diesel_front/gray"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_part",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tsutrains:paint/diesel_front/gray"
+    ]
+  }
+}

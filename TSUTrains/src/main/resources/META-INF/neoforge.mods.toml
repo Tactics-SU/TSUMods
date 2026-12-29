@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MIT-Commons-Clause-Server-Donations"
+[[mixins]]
+config="tsutrains.mixins.json"
+[[mods]]
+authors="DarkKlaine"
+modId="tsutrains"
+version="${modVersion}"
+displayName="TSU Trains"
+description="Locomotives, freight cars and passenger coaches for Create. Base pack models adapted from kernelCAD (CC0)."
+[[dependencies.tsutrains]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tsutrains]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"

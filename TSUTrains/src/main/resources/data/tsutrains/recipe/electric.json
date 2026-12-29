@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:electric",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsutrains:carriage"
+    },
+    {
+      "item": "create:controls"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "create:train_door"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "minecraft:copper_block"
+    }
+  ]
+}

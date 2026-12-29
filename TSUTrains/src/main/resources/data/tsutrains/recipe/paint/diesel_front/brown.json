@@ -1,0 +1,61 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:diesel_front_brown",
+    "count": 1
+  },
+  "group": "tsutrains:paint_diesel_front",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "item": "tsutrains:diesel_front"
+      },
+      {
+        "item": "tsutrains:diesel_front_white"
+      },
+      {
+        "item": "tsutrains:diesel_front_orange"
+      },
+      {
+        "item": "tsutrains:diesel_front_magenta"
+      },
+      {
+        "item": "tsutrains:diesel_front_light_blue"
+      },
+      {
+        "item": "tsutrains:diesel_front_yellow"
+      },
+      {
+        "item": "tsutrains:diesel_front_lime"
+      },
+      {
+        "item": "tsutrains:diesel_front_pink"
+      },
+      {
+        "item": "tsutrains:diesel_front_gray"
+      },
+      {
+        "item": "tsutrains:diesel_front_light_gray"
+      },
+      {
+        "item": "tsutrains:diesel_front_purple"
+      },
+      {
+        "item": "tsutrains:diesel_front_blue"
+      },
+      {
+        "item": "tsutrains:diesel_front_green"
+      },
+      {
+        "item": "tsutrains:diesel_front_red"
+      },
+      {
+        "item": "tsutrains:diesel_front_black"
+      }
+    ],
+    {
+      "item": "minecraft:brown_dye"
+    }
+  ]
+}

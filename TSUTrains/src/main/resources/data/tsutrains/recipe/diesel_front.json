@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "tsutrains:diesel_front",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    "DMD",
+    "PFP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "create:controls"
+    },
+    "D": {
+      "item": "create:train_door"
+    },
+    "M": {
+      "item": "create:mechanical_pump"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "F": {
+      "item": "tsutrains:carriage"
+    }
+  }
+}

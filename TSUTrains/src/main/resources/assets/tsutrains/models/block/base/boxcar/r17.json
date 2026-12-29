@@ -1,0 +1,1 @@
+{"loader": "neoforge:obj", "model": "tsutrains:models/block/base/boxcar/r17.obj", "automatic_culling": false, "ambientocclusion": false, "textures": {"particle": "minecraft:block/gray_concrete"}}
