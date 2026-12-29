@@ -71,7 +71,7 @@ final class LibraryTree {
     }
 
     String folderTitle() {
-        return view.parent.isEmpty() ? "/" : page.getString("title");
+        return view.parent.isEmpty() ? tr("rootFolder") : page.getString("title");
     }
 
     void writePage(CompoundTag req) {
@@ -239,7 +239,7 @@ final class LibraryTree {
                             Math.min(end, cy + h) - Math.max(cy, start),
                             () -> events.choose(row, false, cy - start),
                             () -> events.choose(row, true, cy - start));
-            ui.regions.add(region);
+            ui.control(region);
             boolean hover = region.hit(ui.mouseX, ui.mouseY);
             if (hover) ui.tip = row.getString("name") + (active.equals(id) ? "\n" + tr("activeTool") : "");
             if (hover || view.id.equals(id) || view.parent.equals(id))

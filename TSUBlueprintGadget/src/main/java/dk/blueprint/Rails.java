@@ -49,10 +49,10 @@ public final class Rails {
         return CreateTracks.valid(arc, a, b);
     }
 
-    public static void schedule(Player player, ItemStack tool, RailPlan plan, UUID id) {
+    public static void schedule(Player player, ItemStack tool, RailPlan plan, net.minecraft.core.BlockPos origin, UUID id) {
         if (!(player instanceof ServerPlayer owner) || !Blueprint.supportsPaste(tool))
             return;
         var job = ServerTickHandler.buildMap.get(id);
-        if (job != null) RailPlacement.enqueue(owner, job, plan);
+        if (!plan.arcs.isEmpty()) RailPlacement.enqueue(owner, job, plan, origin, tool, id);
     }
 }

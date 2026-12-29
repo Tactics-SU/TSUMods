@@ -21,12 +21,28 @@ import java.util.List;
 
 @Mixin(value = ServerTickHandler.class, remap = false)
 abstract class DecorQueueMixin {
+    @WrapOperation(method = {"build", "exchange"}, at = @At(value = "INVOKE",
+            target = "Lcom/direwolf20/buildinggadgets2/util/BuildingUtils;removeStacksFromInventory(Lnet/minecraft/world/entity/player/Player;Ljava/util/List;ZLnet/minecraft/core/GlobalPos;Lnet/minecraft/core/Direction;)Z"))
+    private static boolean blueprint$refill(Player player, List<ItemStack> cost, boolean simulate,
+            net.minecraft.core.GlobalPos bound, net.minecraft.core.Direction side, Operation<Boolean> original,
+            @Local(argsOnly = true) ServerBuildList job) {
+        boolean ok = original.call(player, cost, simulate, bound, side);
+        if (!ok && simulate && dk.blueprint.LargePaste.refill(job, player, cost))
+            ok = original.call(player, cost, true, bound, side);
+        if (ok && !simulate) dk.blueprint.LargePaste.paid(job, cost);
+        return ok;
+    }
+
     @org.spongepowered.asm.mixin.injection.Inject(method = {"build", "exchange"}, cancellable = true,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;canSurvive(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z"))
     private static void blueprint$checkPair(ServerBuildList job, Player player,
             org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci,
             @Local(index = 7) BlockPos pos, @Local(index = 8) BlockState state,
             @Local com.direwolf20.buildinggadgets2.util.datatypes.StatePos cell) {
+        if (dk.blueprint.PastePayments.occupied(job, pos, state)) {
+            ci.cancel();
+            return;
+        }
         if (cell instanceof dk.blueprint.FillCell marker && marker.occupied
                 && dk.blueprint.FillCell.keepAt(marker, job.level, pos)) {
             ci.cancel();
@@ -50,6 +66,7 @@ abstract class DecorQueueMixin {
         if (dk.blueprint.PairedBlocks.primary(to) && DecorPlacement.plannedPair(job, render.getBlockPos()))
             dk.blueprint.PairedBlocks.place(job.level, render.getBlockPos(), to);
         else original.call(render, from, to, animation);
+        dk.blueprint.PastePayments.committed(job);
     }
 
     @WrapOperation(method = {"build", "exchange"}, at = @At(value = "INVOKE",

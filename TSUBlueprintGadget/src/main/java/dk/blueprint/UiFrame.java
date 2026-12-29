@@ -19,6 +19,47 @@ final class UiFrame {
     }
 
     final List<Region> regions = new ArrayList<>();
+    private final List<Region> controls = new ArrayList<>();
+    private int focus = -1;
+    private String scope = "";
+
+    void control(Region region) {
+        regions.add(region);
+        controls.add(region);
+    }
+
+    void resetFocus() { focus = -1; }
+
+    void highlight(GuiGraphics g, String current) {
+        if (!scope.equals(current) || focus >= controls.size()) resetFocus();
+        scope = current;
+        if (focus < 0) return;
+        var r = controls.get(focus);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 600);
+        g.renderOutline(r.x - 1, r.y - 1, r.w + 2, r.h + 2, 0xffffce72);
+        g.pose().popPose();
+    }
+
+    boolean step(boolean backwards, boolean hasField) {
+        if (controls.isEmpty()) return false;
+        int next = focus < 0 ? (backwards ? controls.size() - 1 : 0) : focus + (backwards ? -1 : 1);
+        if (hasField && (next < 0 || next >= controls.size())) {
+            resetFocus();
+            return false;
+        }
+        focus = Math.floorMod(next, controls.size());
+        return true;
+    }
+
+    boolean activate(String current) {
+        if (focus < 0 || focus >= controls.size() || !scope.equals(current)) return false;
+        var r = controls.get(focus);
+        resetFocus();
+        r.click.run();
+        return true;
+    }
+
     final Font font;
     int mouseX, mouseY;
     String tip = "";
@@ -49,6 +90,7 @@ final class UiFrame {
 
     void clear() {
         regions.clear();
+        controls.clear();
         placePivot = null;
         tip = "";
     }
@@ -166,7 +208,7 @@ final class UiFrame {
     void tab(GuiGraphics g, int x, int y, int w, String label, PanelIcon icon,
             boolean selected, Runnable action) {
         var region = new Region(x, y, w, 18, action, () -> {});
-        regions.add(region);
+        control(region);
         boolean hover = region.hit(mouseX, mouseY);
         g.fill(x, y, x + w, y + 18, hover ? 0xff365b72 : selected ? 0xff234b63 : 0xff20374a);
         g.renderOutline(x, y, w, 18, selected || hover ? 0xff75d6ff : 0xff638299);
@@ -185,7 +227,7 @@ final class UiFrame {
 
     void button(GuiGraphics g, int a, int c, int w, String label, Runnable action, boolean accent) {
         Region region = new Region(a, c, w, 16, action, () -> {});
-        regions.add(region);
+        control(region);
         boolean hover = region.hit(mouseX, mouseY);
         g.fill(a, c, a + w, c + 16, accent ? (hover ? 0xffbbecff : 0xff75d6ff)
                 : (hover ? 0xff365b72 : 0xff20374a));

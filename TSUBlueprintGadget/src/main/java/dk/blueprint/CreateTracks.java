@@ -43,7 +43,8 @@ final class CreateTracks {
                 var arc = new RailPlan.Arc(end(c, origin, true), end(c, origin, false),
                         c.getMaterial().id.toString(), c.hasGirder,
                         c.smoothing == null ? 0 : c.smoothing.getFirst(),
-                        c.smoothing == null ? 0 : c.smoothing.getSecond());
+                        c.smoothing == null ? 0 : c.smoothing.getSecond(),
+                        RailPlan.Grade.from(c.write(entry.getKey())));
                 if (arcs.size() == RailPlan.LIMIT) {
                     player.displayClientMessage(Component.translatable(
                             "blueprint_gadget.rails_limit", RailPlan.LIMIT), false);
@@ -62,6 +63,9 @@ final class CreateTracks {
         // Codes may be supplied by another player. Only accept the track's real directions.
         if (!aligned(arc.a(), a) || !aligned(arc.b(), b)) return false;
         var curve = curve(arc, BlockPos.ZERO);
+        // A missing or incompatible Long Tracks must not silently change the route.
+        if (arc.grade() != null && !arc.grade().equals(RailPlan.Grade.from(curve.write(BlockPos.ZERO))))
+            return false;
         return curve.getLength() > .1 && curve.getLength() <= 512
                 && curve.getHandleLength() <= 512 && curve.getTrackItemCost() > 0;
     }
@@ -87,7 +91,11 @@ final class CreateTracks {
                 true, arc.girder(), TrackMaterial.ALL.get(ResourceLocation.parse(arc.material())));
         if (arc.smoothA() != 0 || arc.smoothB() != 0)
             curve.smoothing = Couple.create(arc.smoothA(), arc.smoothB());
-        return curve;
+        if (arc.grade() == null) return curve;
+        // Let Long Tracks rebuild its profile before Create resolves length and cost.
+        var tag = curve.write(from);
+        arc.grade().apply(tag);
+        return new BezierConnection(tag, from);
     }
 
     static BlockState girder() {

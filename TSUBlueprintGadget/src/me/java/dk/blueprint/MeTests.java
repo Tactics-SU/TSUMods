@@ -167,7 +167,95 @@ public class MeTests {
             tool.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
             h.assertTrue(storage.extract(gold, 10, Actionable.SIMULATE, source) == 8, "duplicate fetch");
             System.out.println("ME auto paste PASSED");
-            h.succeed();
+            largePaste(h, p, tool, drive, target.above(8));
+        });
+    }
+
+    private static void largePaste(GameTestHelper h, net.minecraft.server.level.ServerPlayer p,
+            ItemStack tool, DriveBlockEntity drive, BlockPos target) {
+        var storage = drive.getMainNode().getGrid().getStorageService().getInventory();
+        var key = AEItemKey.of(Items.GOLD_BLOCK);
+        var source = IActionSource.ofPlayer(p);
+        storage.insert(key, 150, Actionable.MODULATE, source);
+        var cells = new ArrayList<StatePos>();
+        for (int i = 0; i < 16384; i++)
+            cells.add(new StatePos((i < 130 ? Blocks.GOLD_BLOCK : Blocks.AIR).defaultBlockState(),
+                    new BlockPos(i % 16, i / 256, i / 16 % 16)));
+        var row = new CompoundTag();
+        row.putString("id", java.util.UUID.randomUUID().toString());
+        row.putString("name", "Batch");
+        new GadgetStorage(tool, BG2Data.get(p.server.overworld())).activate(row, cells);
+        var power = tool.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM);
+        power.receiveEnergy(10000, false);
+        int start = power.getEnergyStored();
+        GadgetNBT.setAnchorPos(tool, target.below());
+        tool.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+        h.assertTrue(LargePaste.cancel(p, tool) && power.getEnergyStored() == start, "cancel before FE debit");
+        GadgetNBT.setAnchorPos(tool, target.below());
+        tool.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+        h.assertTrue(storage.extract(key, 200, Actionable.SIMULATE, source) == 158, "premature withdrawal");
+        h.runAfterDelay(220, () -> {
+            for (int i = 0; i < 130; i++)
+                h.assertTrue(h.getLevel().getBlockState(target.offset(cells.get(i).pos)).is(Blocks.GOLD_BLOCK),
+                        "missing batch block " + i);
+            h.assertTrue(storage.extract(key, 200, Actionable.SIMULATE, source) == 28, "batch balance");
+            h.assertTrue(p.getInventory().countItem(Items.GOLD_BLOCK) == 0, "unused batch");
+            h.assertTrue(start - power.getEnergyStored() == 130 *
+                    com.direwolf20.buildinggadgets2.util.BuildingUtils.getEnergyCost(tool), "batch FE");
+            if (!Boolean.getBoolean("blueprint.stability")) {
+                h.succeed();
+                return;
+            }
+            var next = target.above(3);
+            storage.insert(key, 150, Actionable.MODULATE, source);
+            power.receiveEnergy(20000, false);
+            int before = power.getEnergyStored();
+            GadgetNBT.setAnchorPos(tool, next.below());
+            tool.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+            h.runAfterDelay(1, new Runnable() {
+                int ticks;
+
+                @Override public void run() {
+                    long left = storage.extract(key, 200, Actionable.SIMULATE, source);
+                    if (left == 178) {
+                        h.assertTrue(++ticks < 100, "no first ME refill");
+                        h.runAfterDelay(1, () -> run());
+                        return;
+                    }
+                    h.assertTrue(left == 114, "first batch must be exactly 64");
+                    // The player takes the wireless terminal out of the hotbar and inventory.
+                    var terminal = p.getInventory().removeItemNoUpdate(1);
+                    h.runAfterDelay(200, () -> {
+                        int placed = 0;
+                        for (int i = 0; i < 130; i++)
+                            if (h.getLevel().getBlockState(next.offset(cells.get(i).pos)).is(Blocks.GOLD_BLOCK)) placed++;
+                        long balance = storage.extract(key, 200, Actionable.SIMULATE, source);
+                        System.out.println("STABILITY offline placed=" + placed + " ME=" + (178 - balance)
+                                + " FE=" + (before - power.getEnergyStored()));
+                        h.assertTrue(balance == 114 && placed == 64 && p.getInventory().countItem(Items.GOLD_BLOCK) == 0,
+                                "continued ME withdrawal or loss after terminal removal");
+                        int fee = com.direwolf20.buildinggadgets2.util.BuildingUtils.getEnergyCost(tool);
+                        h.assertTrue(before - power.getEnergyStored() == placed * fee, "FE charged while offline");
+                        p.getInventory().setItem(1, terminal);
+                        GadgetNBT.setAnchorPos(tool, next.below());
+                        tool.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+                        h.runAfterDelay(210, () -> {
+                            for (int i = 0; i < 130; i++)
+                                h.assertTrue(h.getLevel().getBlockState(next.offset(cells.get(i).pos)).is(Blocks.GOLD_BLOCK),
+                                        "incomplete retry after reconnect " + i);
+                            long remaining = storage.extract(key, 200, Actionable.SIMULATE, source);
+                            System.out.println("STABILITY reconnect placed=130 ME=" + (178 - remaining)
+                                    + " FE=" + (before - power.getEnergyStored()));
+                            h.assertTrue(remaining == 48 && p.getInventory().countItem(Items.GOLD_BLOCK) == 0,
+                                    "duplicate ME debit after reconnect");
+                            int expected = 130 * fee;
+                            h.assertTrue(before - power.getEnergyStored() == expected, "extra FE after reconnect "
+                                    + (before - power.getEnergyStored() - expected));
+                            h.succeed();
+                        });
+                    });
+                }
+            });
         });
     }
 
@@ -176,7 +264,7 @@ public class MeTests {
         wireless(h, true);
     }
 
-    @GameTest(template = "empty", batch = "wireless", timeoutTicks = 300)
+    @GameTest(template = "empty", batch = "wireless", timeoutTicks = 1200)
     public static void request(GameTestHelper h) throws Exception {
         wireless(h, false);
     }

@@ -137,6 +137,7 @@ class GadgetScreen extends DirectionScreen {
                 int y = first + (surface ? 3 : 1) * PITCH;
                 var toggle = button(right, y, SIDE, "g.me", () -> ClientKeys.request("toggleModeMe"));
                 toggle.setHeight(SIDE);
+                toggle.toggle = true;
                 toggle.caption = tr("side.me");
                 toggle.hint = tr("autoMe") + "\n" + tr("autoMeHint");
                 toggle.lit = () -> GadgetStorage.autoMe(tool());
@@ -241,6 +242,7 @@ class GadgetScreen extends DirectionScreen {
 
     private RadialButton button(int x, int y, int w, String key, Runnable action) {
         var b = new RadialButton(x, y, w, Component.translatable("bp." + key), ignored -> action.run());
+        b.menuWidth = width;
         b.hint = tr(key);
         return addRenderableWidget(b);
     }
@@ -253,6 +255,7 @@ class GadgetScreen extends DirectionScreen {
         var b = button(x, y, SIDE, "g." + key, click);
         b.setHeight(SIDE);
         b.label = "";
+        b.toggle = !key.equals("undo") && !key.equals("materials");
         b.caption = tr("side." + key);
         if (texture != null) b.texture = icon(texture);
         b.hint = tr("g." + key) + "\n" + tr("g.tip." + key);
@@ -365,7 +368,8 @@ class GadgetScreen extends DirectionScreen {
 
     private void drawHint(GuiGraphics g, int x, int y) {
         for (var child : children())
-            if (child instanceof RadialButton b && b.isMouseOver(x, y) && b.hint != null) ui.tip = b.hint;
+            if (child instanceof RadialButton b && b.isMouseOver(x, y) && b.hint != null)
+                ui.tip = b.hint + (b.toggle ? "\n" + tr(b.lit.getAsBoolean() ? "enabledNow" : "disabledNow") : "");
         if (ui.showTip()) {
             var hintLines = font.split(Component.literal(ui.tip), Math.min(175, width - 18));
             g.renderTooltip(font, hintLines, x, y);

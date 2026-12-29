@@ -28,6 +28,7 @@ final class PreviewPanel {
     private final PreviewSelection selection;
     private final ModelView camera;
     private final LayerView layers;
+    private boolean expandedLegend;
 
     PreviewPanel(UiFrame ui, PreviewSelection selection, Events events) {
         this.ui = ui;
@@ -131,7 +132,18 @@ final class PreviewPanel {
         }
         if (top >= panelBottom - 45) return;
         if (layers.active() && top + 44 < panelBottom - 45) {
-            top += CellLegend.draw(g, ui, previewLeft + 5, top, previewRight - previewLeft - 10, excavate);
+            boolean compact = panelBottom - panelTop < 300;
+            if (compact) {
+                int width = previewRight - previewLeft - 10;
+                int toggle = Math.min(width / 2, font.width(tr("legendToggle")) + 20);
+                ui.button(g, previewLeft + 5, top, toggle,
+                        (expandedLegend ? "− " : "+ ") + tr("legendToggle"), () -> expandedLegend = !expandedLegend);
+                g.drawString(font, ui.fit(tr(excavate ? "areaReplace" : "areaNoClear"), width - toggle - 6),
+                        previewLeft + toggle + 11, top + 4, 0xff9fe0ff);
+                top += 18;
+            }
+            if (!compact || expandedLegend)
+                top += CellLegend.draw(g, ui, previewLeft + 5, top, previewRight - previewLeft - 10, excavate);
         }
         // Тонкая сетка под моделью. Границы и заливка слоёв рисуются отдельно.
         if (!layers.active()) {

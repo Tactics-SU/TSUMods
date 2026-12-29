@@ -105,7 +105,7 @@ record FillPlan(BitSet cells, Block block, BitSet occupied, Block lining) {
     }
 
     ArrayList<StatePos> apply(ArrayList<StatePos> list) {
-        if (cells.isEmpty() || list.isEmpty()) return list;
+        if (cells.isEmpty() || list.isEmpty() || RailPlan.blocked(list)) return list;
         var min = list.getFirst().pos;
         var grid = AreaMask.of(min, list.getLast().pos);
         list.replaceAll(c -> {

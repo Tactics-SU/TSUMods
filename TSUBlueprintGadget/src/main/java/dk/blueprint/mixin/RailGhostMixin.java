@@ -39,7 +39,7 @@ abstract class RailGhostMixin {
     private static void drawTurns(RenderLevelStageEvent event, Player player, ItemStack stack,
             CallbackInfo ci) {
         if (Blueprint.supportsPaste(stack)
-                && BG2DataClient.getLookupFromUUID(GadgetNBT.getUUID(stack)) instanceof RailPlan plan)
+                && BG2DataClient.getLookupFromUUID(GadgetNBT.getUUID(stack)) instanceof RailPlan plan && !RailPlan.blocked(plan))
             RailRenderer.ghost(event, player, stack, plan);
     }
 }

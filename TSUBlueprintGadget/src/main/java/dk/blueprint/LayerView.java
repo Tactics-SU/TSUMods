@@ -37,6 +37,7 @@ final class LayerView {
     void reset() {
         close();
         remembered = false;
+        lastScale = 0;
         gridSize = gridPanX = gridPanZ = 0;
     }
 
@@ -52,6 +53,7 @@ final class LayerView {
         revision = -1;
     }
     private float fitSize;
+    private double lastScale;
     private float gridSize, gridCenterY, gridPanX, gridPanZ;
 
     private long revision = -1;
@@ -136,6 +138,13 @@ final class LayerView {
                                 (bottom - top - 8f) / rows),
                         1f,
                         48f);
+        double scale = net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale();
+        if (lastScale != 0 && scale != lastScale && gridSize > 0) {
+            // A larger GUI can leave only a strip of the previous viewport visible.
+            gridSize = fitSize;
+            gridPanX = gridPanZ = 0;
+        }
+        lastScale = scale;
         gridPanX = LayerAxis.clampPan(gridPanX, columns, gridSize);
         gridPanZ = LayerAxis.clampPan(gridPanZ, rows, gridSize);
         var horizontal = LayerAxis.project(previewLeft, previewRight, columns, gridSize, gridPanX);
@@ -256,7 +265,7 @@ final class LayerView {
         String height = UiFrame.layerLabel(layer(), selection.grid().height());
         int space = right - minus - 39;
         String status = height + " · " + (selection.restoring() ? "−" : "") + count + " " + tr("blockUnit");
-        ui.hint(minus + 17, y, space, status);
+        ui.hint(minus + 17, y, space, status + "\n" + tr("layerHelp"));
         if (font.width(height) > space) height = (layer() + 1) + "/" + selection.grid().height() + " · Y=" + layer();
         g.drawCenteredString(font, font.width(status) <= space ? status : ui.fit(height, space),
                 (minus + right - 4) / 2, y + 5, 0xffb2c9dc);

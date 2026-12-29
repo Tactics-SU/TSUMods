@@ -75,24 +75,27 @@ final class MaterialPanel {
         int missing = 0;
         for (var item : selection.materials()) if (selection.deficit(item) > 0) missing++;
         if (filter == Filter.OMITTED && !selection.filtered()) filter = Filter.ALL;
-        String badge = missing > 0 ? tr("missingShort") + " " + missing : "✓";
+        boolean unchecked = selection.materials().stream().anyMatch(m -> m.stack().isEmpty() && !selection.disabled(m));
+        String badge = missing > 0 ? tr("missingShort") + " " + missing : unchecked ? tr("unverified") : "✓";
+        if (font.width(badge) + font.width(tr("materials")) + 6 > width && missing > 0)
+            badge = tr("missingTiny") + " " + missing;
         int room = width - font.width(badge) - 5;
         g.drawString(font, ui.fit(tr("materials"), room), x, panelTop + 9, 0xfff0f7ff);
         if (!selection.materials().isEmpty()) g.drawString(font, badge, x + width - font.width(badge),
                 panelTop + 9, missing > 0 ? 0xffffd074 : 0xff79e2b0);
-        ui.hint(x, panelTop + 2, width, tr("stockHelp"));
+        ui.hint(x, panelTop + 2, width, (missing > 0 ? tr("missingShort") + " " + missing + "\n" : "") + tr("stockHelp"));
+        if (!selection.loaded()) return;
         if (toggleAutoMe != null) {
             panelBottom -= 19;
             String label = tr("autoMe");
             if (font.width(label) + 18 > width) label = tr("autoMeShort");
-            ui.button(g, x, panelBottom, width, (autoMe ? "✓ " : "– ") + label, toggleAutoMe, autoMe);
+            ui.tab(g, x, panelBottom - 1, width, (autoMe ? "✓ " : "– ") + label, null, autoMe, toggleAutoMe);
             ui.hint(x, panelBottom, width, tr("autoMe") + "\n" + tr("autoMeHint"));
         }
-        if (!selection.loaded()) return;
         drawTabs(g, x, panelTop + 29, width);
 
         int start = panelTop + 51;
-        int bottom = panelBottom - 3;
+        int bottom = panelBottom - 5;
         if (request != null) {
             bottom -= 19;
             if (missing > 0) {
@@ -102,7 +105,7 @@ final class MaterialPanel {
                         PanelIcon.TERMINAL, true, () -> action.accept(MeSupply.ALL_MISSING));
                 ui.hint(x, bottom, width, tr("meAllHint"));
             } else if (selection.loaded()) {
-                g.drawCenteredString(font, tr("supplied"), x + width / 2, bottom + 4, 0xff79e2b0);
+                g.drawCenteredString(font, ui.fit(tr(unchecked ? "itemsReady" : "supplied"), width), x + width / 2, bottom + 4, 0xff79e2b0);
             }
             if (!receipt.isEmpty()) {
                 bottom -= 14;
@@ -162,7 +165,7 @@ final class MaterialPanel {
             var target = Filter.values()[i];
             String name = tr(switch (target) {
                 case ALL -> "allTypes";
-                case MISSING -> "missingShort";
+                case MISSING -> "missingFilter";
                 case OMITTED -> "omitted";
             });
             int w = (i == 0 ? all : other) - 1;
@@ -212,7 +215,7 @@ final class MaterialPanel {
                                 selection.focusMaterial("", false);
                             else selection.focusMaterial(item.id(), off);
                         });
-        if (editable) ui.regions.add(region);
+        if (editable) ui.control(region);
         boolean hover = region.hit(ui.mouseX, ui.mouseY);
         if (selection.focus().equals(item.id()))
             g.fill(previewRight + 2, rowY, right - 2, rowY + height, 0xff235c68);
@@ -233,16 +236,19 @@ final class MaterialPanel {
         }
         left += 13;
         if (!item.stack().isEmpty()) g.renderItem(item.stack(), left, top);
+        else if (item.id().equals("block/minecraft:water"))
+            g.renderItem(net.minecraft.world.item.Items.WATER_BUCKET.getDefaultInstance(), left, top);
         else g.drawString(font, "?", left + 4, top + 4, 0xffa4c6de);
         int required = selection.need(item);
         int omitted = item.need() - required;
         int x = left + 18, width = right - x - 3;
         String count = off ? tr("omitted") : item.have() + "/" + required;
         String extra = off ? "" : low ? "  −" + (required - item.have()) : " ✓";
-        if (omitted > 0 && !off) extra += "  (−" + omitted + ")";
         String spaced = item.have() + " / " + required;
         if (!off && font.width(spaced + extra) <= width) count = spaced;
         if (font.width(count + extra) <= width) count += extra;
+        boolean water = item.id().equals("block/minecraft:water");
+        if (!off && item.stack().isEmpty()) count = water ? selection.waterMb() + " mB · ?" : required + " · ?";
         var lines = ui.wrap(item.label(), width, height > 30 ? 2 : 1);
         int textY = rowY + (height - lines.size() * 10 - 9) / 2;
         for (var line : lines) {
@@ -250,7 +256,7 @@ final class MaterialPanel {
             if (off) g.fill(x, textY + 4, x + font.width(line), textY + 5, 0xffb2c9dc);
             textY += 10;
         }
-        g.drawString(font, ui.fit(count, width), x, textY + 1, off ? 0xffb2c9dc : low ? 0xffffd074 : 0xff79e2b0);
+        g.drawString(font, ui.fit(count, width), x, textY + 1, off || item.stack().isEmpty() ? 0xffb2c9dc : low ? 0xffffd074 : 0xff79e2b0);
         if (hover) {
             ui.tip =
                     item.label()
@@ -262,6 +268,8 @@ final class MaterialPanel {
                             + tr("required")
                             + " "
                             + required;
+            if (item.stack().isEmpty())
+                ui.tip = item.label() + "\n" + (water ? selection.waterMb() + " mB · " : "") + tr("noStockCheck");
             if (omitted > 0)
                 ui.tip +=
                         "\n"

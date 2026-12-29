@@ -85,7 +85,10 @@ public enum GadgetMode {
                 player.displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.g.noCopy"), true);
                 if (!tab) return;
                 GadgetNBT.setMode(tool, new Copy());
-            } else GadgetNBT.setMode(tool, new Paste());
+            } else {
+                GadgetNBT.setMode(tool, new Paste());
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.placeCopy"), true);
+            }
             GadgetNBT.clearAnchorPos(tool);
             player.containerMenu.broadcastChanges();
             return;

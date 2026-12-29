@@ -29,7 +29,7 @@ final class AreaEditor {
     private final AreaDraft draft;
     private AreaDraft.Tool tool = AreaDraft.Tool.BRUSH;
     private final List<Block> palette = new ArrayList<>();
-    private boolean picking, invalid;
+    private boolean picking, invalid, rectangle;
     private int page;
     private int left, top, size, bottom, right;
     private double zoom = 1, panX, panY;
@@ -84,7 +84,7 @@ final class AreaEditor {
         int id = cell(x, y);
         if (id < 0) return;
         invalid = false;
-        draft.begin(id, tool, button == 1);
+        draft.begin(id, tool, button == 1, rectangle);
     }
 
     void release() { draft.release(); }
@@ -111,6 +111,13 @@ final class AreaEditor {
         panX = (x - cx) - (x - cx - panX) * zoom / old;
         panY = (y - cy) - (y - cy - panY) * zoom / old;
     }
+
+    boolean changed() {
+        return !draft.area().equals(selection.area()) || !draft.air().equals(selection.air())
+                || !draft.plan().equals(selection.fill());
+    }
+
+    boolean paletteOpen() { return picking; }
 
     boolean back() {
         if (!picking) return false;
@@ -217,13 +224,16 @@ final class AreaEditor {
         int chooser = start + 116 + group;
         ui.button(g, chooser, 6, end - chooser, "", this::openPalette);
         g.renderItem(material.asItem().getDefaultInstance(), chooser + 2, 6);
-        g.drawString(ui.font, ui.fit(material.getName().getString(), end - chooser - 33), chooser + 20, 10, -1);
+        String paletteKind = tr(tool == AreaDraft.Tool.OCCUPIED ? "paletteOccupied" : "paletteFill");
+        String materialName = material.getName().getString();
+        g.drawString(ui.font, ui.fit(end - chooser >= 112 ? paletteKind + " · " + materialName : materialName, end - chooser - 33), chooser + 20, 10, -1);
         g.drawString(ui.font, "▼", end - 11, 10, 0xff9fe0ff);
         ui.hint(chooser, 6, end - chooser, material.getName().getString() + "\n" + tr(tool == AreaDraft.Tool.OCCUPIED ? "occupiedHint" : "fillHint"));
         int x = start;
         for (var option : AreaDraft.Tool.values()) {
-            int w = (bar - 15) / 6;
-            String label = tr(option.label);
+            if (option == AreaDraft.Tool.RECTANGLE) continue;
+            int w = (bar - 12) / 5;
+            String label = tr(option == AreaDraft.Tool.AIR && replace ? "tool.AIR" : option.label);
             if (ui.font.width(label) > w - 5) label = tr("tool." + option.name());
             ui.tab(g, x, 27, w, label, null, tool == option, () -> tool = option);
             ui.hint(x, 27, w, tr(option.label) + "\n" + switch (option) {
@@ -237,10 +247,16 @@ final class AreaEditor {
             x += w + 3;
         }
         x = start;
+        boolean narrow = bar < 433;
+        int shapeWidth = narrow ? 32 : 82;
+        ui.tab(g, x, 49, shapeWidth, tr(rectangle ? (narrow ? "rectangleTiny" : "rectangle") : "brushMode"),
+                null, rectangle, () -> rectangle = !rectangle);
+        ui.hint(x, 49, shapeWidth, tr("areaRectangleHint"));
+        x += shapeWidth + 6;
         for (int i = 0; i < 3; i++) {
             int sign = i == 2 ? -1 : i;
-            String label = i == 0 ? tr(single ? "wholeLayer" : "wholeVolume") : i == 1 ? "↘" : "↗";
-            int span = i == 0 ? 72 : 19;
+            String label = i == 0 ? tr(narrow ? "areaAll" : single ? "wholeLayer" : "wholeVolume") : i == 1 ? "↘" : "↗";
+            int span = i == 0 ? (narrow ? 32 : 64) : 18;
             ui.tab(g, x, 49, span, label, null, sign == 0 ? draft.allIncluded() : draft.direction() == sign, () -> {
                 draft.preset(sign);
                 invalid = false;
@@ -248,14 +264,19 @@ final class AreaEditor {
             ui.hint(x, 49, span, i == 0 ? tr("presetHint") : tr("shapeHint"));
             x += span + 3;
         }
+        String spanLabel = tr(narrow ? "widthTiny" : "g.width");
+        int labelWidth = ui.font.width(spanLabel) + 5;
+        g.drawString(ui.font, spanLabel, x + 2, 54, 0xffaac7dd);
+        x += labelWidth;
         ui.button(g, x, 50, 16, "−", () -> draft.resize(-2));
         g.drawCenteredString(ui.font, Integer.toString(draft.span()), x + 29, 54, 0xff9fe0ff);
         ui.button(g, x + 42, 50, 16, "+", () -> draft.resize(2));
         ui.hint(x, 50, 58, tr("shapeHint"));
-        int undo = Math.min(108, bar - 228);
-        ui.button(g, end - undo, 50, undo, tr("areaUndo") + (undo >= 98 ? " (" + draft.steps() + ")" : ""), this::undo);
+        int undo = Math.min(108, end - x - 112);
+        ui.button(g, end - undo, 50, undo, tr(undo < 78 ? "undoTiny" : "areaUndo") + (undo >= 98 ? " (" + draft.steps() + ")" : ""), this::undo);
         ui.hint(end - undo, 50, undo, tr("areaUndoHint"));
         ui.button(g, end - undo - 49, 50, 46, tr("fitLayer"), () -> { panX = panY = 0; zoom = 1; });
+        ui.hint(end - undo - 49, 50, 46, tr("areaPan"));
         int w = grid.width(), d = grid.depth();
         int fit = Math.max(1, Math.min(52, Math.min((right - 12) / w, (bottom - GRID_TOP - 4) / d)));
         size = Math.max(1, (int) Math.round(fit * zoom));
@@ -348,6 +369,7 @@ final class AreaEditor {
             else invalid = true;
         }, true);
         ui.hint(end - 70, height - 21, 70, tr("areaApplyHint"));
+        ui.hint(start, bottom + 16, bar, hint + "\n" + tr("areaPan"));
         if (picking) palette(g, width, height);
     }
 }

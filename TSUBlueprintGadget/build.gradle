@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'dk.blueprint'
-version = '0.20.0'
+version = '0.20.4'
 base.archivesName = 'tsublueprintgadget'
 
 // Версия в метаданных NeoForge и имени JAR берётся из одной настройки.
@@ -54,6 +54,10 @@ if (gameTests || integration || smoke) {
 }
 
 if (gameTests) {
+    if (providers.gradleProperty('stability').isPresent()) {
+        sourceSets.main.java.srcDir 'src/stability/java'
+        neoForge.runs.gameTestServer.systemProperty 'blueprint.stability', 'true'
+    }
     sourceSets.main.java.srcDir 'src/gameTest/java'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
 }
@@ -103,6 +107,8 @@ if (integration) {
     sourceSets.main.java.srcDir 'src/integration/java'
     dependencies {
         implementation fileTree('libs/integration') { include '*.jar' }
+        if (providers.gradleProperty('longTracks').isPresent())
+            implementation files('libs/optional/tsulongtracks-0.6.0.jar')
         if (providers.gradleProperty('berezka').isPresent())
             implementation fileTree('libs/optional') { include 'railways-*.jar' }
     }
@@ -135,11 +141,19 @@ if (smoke && providers.gradleProperty('rails').isPresent()) {
     dependencies {
         implementation files('libs/integration/create-1.21.1-6.0.10.jar')
     }
+    if (providers.gradleProperty('longTracks').isPresent()) {
+        dependencies { implementation files('libs/optional/tsulongtracks-0.6.0.jar') }
+        neoForge.runs.client.systemProperty 'blueprint.grade', 'true'
+    }
     neoForge.runs.client.systemProperty 'blueprint.rails', 'true'
 }
 
 if (smoke && providers.gradleProperty('ui').isPresent()) {
     neoForge.runs.client.systemProperty 'blueprint.ui', 'true'
+}
+
+if (smoke && (providers.gradleProperty('ui').isPresent() ||
+        !['terrain', 'natural', 'offset', 'bounds', 'decor', 'rails'].any { providers.gradleProperty(it).isPresent() })) {
     neoForge.runs.client.programArguments.addAll('--width', '1920', '--height', '1080')
 }
 

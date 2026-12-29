@@ -50,7 +50,7 @@ final class BlueprintImport {
             response.put("stock", inventory.stock(player, pending.data()));
             return true;
         } catch (IOException e) {
-            response.putString("reason", "badCode");
+            response.putString("reason", e instanceof RailPlan.Unsupported ? "railVersion" : "badCode");
             return false;
         }
     }
@@ -69,6 +69,10 @@ final class BlueprintImport {
         boolean pasted = pending != null && pendingId.equals(key);
         var data = pasted ? pending.data() : inventory.templateData(template);
         if (data == null) return false;
+        if (RailPlan.incompatible(data)) {
+            response.putString("reason", "railVersion");
+            return false;
+        }
         data = filter.apply(player, data);
         if (data == null) {
             response.putString("reason", "emptyFilter");

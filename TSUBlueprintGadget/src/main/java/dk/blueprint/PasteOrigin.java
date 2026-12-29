@@ -17,7 +17,7 @@ final class PasteOrigin {
         if (model == null || index == UNCHANGED) return model;
         if (index < 0 || index >= model.getIntArray("statelist").length) return null;
         var cells = BG2Data.statePosListFromNBTMapArray(model);
-        if (index >= cells.size()) return null;
+        if (index >= cells.size() || RailPlan.blocked(cells)) return null;
         var origin = cells.get(index).pos;
         if (origin.equals(BlockPos.ZERO)) return model;
 
@@ -39,7 +39,7 @@ final class PasteOrigin {
         if (cells instanceof RailPlan plan) {
             var arcs = plan.arcs.stream().map(arc -> new RailPlan.Arc(
                     shift(arc.a(), origin), shift(arc.b(), origin), arc.material(),
-                    arc.girder(), arc.smoothA(), arc.smoothB())).toList();
+                    arc.girder(), arc.smoothA(), arc.smoothB(), arc.grade())).toList();
             RailPlan.save(new RailPlan(new ArrayList<>(), arcs), result);
         }
         return result;

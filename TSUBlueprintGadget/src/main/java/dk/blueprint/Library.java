@@ -163,6 +163,7 @@ public final class Library {
             var cells = data.getCopyPasteList(uuid, false);
             if (cells == null || cells.isEmpty()) return;
             var mirror = operation.equals("mirrorX") ? BlueprintTransform.X : BlueprintTransform.Z;
+            if (RailPlan.blocked(cells)) return;
             data.addToCopyPaste(uuid, mirror.apply(cells));
             GadgetNBT.setCopyUUID(tool);
             player.containerMenu.broadcastChanges();
@@ -234,6 +235,10 @@ public final class Library {
             if (!model || mode == LibraryMode.READ_TEMPLATE) return false;
             var original = catalog.read(row);
             if (!GadgetStorage.validModel(original)) return false;
+            if (RailPlan.incompatible(original)) {
+                response.putString("reason", "railVersion");
+                return false;
+            }
             chosen = filter.apply(player, original);
             if (chosen == null) {
                 response.putString("reason", "emptyFilter");
@@ -272,7 +277,7 @@ public final class Library {
                     folder = FolderCode.decode(offset == 0 ? tail : parts.append(tail).toString(), player.level(), response);
                     return true;
                 } catch (IOException e) {
-                    response.putString("reason", "badCode");
+                    response.putString("reason", e instanceof RailPlan.Unsupported ? "railVersion" : "badCode");
                     return false;
                 }
             }
@@ -393,6 +398,10 @@ public final class Library {
         if (fromInventory ? !mode.handheld() : !model) return false;
         var data = fromInventory ? inventory.templateData(source(player, id)) : catalog.read(row);
         if (fromInventory ? data == null : !GadgetStorage.validModel(data)) return false;
+        if (RailPlan.incompatible(data)) {
+            response.putString("reason", "railVersion");
+            return false;
+        }
         if (!fromInventory && GadgetStorage.selected(tool).equals(id)) {
             storage.previewFilter(response, data);
         }

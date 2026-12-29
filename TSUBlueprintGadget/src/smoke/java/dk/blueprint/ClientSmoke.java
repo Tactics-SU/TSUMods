@@ -45,8 +45,7 @@ public class ClientSmoke {
         System.out.println("Blueprint smoke stage " + stage + " " + mc.screen);
         if (ticks > 1500
                 || mc.screen instanceof net.minecraft.client.gui.screens.DisconnectedScreen) {
-            mc.stop();
-            return;
+            throw new AssertionError("Client scenario stalled or disconnected at stage " + stage);
         }
         if (stage == 0 && mc.screen instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen) {
             mc.screen.onClose();
@@ -163,7 +162,7 @@ public class ClientSmoke {
             stage++;
         } else if (stage == 3 || stage == 6 || stage == 9) {
             if (!(mc.screen instanceof LibraryScreen screen)) return;
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 4 || stage == 7) {
             if (mc.screen instanceof LibraryScreen) return;
@@ -182,6 +181,12 @@ public class ClientSmoke {
                                                             false)));
             stage++;
         }
+    }
+
+    private static int modelRight(LibraryScreen screen) {
+        int margin = screen.width / 20;
+        var panels = PanelLayout.calculate(screen.width - 2 * margin, PanelLayout.Page.LIBRARY, false, 0, 0);
+        return screen.width - margin - panels.materials();
     }
 
     private static void gadgetAndScale(Minecraft mc) {
@@ -204,7 +209,7 @@ public class ClientSmoke {
                     });
             stage++;
         } else if (stage == 11 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .17, screen.height * .05 + 75, 0);
+            screen.mouseClicked(screen.width * .17, screen.height / 20 + 98, 0);
             stage++;
         } else if (stage == 12 || stage == 13) {
             Screenshot.grab(
@@ -218,7 +223,7 @@ public class ClientSmoke {
             }
             stage++;
         } else if (stage == 14 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 15 && mc.screen == null) {
             var stack = mc.player.getMainHandItem();
@@ -261,13 +266,13 @@ public class ClientSmoke {
                     });
             stage++;
         } else if (stage == 17 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .54, screen.height * .05 + 10, 0);
+            screen.mouseClicked(modelRight(screen) - 46, screen.height / 20 + 12, 0);
             stage = 18;
         } else if (stage == 18 && mc.screen instanceof LibraryScreen screen) {
             screen.mouseClicked(screen.width * .16, screen.height * .05 + 65, 0);
             stage = 102;
         } else if (stage == 102 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 103 && mc.screen instanceof LibraryScreen screen) {
             Screenshot.grab(
@@ -278,7 +283,7 @@ public class ClientSmoke {
             screen.mouseClicked(screen.width / 2 + 50, screen.height / 2 + 27, 0);
             stage++;
         } else if (stage == 104 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .16, screen.height * .05 + 99, 0);
+            screen.mouseClicked(screen.width * .16, screen.height / 20 + 108, 0);
             stage = 19;
         } else if (stage == 19 && mc.screen instanceof LibraryScreen screen) {
             Screenshot.grab(
@@ -286,7 +291,7 @@ public class ClientSmoke {
                     "inventory.png",
                     mc.getMainRenderTarget(),
                     System.out::println);
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 20 && mc.screen == null) {
             var stack = mc.player.getMainHandItem();
@@ -319,7 +324,7 @@ public class ClientSmoke {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         if (stage == 21 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .16, screen.height - screen.height / 20 - 30, 0);
+            screen.mouseClicked(screen.width * .16, screen.height - screen.height / 20 - 11, 0);
             stage++;
         } else if (stage == 22 && mc.screen instanceof LibraryScreen screen) {
             Screenshot.grab(
@@ -364,7 +369,7 @@ public class ClientSmoke {
                         "tree.png",
                         mc.getMainRenderTarget(),
                         System.out::println);
-            int y = screen.height / 20 + 59 + ((stage == 107 || stage == 108) ? 16 : 0);
+            int y = screen.height / 20 + (stage == 106 ? 75 : stage == 109 ? 88 : 108);
             screen.mouseClicked(screen.width * .16, y, 0);
             stage++;
         } else if (stage == 110 && mc.screen instanceof LibraryScreen screen) {
@@ -373,10 +378,10 @@ public class ClientSmoke {
                     "collapsed.png",
                     mc.getMainRenderTarget(),
                     System.out::println);
-            screen.mouseClicked(screen.width * .16, screen.height / 20 + 75, 0);
+            screen.mouseClicked(screen.width * .16, screen.height / 20 + 98, 0);
             stage++;
         } else if (stage == 111 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 112 && mc.screen == null) {
             if (!"Мост".equals(GadgetNBT.getTemplateName(mc.player.getMainHandItem())))
@@ -411,7 +416,7 @@ public class ClientSmoke {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         if (stage == 113 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .16, screen.height - screen.height / 20 - 30, 0);
+            screen.mouseClicked(screen.width * .16, screen.height - screen.height / 20 - 11, 0);
             stage++;
         } else if ((stage == 114 || stage == 115) && mc.screen instanceof LibraryScreen screen) {
             screen.mouseClicked(screen.width / 2 - 50, screen.height / 2 + 26, 0);
@@ -435,15 +440,15 @@ public class ClientSmoke {
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         if (stage == 118 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .54, screen.height * .05 + 10, 0);
+            screen.mouseClicked(modelRight(screen) - 46, screen.height / 20 + 12, 0);
             stage++;
         } else if (stage == 119 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .16, screen.height / 20 + 124, 0);
+            screen.mouseClicked(screen.width * .16, screen.height / 20 + 134, 0);
             stage++;
         } else if (stage == 120 && mc.screen instanceof LibraryScreen screen) {
             Screenshot.grab(
                     mc.gameDirectory, "device.png", mc.getMainRenderTarget(), System.out::println);
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 121 && mc.screen instanceof LibraryScreen screen) {
             screen.keyPressed(257, 0, 0);
@@ -509,7 +514,7 @@ public class ClientSmoke {
 
     private static void materialFilter(Minecraft mc) {
         if (stage == 125 && mc.screen instanceof LibraryScreen screen) {
-            screen.mouseClicked(screen.width * .16, screen.height / 20 + 75, 0);
+            screen.mouseClicked(screen.width * .16, screen.height / 20 + 98, 0);
             stage++;
         } else if (stage >= 126 && stage <= 128 && mc.screen instanceof LibraryScreen screen) {
             if (stage == 126)
@@ -519,12 +524,12 @@ public class ClientSmoke {
                         mc.getMainRenderTarget(),
                         System.out::println);
             screen.mouseClicked(
-                    screen.width * .81, screen.height / 20 + 30 + 18 * (stage - 124), 0);
+                    screen.width * .81, screen.height / 20 + 63 + 27 * (stage - 124), 0);
             stage++;
         } else if (stage == 129 && mc.screen instanceof LibraryScreen screen) {
             Screenshot.grab(
                     mc.gameDirectory, "shell.png", mc.getMainRenderTarget(), System.out::println);
-            screen.mouseClicked(screen.width * .54, screen.height * .95 - 10, 0);
+            screen.mouseClicked(modelRight(screen) - 25, screen.height - screen.height / 20 - 13, 0);
             stage++;
         } else if (stage == 130 && mc.screen == null) {
             var tool = mc.player.getMainHandItem();

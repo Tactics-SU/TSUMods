@@ -89,7 +89,7 @@ final class TemplatePanel {
         String label = Component.translatable("bp.destination", folder).getString();
         g.drawString(
                 font,
-                ui.fit(label, previewLeft - panelLeft - 8),
+                ui.fit(folder.equals(tr("rootFolder")) ? folder : label, previewLeft - panelLeft - 8),
                 panelLeft + 4,
                 panelTop + 48,
                 0xffffce7e);
@@ -137,7 +137,7 @@ final class TemplatePanel {
                                 Math.min(end, rowY + h) - Math.max(rowY, start),
                                 () -> choose.accept(row),
                                 () -> {});
-                ui.regions.add(region);
+                ui.control(region);
                 boolean hover = region.hit(ui.mouseX, ui.mouseY);
                 if (hover) ui.tip = name + " · " + position;
                 if (hover || templateId.equals(row.getString("id")))

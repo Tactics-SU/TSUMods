@@ -49,7 +49,7 @@ public final class PairedBlocks {
         return secondary(state) ? forward.getOpposite() : forward;
     }
 
-    private static BlockState clean(BlockState state) {
+    static BlockState clean(BlockState state) {
         if (state.getBlock() instanceof BedBlock) return state.setValue(BedBlock.OCCUPIED, false);
         var result = state.setValue(DoorBlock.POWERED, false);
         var visible = state.getBlock().getStateDefinition().getProperty("visible");
@@ -124,26 +124,31 @@ public final class PairedBlocks {
                 result.add(c);
                 continue;
             }
-            var partner = other(c);
-            if (pairs.get(partner) != mate(state)) {
-                skipped++;
-                continue;
-            }
-            if (secondary(state)) continue;
-            var pos = origin.offset(c.pos);
-            var second = origin.offset(partner);
-            if (level.hasChunkAt(pos) && level.hasChunkAt(second)
-                    && level.getBlockState(pos) == state && level.getBlockState(second) == mate(state)) continue;
-            if (!(tool.getItem() instanceof Blueprint.Gadget) || !free(level, player, pos, state)
-                    || EventHooks.onBlockPlace(player, BlockSnapshot.create(level.dimension(), level, second), Direction.UP)) {
-                skipped++;
-                continue;
-            }
-            result.add(new StatePos(state, c.pos));
-            result.add(new StatePos(mate(state), partner));
+            if (!appendPair(pairs, result, c, level, player, origin, tool)) skipped++;
         }
         if (skipped > 0) player.displayClientMessage(Component.translatable("bp.pairSkipped", skipped), false);
         return RailPlan.inherit(cells, result);
+    }
+
+    static boolean appendPair(java.util.Map<BlockPos, BlockState> pairs, ArrayList<StatePos> result,
+            StatePos c, Level level, Player player, BlockPos origin, ItemStack tool) {
+        var state = pairs.get(c.pos);
+        var partner = other(c);
+        if (pairs.get(partner) != mate(state)) {
+            return false;
+        }
+        if (secondary(state)) return true;
+        var pos = origin.offset(c.pos);
+        var second = origin.offset(partner);
+        if (level.hasChunkAt(pos) && level.hasChunkAt(second)
+                && level.getBlockState(pos) == state && level.getBlockState(second) == mate(state)) return true;
+        if (!(tool.getItem() instanceof Blueprint.Gadget) || !free(level, player, pos, state)
+                || EventHooks.onBlockPlace(player, BlockSnapshot.create(level.dimension(), level, second), Direction.UP)) {
+            return false;
+        }
+        result.add(new StatePos(state, c.pos));
+        result.add(new StatePos(mate(state), partner));
+        return true;
     }
 
     public static boolean primary(BlockState state) {

@@ -50,6 +50,8 @@ final class PreviewSelection {
     private BlockPos min = BlockPos.ZERO, max = BlockPos.ZERO;
     private final Consumer<String> feedback;
     private long revision;
+    private int waterSources;
+    int waterMb() { return waterSources * 1000; }
     private RailPreview rails;
     private CompoundTag source;
     private BitSet outside = new BitSet(), savedArea = new BitSet();
@@ -271,7 +273,7 @@ final class PreviewSelection {
                 });
             }
         }
-        if (cells instanceof RailPlan plan) {
+        if (cells instanceof RailPlan plan && !RailPlan.blocked(plan)) {
             rails = new RailPreview(plan);
             rails.costs((state, amount) -> {
                 var resource = resources.computeIfAbsent(state, s -> MaterialFilter.resource(s, player));
@@ -437,6 +439,7 @@ final class PreviewSelection {
         pointEdits.clear();
         skipped.clear();
         cleared.clear();
+        waterSources = 0;
         for (var cell : original) {
             var id = materialId(cell);
             int index = grid.index(cell.pos, min);
@@ -466,6 +469,8 @@ final class PreviewSelection {
                     l.frameCosts(creative, (key, n) -> decorReductions.merge(key, n, Integer::sum));
                 if (!hidden && isolate.equals(id)) omittedCells.add(cell);
             } else {
+                if (cell.state.is(net.minecraft.world.level.block.Blocks.WATER)
+                        && cell.state.getFluidState().isSource()) waterSources++;
                 model.add(cell);
                 if (isolate.isEmpty() || isolate.equals(id)) visibleCells.add(cell);
             }

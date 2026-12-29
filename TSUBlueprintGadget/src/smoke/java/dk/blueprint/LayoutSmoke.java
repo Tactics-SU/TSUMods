@@ -18,7 +18,7 @@ import java.util.ArrayList;
 final class LayoutSmoke {
     private static boolean openingFolder;
     private static int layerZoom, contourStep;
-    private static int areaStep, folderStep;
+    private static int areaStep, folderStep, guardStep;
     private static volatile String folderText;
     static void run(Minecraft mc) {
         if (ClientSmoke.stage == 1 && mc.screen == null) {
@@ -145,6 +145,16 @@ final class LayoutSmoke {
                     }
                     else if (areaStep == 8) click(screen, screen.width / 2 + 52, screen.height / 2 + 17);
                     else {
+                        if (guardStep < 2) {
+                            if (guardStep++ == 0) screen.keyPressed(256, 0, 0);
+                            else {
+                                shot(mc, "area-exit");
+                                checkGuard(screen);
+                                if (!screen.focusScope().equals("area")) throw new AssertionError("lost area");
+                            }
+                            ClientSmoke.stage = 4;
+                            return;
+                        }
                         shot(mc, "layer-fill");
                         click(screen, screen.width / 2 + 197, screen.height - 14);
                         System.out.println("Blueprint area editor PASSED");
@@ -202,6 +212,12 @@ final class LayoutSmoke {
                     throw new AssertionError("Missing material toggle");
             }
             case 11 -> {
+                if (guardStep < 4) {
+                    if (guardStep++ == 2) screen.keyPressed(256, 0, 0);
+                    else checkGuard(screen);
+                    ClientSmoke.stage = 11;
+                    return;
+                }
                 shot(mc, "filtered-3");
                 click(screen, left + (int) Math.round((screen.width - 2 * left) * .235) - 20, screen.height / 20 + 12);
             }
@@ -260,6 +276,17 @@ final class LayoutSmoke {
                 mc.player.setXRot(32);
             }
         }
+    }
+
+    private static void checkGuard(LibraryScreen screen) {
+        for (int button : new int[]{1, 2, 3, 4}) {
+            screen.mouseClicked(screen.width / 2 - 50, screen.height / 2 + 25, button);
+            if (!screen.focusScope().equals("exitDraft")) throw new AssertionError("unguarded exit " + button);
+        }
+        screen.keyPressed(258, 0, 1);
+        screen.keyPressed(257, 0, 0);
+        if (screen.focusScope().equals("exitDraft") || Minecraft.getInstance().screen != screen)
+            throw new AssertionError("keyboard cancel");
     }
 
     private static void click(LibraryScreen screen, int x, int y) {

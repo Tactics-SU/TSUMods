@@ -44,7 +44,7 @@ public final class TerrainScreen extends GadgetScreen {
         var rock = addRenderableWidget(new RadialButton(x+146, y-105, 142, text("stone"), b -> choose(true)));
         rock.item = new ItemStack(Blocks.COBBLESTONE);
         rock.lit = () -> stone;
-        addRenderableWidget(new RadialButton(x, y, ready() ? 128 : 288, text("select"), b -> onClose()));
+        addRenderableWidget(new RadialButton(x, y, ready() ? 128 : 288, text(ready() ? "reselect" : "select"), b -> onClose()));
         if (!ready()) return;
         var fill = addRenderableWidget(new RadialButton(x+136, y, 152, text("apply"), b -> {
             if (tops != null && GadgetMode.TERRAIN.matches(tool())) sendTerrain();
@@ -112,7 +112,9 @@ public final class TerrainScreen extends GadgetScreen {
         g.fill(x, y+19, x+288, y+20, 0xff38596b);
         y += 26;
         if (tops == null) {
-            var hint = !ready() ? text(bounds.start().equals(GadgetNBT.nullPos) ? "guide" : "guideEnd")
+            var hint = !ready() ? Component.translatable(bounds.start().equals(GadgetNBT.nullPos)
+                    ? "bp.terrain.guide" : "bp.terrain.guideEnd",
+                    com.direwolf20.buildinggadgets2.client.KeyBindings.menuSettings.getTranslatedKeyMessage())
                     : text(quote == null ? "wait" : quote.getString("error"));
             g.drawWordWrap(font, hint, x+2, y+29, 284, 0xfff3ddae);
         } else {

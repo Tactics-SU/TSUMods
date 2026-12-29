@@ -41,6 +41,10 @@ final class GadgetCopy {
         var source = GadgetNBT.getUUID(buffer(tool));
         var cells = world.getCopyPasteList(source, false);
         if (cells == null || cells.isEmpty()) return false;
+        if (RailPlan.blocked(cells)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.railVersion"), false);
+            return false;
+        }
         var model = TemplateInventory.model(world, source, shape(tool, true));
         if (model == null) return false;
         var working = AreaMask.working(model);

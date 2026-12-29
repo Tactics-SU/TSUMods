@@ -128,7 +128,7 @@ record AreaMask(int width, int depth, int height) {
         var cells = FillPlan.read(data).apply(BG2Data.statePosListFromNBTMapArray(data));
         var mask = read(data);
         var clear = air(data);
-        if (mask.isEmpty() && clear.isEmpty()) return cells;
+        if (RailPlan.blocked(cells) || mask.isEmpty() && clear.isEmpty()) return cells;
         var grid = of(data);
         var min = cells.getFirst().pos;
         PairedBlocks.extendMask(cells, grid, mask);

@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -24,16 +23,24 @@ import java.util.ArrayList;
 
 @Mixin(value = GadgetCopyPaste.class, remap = false)
 abstract class ExchangeMixin {
+    @org.spongepowered.asm.mixin.gen.Invoker("onAction")
+    protected abstract net.minecraft.world.InteractionResultHolder<ItemStack> blueprint$resume(
+            com.direwolf20.buildinggadgets2.util.context.ItemActionContext context);
+
     @Inject(method = "onAction", at = @At("HEAD"), cancellable = true)
     private void blueprint$checkAxes(com.direwolf20.buildinggadgets2.util.context.ItemActionContext context,
             org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.world.InteractionResultHolder<ItemStack>> ci) {
         var tool = context.stack();
         var locks = dk.blueprint.AxisLocks.read(tool);
-        if (locks.mask() == 0) return;
         var hit = com.direwolf20.buildinggadgets2.common.items.BaseGadget.getHitPos(context);
         if (!locks.reachable(context.player(), tool, dk.blueprint.AxisLocks.origin(tool, hit))) {
             context.player().displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.axesFar"), true);
             ci.setReturnValue(net.minecraft.world.InteractionResultHolder.fail(tool));
+        } else if (dk.blueprint.LargePaste.begin(context, dk.blueprint.AxisLocks.origin(tool, hit))) {
+            // Client swing already happened. The server swing belongs to queue publication.
+            ci.setReturnValue(net.minecraft.world.InteractionResultHolder.consume(tool));
+        } else if (dk.blueprint.RailChunks.defer(context, this::blueprint$resume)) {
+            ci.setReturnValue(net.minecraft.world.InteractionResultHolder.success(tool));
         }
     }
 
@@ -102,28 +109,11 @@ abstract class ExchangeMixin {
             var block = cell.state.getBlock();
             if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof IronBarsBlock) {
                 var pos = origin.offset(cell.pos);
-                if (level.hasChunkAt(pos) && sameFence(cell.state, level.getBlockState(pos))) continue;
+                if (level.hasChunkAt(pos) && dk.blueprint.LargePaste.sameFence(cell.state, level.getBlockState(pos))) continue;
             }
             placed.add(cell);
         }
         return dk.blueprint.RailPlan.inherit(cells, placed);
-    }
-
-    // Ignore only connections derived from neighbours. Keep waterlogging and mod properties.
-    // Filter before BG2 simulates material use and charges FE, including automatic ME supply.
-    @org.spongepowered.asm.mixin.Unique
-    private static boolean sameFence(BlockState desired, BlockState current) {
-        if (!current.is(desired.getBlock())) return false;
-        if (desired.getBlock() instanceof WallBlock)
-            return desired.setValue(WallBlock.UP, current.getValue(WallBlock.UP))
-                    .setValue(WallBlock.NORTH_WALL, current.getValue(WallBlock.NORTH_WALL))
-                    .setValue(WallBlock.SOUTH_WALL, current.getValue(WallBlock.SOUTH_WALL))
-                    .setValue(WallBlock.WEST_WALL, current.getValue(WallBlock.WEST_WALL))
-                    .setValue(WallBlock.EAST_WALL, current.getValue(WallBlock.EAST_WALL)) == current;
-        return desired.setValue(CrossCollisionBlock.NORTH, current.getValue(CrossCollisionBlock.NORTH))
-                .setValue(CrossCollisionBlock.SOUTH, current.getValue(CrossCollisionBlock.SOUTH))
-                .setValue(CrossCollisionBlock.WEST, current.getValue(CrossCollisionBlock.WEST))
-                .setValue(CrossCollisionBlock.EAST, current.getValue(CrossCollisionBlock.EAST)) == current;
     }
 
     @org.spongepowered.asm.mixin.Unique

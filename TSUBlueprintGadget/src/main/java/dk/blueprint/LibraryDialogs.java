@@ -64,9 +64,11 @@ final class LibraryDialogs {
                 wide(g, -22, "variant", () -> action.accept("variant"));
                 wide(g, -3, "overwrite", () -> open.accept("overwrite"));
             }
-            case "discard" -> {
+            case "exitDraft", "discard" -> {
                 line(g, tr("discardHint"), -10, 0xffffce7e);
-                command(g, 0, 20, "discardYes", "discard");
+                command(g, 0, 20, "discardYes", dialog);
+                ui.button(g, left + 107, center + 20, 105, tr("keepEditing"), cancel, true);
+                return;
             }
             case "overwrite" -> {
                 line(g, name, -23, 0xffffce7e);
@@ -128,9 +130,11 @@ final class LibraryDialogs {
 
     private void context(GuiGraphics g, boolean folder, boolean exchange) {
         command(g, 0, -22, "rename", "rename");
+        ui.hint(left, center - 22, 105, tr("rename") + " · F2");
         command(g, 1, -22, "moveTo", "move");
         if (!folder) command(g, 0, -4, "star", "star");
         ui.button(g, left + 107, center - 4, 105, tr("delete"), () -> open.accept("confirm"));
+        ui.hint(left + 107, center - 4, 105, tr("delete") + " · Delete");
         if (exchange && folder) wide(g, 20, "shareFolder", () -> action.accept("shareFolder"));
         else if (exchange) {
             ui.button(g, left, center + 20, 105, tr("export"), () -> open.accept("export"));
@@ -140,6 +144,7 @@ final class LibraryDialogs {
 
     private void line(GuiGraphics g, String text, int y, int color) {
         g.drawCenteredString(font, ui.fit(text, 208), left + 106, center + y, color);
+        if (font.width(text) > 208) ui.hint(left, center + y, 212, text);
     }
 
     private void command(GuiGraphics g, int column, int y, String label, String operation) {

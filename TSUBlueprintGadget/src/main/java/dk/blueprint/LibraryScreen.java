@@ -36,6 +36,15 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
                 .getPasteReplace(minecraft.player.getItemInHand(mode.hand())));
     }
 
+    private void leaveArea() {
+        if (!area.changed()) closeArea();
+        else {
+            pendingNavigation = this::closeArea;
+            dialog = "exitDraft";
+            ui.clear();
+        }
+    }
+
     private void closeArea() {
         area = null;
         ui.clear();
@@ -382,6 +391,10 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
             moving = "";
             return;
         }
+        if (area != null) {
+            if (!area.back()) leaveArea();
+            return;
+        }
         if (panels.tabs() && page == Page.MATERIALS) {
             work();
             return;
@@ -390,6 +403,17 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
             showTemplates(false);
             return;
         }
+        if (selection.edited()) {
+            pendingNavigation = this::finishClose;
+            dialog = "exitDraft";
+            setFocused(null);
+            ui.clear();
+            return;
+        }
+        finishClose();
+    }
+
+    private void finishClose() {
         send("close");
         minecraft.setScreen(previous);
     }
@@ -400,10 +424,13 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         if (!selection.edited()) return false;
         pendingNavigation = next;
         dialog = "discard";
+        ui.clear();
         return true;
     }
 
     private void dismiss() {
+        ui.clear();
+        ui.resetFocus();
         pendingNavigation = null;
         dialog = "";
         input.setVisible(false);
@@ -557,10 +584,12 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     public void render(GuiGraphics g, int cursorX, int cursorY, float delta) {
         ui.begin(cursorX, cursorY, dialog.isEmpty());
         if (area != null) {
-            area.draw(g, width, height, this::closeArea, () -> {
+            area.draw(g, width, height, this::leaveArea, () -> {
                 previewPanel.layer(area.layer());
                 closeArea();
             });
+            if (!dialog.isEmpty())
+                dialogs.draw(g, delta, dialog, current(), mode.handheld(), shareText, localLoot, input, conflictName, tree.folderTitle());
             tooltip(g, cursorX, cursorY);
             return;
         }
@@ -649,7 +678,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         }
         if (!panels.tabs()) {
             right -= 19;
-            ui.button(g, right, y + 1, 19, view.collapsed ? "<" : ">", () -> view.collapsed = !view.collapsed);
+            PanelIcon.PANEL.button(ui, g, right, y + 1, 19, () -> view.collapsed = !view.collapsed);
             ui.hint(right, y, 19, tr(view.collapsed ? "showMaterials" : "hideMaterials"));
             right -= 4;
         }
@@ -694,7 +723,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         if ((importing && templateId.isEmpty()) || (action.equals("select") && !selection.loaded())) {
             g.drawCenteredString(
                     font,
-                    ui.fit(tr("pick"), previewRight - previewLeft - 6),
+                    ui.fit(tr(importing ? "importPrompt" : "pick"), previewRight - previewLeft - 6),
                     (previewLeft + previewRight) / 2,
                     (panelTop + panelBottom) / 2 + 9,
                     0xffa4c6de);
@@ -753,6 +782,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     }
 
     private void tooltip(GuiGraphics g, int cursorX, int cursorY) {
+        ui.highlight(g, focusScope());
         if (ui.showTip())
             g.renderComponentTooltip(
                     font,
@@ -768,7 +798,9 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     }
 
     boolean click(double cursorX, double cursorY, int key, boolean alt) {
-        if (area != null) {
+        ui.resetFocus();
+        if (key < 0 || key > 2 || !dialog.isEmpty() && key != 0) return true;
+        if (area != null && dialog.isEmpty()) {
             for (var region : ui.regions)
                 if (region.hit(cursorX, cursorY)) {
                     if (key == 0) region.click().run();
@@ -813,8 +845,8 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
 
     @Override
     public boolean mouseDragged(double cursorX, double cursorY, int key, double dx, double dy) {
-        if (area != null) { area.drag(cursorX, cursorY, key, dx, dy); return true; }
         if (!dialog.isEmpty()) return super.mouseDragged(cursorX, cursorY, key, dx, dy);
+        if (area != null) { area.drag(cursorX, cursorY, key, dx, dy); return true; }
         if (drag == 1)
             view.left = Math.clamp((cursorX - panelLeft) / (panelRight - panelLeft), .18, .38);
         else if (drag == 2)
@@ -827,8 +859,8 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
 
     @Override
     public boolean mouseScrolled(double cursorX, double cursorY, double dx, double dy) {
-        if (area != null) { area.zoom(cursorX, cursorY, dy); return true; }
         if (!dialog.isEmpty()) return true;
+        if (area != null) { area.zoom(cursorX, cursorY, dy); return true; }
         if (cursorX < panelLeft || cursorX >= panelRight || cursorY < panelTop || cursorY >= panelBottom) return false;
         if (cursorX < previewLeft && bundle != null) bundle.scroll(dy);
         else if (cursorX < previewLeft && importing) sources.scroll(dy);
@@ -840,6 +872,11 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
 
     private void dialogAction(String action) {
         switch (action) {
+            case "exitDraft" -> {
+                Runnable next = pendingNavigation;
+                dismiss();
+                next.run();
+            }
             case "discard" -> {
                 Runnable next = pendingNavigation;
                 dismiss();
@@ -879,15 +916,34 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         dismiss();
     }
 
+    String focusScope() {
+        if (!dialog.isEmpty()) return dialog;
+        if (area != null) return area.paletteOpen() ? "palette" : "area";
+        return page + "/" + importing + "/" + view.id;
+    }
+
     @Override public boolean charTyped(char c, int mods) {
         return area != null ? area.typing(c, mods) : super.charTyped(c, mods);
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
-        if (area != null) {
+        if (key == GLFW.GLFW_KEY_TAB) {
+            var field = !dialog.isEmpty() ? input : area != null ? null : importing ? codeField : search;
+            boolean visible = field != null && field.isVisible();
+            if (ui.step((mods & GLFW.GLFW_MOD_SHIFT) != 0, visible)) setFocused(null);
+            else if (visible) setFocused(field);
+            return true;
+        }
+        if ((key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_SPACE)
+                && ui.activate(focusScope())) return true;
+        if (!dialog.isEmpty() && key == GLFW.GLFW_KEY_ESCAPE) {
+            dismiss();
+            return true;
+        }
+        if (area != null && dialog.isEmpty()) {
             if (area.searchKey(key, scan, mods)) return true;
-            if (key == GLFW.GLFW_KEY_ESCAPE && !area.back()) closeArea();
+            if (key == GLFW.GLFW_KEY_ESCAPE && !area.back()) leaveArea();
             else if (key == GLFW.GLFW_KEY_Z && hasControlDown()) area.undo();
             return true;
         }

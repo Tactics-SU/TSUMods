@@ -21,6 +21,7 @@ enum PanelIcon {
     LAYERS("layerHint", 0x020,0x0d8,0x306,0x401,0x306,0x0d8,0x421,0x306,0x0d8,0x020,0),
     PIVOT("pivotHint", 0x020,0x020,0x0f8,0x088,0x088,0x7af,0x088,0x088,0x0f8,0x020,0x020),
     TERMINAL("meAllHint", 0,0x7ff,0x401,0x5fd,0x401,0x5c1,0x401,0x7ff,0x020,0x0f8,0),
+    PANEL("hideMaterials", 0x7ff,0x409,0x409,0x409,0x409,0x409,0x409,0x409,0x409,0x409,0x7ff),
     RESET("cameraHint", 0x078,0x0fc,0x586,0x703,0x783,0x7c3,0x003,0x003,0x186,0x0fc,0x078);
 
     private final String hint;
@@ -33,11 +34,11 @@ enum PanelIcon {
 
     void button(UiFrame ui, GuiGraphics g, int x, int y, int width, Runnable action) {
         var region = new UiFrame.Region(x, y, width, 16, action, () -> {});
-        ui.regions.add(region);
+        ui.control(region);
         boolean hover = region.hit(ui.mouseX, ui.mouseY);
-        if (hover || this == RESET)
+        if (hover || this == RESET || this == PANEL)
             g.fill(x, y, x + width, y + 16, hover ? 0xff365b72 : 0xff20374a);
-        if (this == RESET)
+        if (this == RESET || this == PANEL)
             g.renderOutline(x, y, width, 16, hover ? 0xff75d6ff : 0xff638299);
         ui.hint(x, y, width, UiFrame.tr(hint));
         draw(g, x + (width - 11) / 2, y + 2, this == STAR ? 0xffffd074 : 0xffe6f4ff);

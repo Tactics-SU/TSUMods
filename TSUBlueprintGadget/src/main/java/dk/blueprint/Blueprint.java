@@ -45,6 +45,9 @@ public final class Blueprint {
         var gadget = items.register("blueprint_gadget", Gadget::new);
         items.register(bus);
         GadgetRecipe.register(bus);
+        NeoForge.EVENT_BUS.addListener(LargePaste::tick);
+        NeoForge.EVENT_BUS.addListener(PastePayments::logout);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LargePaste.clear());
         NeoForge.EVENT_BUS.addListener(DecorPlacement::tick);
         NeoForge.EVENT_BUS.addListener(TerrainFill::tick);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> TerrainFill.clear());
@@ -72,7 +75,7 @@ public final class Blueprint {
                                 gadget.get()));
         bus.addListener(
                 (RegisterPayloadHandlersEvent e) -> {
-                    var reg = e.registrar("22");
+                    var reg = e.registrar("23");
                     reg.playToServer(
                             Request.TYPE,
                             ByteBufCodecs.COMPOUND_TAG.map(Request::new, Request::data),
@@ -161,7 +164,10 @@ public final class Blueprint {
         }
 
         @Override public void undo(Level level, Player player, ItemStack stack) {
+            if (player instanceof ServerPlayer sp && (LargePaste.cancel(sp, stack) || RailChunks.cancel(sp, stack))) return;
             var id = GadgetNBT.peekUndoList(stack);
+            if (id != null && player instanceof ServerPlayer owner && Rails.enabled()
+                    && !RailPlacement.undo(owner, id)) return;
             if (id != null && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
                     .copyTag().getCompound(EXCHANGES).getBoolean(id.toString()))
                 Registration.Exchanging_Gadget.get().undo(level, player, stack);

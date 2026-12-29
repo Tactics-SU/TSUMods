@@ -133,7 +133,7 @@ final class TemplateInventory {
             return false;
         }
         var blocks = AreaMask.working(data);
-        if (blocks.isEmpty()) return false;
+        if (blocks.isEmpty() || RailPlan.blocked(blocks)) return false;
         var template = new ItemStack(Registration.Template.get());
         storage.write(template, row, blocks, true);
         // Стопка из одного листа освобождает слот для готового шаблона.
@@ -167,7 +167,7 @@ final class TemplateInventory {
         var fill = FillPlan.read(data);
         for (var block : fill.materials()) states.add(block.defaultBlockState());
         if (data.contains(RailPlan.KEY)
-                && BG2Data.statePosListFromNBTMapArray(data) instanceof RailPlan plan)
+                && BG2Data.statePosListFromNBTMapArray(data) instanceof RailPlan plan && !RailPlan.blocked(plan))
             new RailPreview(plan).costs((state, amount) -> states.add(state));
         if (data.contains(DecorData.KEY)) {
             var finishes = new java.util.HashSet<net.minecraft.world.level.block.state.BlockState>();
@@ -192,12 +192,16 @@ final class TemplateInventory {
             CompoundTag counts, ItemStack stack) {
         String key = DecorCell.domumItem(stack) ? DomumDecor.id(stack) : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if (counts.contains(key)) return;
+        counts.putInt(key, available(player, handler, stack));
+    }
+
+    static int available(ServerPlayer player, IItemHandler handler, ItemStack stack) {
         int count = BuildingUtils.countItemStacks(player, stack);
         if (handler != null)
             for (int i = 0; i < handler.getSlots(); i++) {
                 var slot = handler.getStackInSlot(i);
                 if (ItemStack.isSameItem(slot, stack) && DecorCell.sameFinish(slot, stack)) count += slot.getCount();
             }
-        counts.putInt(key, count);
+        return count;
     }
 }

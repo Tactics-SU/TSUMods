@@ -33,6 +33,45 @@ import java.util.*;
 @GameTestHolder(Blueprint.ID)
 @PrefixGameTestTemplate(false)
 public class BlueprintTests {
+    @GameTest(template = "empty", batch = "largeReplacement", timeoutTicks = 400)
+    public static void largeReplacement(GameTestHelper h) {
+        var p = survival(h, "Large");
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(0, 40, 0));
+        p.setPos(pos.west(2).getCenter());
+        p.setGameMode(GameType.CREATIVE);
+        var tool = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("blueprint_gadget:blueprint_gadget")));
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        var cells = new ArrayList<StatePos>();
+        for (int i = 0; i < 16384; i++)
+            cells.add(new StatePos((i == 0 || i >= 16300 ? Blocks.STONE : Blocks.AIR).defaultBlockState(),
+                    new BlockPos(i % 16, i / 256, i / 16 % 16)));
+        var last = pos.offset(cells.getLast().pos);
+        var row = new CompoundTag();
+        row.putString("id", UUID.randomUUID().toString());
+        row.putString("name", "Replace");
+        new GadgetStorage(tool, BG2Data.get(p.server.overworld())).activate(row, cells);
+        if (!GadgetNBT.getPasteReplace(tool))
+            GadgetNBT.toggleSetting(tool, GadgetNBT.ToggleableSettings.PASTE_REPLACE.getName());
+        level.setBlockAndUpdate(pos.east(), Blocks.DIRT.defaultBlockState());
+        GadgetNBT.setAnchorPos(tool, pos.below());
+        tool.use(level, p, InteractionHand.MAIN_HAND);
+        tool.use(level, p, InteractionHand.MAIN_HAND);
+        h.assertTrue(level.getBlockState(pos).isAir(), "synchronous paste");
+        h.runAfterDelay(130, () -> {
+            h.assertTrue(level.getBlockState(pos).is(Blocks.STONE) && level.getBlockState(last).is(Blocks.STONE)
+                    && level.getBlockState(pos.east()).isAir(), "replace with air");
+            ((Blueprint.Gadget) tool.getItem()).undo(level, p, tool);
+            h.runAfterDelay(100, () -> {
+                // BG2 paste undo removes the placed blocks. It does not restore excavated terrain.
+                h.assertTrue(level.getBlockState(pos).isAir() && level.getBlockState(last).isAir()
+                        && GadgetNBT.peekUndoList(tool) == null, "one undo across slices "
+                        + level.getBlockState(pos) + " / " + level.getBlockState(last));
+                h.succeed();
+            });
+        });
+    }
+
     // Фиксированная запись формата v1. Не создаём её текущим сериализатором,
     // чтобы перестановка групп не прошла незаметно при одновременной правке чтения и записи.
     @GameTest(template = "empty")

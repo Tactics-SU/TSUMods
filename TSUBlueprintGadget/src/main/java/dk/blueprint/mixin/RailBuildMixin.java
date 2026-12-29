@@ -5,6 +5,8 @@ import com.direwolf20.buildinggadgets2.util.datatypes.StatePos;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import dk.blueprint.GadgetMode;
 import dk.blueprint.RailPlan;
 import dk.blueprint.Rails;
@@ -23,6 +25,26 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = BuildingUtils.class, remap = false)
 abstract class RailBuildMixin {
+    @WrapOperation(method = {"build", "exchange"}, at = @At(value = "NEW",
+            target = "com/direwolf20/buildinggadgets2/util/FakeRenderingWorld"))
+    private static com.direwolf20.buildinggadgets2.util.FakeRenderingWorld blueprint$sharedWorld(
+            Level level, ArrayList<StatePos> cells, BlockPos origin,
+            Operation<com.direwolf20.buildinggadgets2.util.FakeRenderingWorld> original,
+            @Local(argsOnly = true) ItemStack tool) {
+        var world = dk.blueprint.LargePaste.world(tool);
+        return world == null ? original.call(level, cells, origin) : world;
+    }
+
+    @WrapOperation(method = {"build", "exchange"}, at = @At(value = "INVOKE",
+            target = "Lcom/direwolf20/buildinggadgets2/util/BuildingUtils;removeStacksFromInventory(Lnet/minecraft/world/entity/player/Player;Ljava/util/List;ZLnet/minecraft/core/GlobalPos;Lnet/minecraft/core/Direction;)Z"))
+    private static boolean blueprint$stock(Player player, java.util.List<ItemStack> items, boolean simulate,
+            net.minecraft.core.GlobalPos bound, net.minecraft.core.Direction side, Operation<Boolean> original,
+            @Local(argsOnly = true) ItemStack tool) {
+        if (simulate && dk.blueprint.LargePaste.planning(tool))
+            return dk.blueprint.LargePaste.stock(items, () -> original.call(player, items, true, bound, side));
+        return original.call(player, items, simulate, bound, side);
+    }
+
     // FakeRenderingWorld должен видеть обе половины, но оплачивается только одна.
     @WrapOperation(method = {"build", "exchange"}, at = @At(value = "INVOKE",
             target = "Ljava/util/ArrayList;iterator()Ljava/util/Iterator;"))
@@ -67,31 +89,57 @@ abstract class RailBuildMixin {
         return original.call(current, level, pos);
     }
 
-    @Inject(method = "build", at = @At("HEAD"))
+    @Inject(method = "build", at = @At("HEAD"), cancellable = true)
     private static void supplyBuild(Level level, Player player, ArrayList<StatePos> cells,
-            BlockPos origin, ItemStack tool, boolean items, CallbackInfoReturnable<UUID> ci) {
-        if (items) dk.blueprint.MeSupply.beforePlacement(player, tool, cells, origin, false, false);
+            BlockPos origin, ItemStack tool, boolean items, CallbackInfoReturnable<UUID> ci,
+            @Share("pasteEnergy") LocalIntRef energy) {
+        if (items && !dk.blueprint.LargePaste.planning(tool) && GadgetMode.BLUEPRINTS.matches(tool))
+            energy.set(BuildingUtils.getEnergyStored(tool));
+        if (RailPlan.blocked(cells)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.railVersion"), false);
+            ci.setReturnValue(UUID.randomUUID());
+            return;
+        }
+        if (items && !dk.blueprint.LargePaste.planning(tool)) dk.blueprint.MeSupply.beforePlacement(player, tool, cells, origin, false, false);
     }
 
-    @Inject(method = "exchange", at = @At("HEAD"))
+    @Inject(method = "exchange", at = @At("HEAD"), cancellable = true)
     private static void supplyExchange(Level level, Player player, ArrayList<StatePos> cells,
-            BlockPos origin, ItemStack tool, boolean items, boolean exchanger, CallbackInfoReturnable<UUID> ci) {
-        if (items) dk.blueprint.MeSupply.beforePlacement(player, tool, cells, origin, true, exchanger);
+            BlockPos origin, ItemStack tool, boolean items, boolean exchanger, CallbackInfoReturnable<UUID> ci,
+            @Share("pasteEnergy") LocalIntRef energy) {
+        if (items && !dk.blueprint.LargePaste.planning(tool) && GadgetMode.BLUEPRINTS.matches(tool))
+            energy.set(BuildingUtils.getEnergyStored(tool));
+        if (RailPlan.blocked(cells)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("bp.railVersion"), false);
+            ci.setReturnValue(UUID.randomUUID());
+            return;
+        }
+        if (items && !dk.blueprint.LargePaste.planning(tool)) dk.blueprint.MeSupply.beforePlacement(player, tool, cells, origin, true, exchanger);
     }
 
     @Inject(method = "build", at = @At("RETURN"))
     private static void buildRails(Level level, Player player, ArrayList<StatePos> cells,
-            BlockPos origin, ItemStack tool, boolean items, CallbackInfoReturnable<UUID> ci) {
+            BlockPos origin, ItemStack tool, boolean items, CallbackInfoReturnable<UUID> ci,
+            @Share("pasteEnergy") LocalIntRef energy) {
+        if (dk.blueprint.LargePaste.planning(tool)) return;
+        if (items && GadgetMode.BLUEPRINTS.matches(tool))
+            dk.blueprint.PastePayments.register(player, tool, ci.getReturnValue(),
+                    energy.get() - BuildingUtils.getEnergyStored(tool));
         dk.blueprint.DecorPlacement.enqueue(player, tool, cells, ci.getReturnValue());
         if (cells instanceof RailPlan plan)
-            Rails.schedule(player, tool, plan, ci.getReturnValue());
+            Rails.schedule(player, tool, plan, origin, ci.getReturnValue());
     }
 
     @Inject(method = "exchange", at = @At("RETURN"))
     private static void exchangeRails(Level level, Player player, ArrayList<StatePos> cells,
-            BlockPos origin, ItemStack tool, boolean items, boolean undo, CallbackInfoReturnable<UUID> ci) {
+            BlockPos origin, ItemStack tool, boolean items, boolean undo, CallbackInfoReturnable<UUID> ci,
+            @Share("pasteEnergy") LocalIntRef energy) {
+        if (dk.blueprint.LargePaste.planning(tool)) return;
+        if (items && GadgetMode.BLUEPRINTS.matches(tool))
+            dk.blueprint.PastePayments.register(player, tool, ci.getReturnValue(),
+                    energy.get() - BuildingUtils.getEnergyStored(tool));
         dk.blueprint.DecorPlacement.enqueue(player, tool, cells, ci.getReturnValue());
         if (cells instanceof RailPlan plan)
-            Rails.schedule(player, tool, plan, ci.getReturnValue());
+            Rails.schedule(player, tool, plan, origin, ci.getReturnValue());
     }
 }

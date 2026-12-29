@@ -43,6 +43,8 @@ abstract class DecorPriceMixin {
     private static List<ItemStack> buildCost(ServerLevel level, BlockPos pos, BlockState state,
             Player player, Operation<List<ItemStack>> original,
             @Local(argsOnly = true) ItemStack tool, @Local(index = 12) StatePos cell) {
+        if (dk.blueprint.LargePaste.planning(tool))
+            return dk.blueprint.LargePaste.price(cell, state, () -> original.call(level, pos, state, player));
         var base = original.call(level, pos, state, player);
         return DecorPlacement.price(base, tool, cell, state);
     }
@@ -54,6 +56,8 @@ abstract class DecorPriceMixin {
     private static List<ItemStack> exchangeCost(ServerLevel level, BlockPos pos, BlockState state,
             Player player, Operation<List<ItemStack>> original,
             @Local(argsOnly = true) ItemStack tool, @Local(index = 13) StatePos cell) {
+        if (dk.blueprint.LargePaste.planning(tool))
+            return dk.blueprint.LargePaste.price(cell, state, () -> original.call(level, pos, state, player));
         var base = original.call(level, pos, state, player);
         return DecorPlacement.price(base, tool, cell, state);
     }

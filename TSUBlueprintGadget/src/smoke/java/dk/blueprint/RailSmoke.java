@@ -30,16 +30,17 @@ final class RailSmoke {
                         ResourceLocation.fromNamespaceAndPath(Blueprint.ID, Blueprint.ID)));
                 player.setItemInHand(InteractionHand.MAIN_HAND, tool);
                 var catalog = Catalog.get(server, GadgetNBT.getUUID(tool));
-                var row = catalog.create("", "Поворот 90°", false);
+                boolean grade = Boolean.getBoolean("blueprint.grade");
+                var row = catalog.create("", grade ? "Уклон 1:6" : "Поворот 90°", false);
                 var track = TrackMaterial.ANDESITE.getBlock();
                 var cells = new ArrayList<StatePos>();
                 var a = new BlockPos(2, 0, 0);
-                var b = new BlockPos(7, 0, 5);
+                var b = grade ? a.offset(25, 3, 0) : new BlockPos(7, 0, 5);
                 for (var pos : BlockPos.betweenClosed(BlockPos.ZERO, b.south(2))) {
                     var state = Blocks.AIR.defaultBlockState();
-                    if (pos.getZ() == 0 && pos.getX() <= 2)
+                    if (pos.getY() == 0 && pos.getZ() == 0 && pos.getX() <= 2 || grade && pos.equals(b))
                         state = track.defaultBlockState().setValue(TrackBlock.SHAPE, TrackShape.XO);
-                    if (pos.getX() == 7 && pos.getZ() >= 5)
+                    if (!grade && pos.getX() == 7 && pos.getZ() >= 5)
                         state = track.defaultBlockState().setValue(TrackBlock.SHAPE, TrackShape.ZO);
                     if (pos.equals(a) || pos.equals(b)) state = state.setValue(TrackBlock.HAS_BE, true);
                     cells.add(new StatePos(state, pos.immutable()));
@@ -47,8 +48,9 @@ final class RailSmoke {
                 var up = new Vec3(0, 1, 0);
                 var arc = new RailPlan.Arc(
                         new RailPlan.End(a, new Vec3(.5, -.4375, 0), new Vec3(1, 0, 0), up),
-                        new RailPlan.End(b, new Vec3(0, -.4375, -.5), new Vec3(0, 0, -1), up),
-                        TrackMaterial.ANDESITE.id.toString(), false, 0, 0);
+                        grade ? new RailPlan.End(b, new Vec3(-.5, -.4375, 0), new Vec3(-1, 0, 0), up)
+                                : new RailPlan.End(b, new Vec3(0, -.4375, -.5), new Vec3(0, 0, -1), up),
+                        TrackMaterial.ANDESITE.id.toString(), false, 0, 0, grade ? new RailPlan.Grade(4, 12 | 2 << 8 | 6 << 24) : null);
                 try {
                     var plan = new RailPlan(cells, List.of(arc));
                     catalog.store(row, BG2Data.statePosListToNBTMapArray(plan));
@@ -58,9 +60,9 @@ final class RailSmoke {
                 } catch (java.io.IOException error) {
                     throw new java.io.UncheckedIOException(error);
                 }
-                var anchor = player.blockPosition().offset(-4, 0, 3);
+                var anchor = player.blockPosition().offset(grade ? -14 : -4, 0, grade ? 10 : 3);
                 GadgetNBT.setAnchorPos(tool, anchor);
-                player.teleportTo(player.getX(), player.getY() + 8, player.getZ());
+                player.teleportTo(player.getX(), player.getY() + (grade ? 14 : 8), player.getZ());
                 player.getAbilities().flying = true;
                 player.onUpdateAbilities();
                 Library.open(player, tool, 2);

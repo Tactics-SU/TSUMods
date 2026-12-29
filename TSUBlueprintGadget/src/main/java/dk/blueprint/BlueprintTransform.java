@@ -104,7 +104,7 @@ record BlueprintTransform(int code) {
     }
 
     ArrayList<StatePos> apply(ArrayList<StatePos> cells) {
-        if (code == 0 || cells.isEmpty()) return cells;
+        if (code == 0 || cells.isEmpty() || RailPlan.blocked(cells)) return cells;
         // BG2's radial rotation keeps the old list order. Reindex from actual positions.
         var a = pos(cells.getFirst().pos);
         var b = pos(cells.getLast().pos);
@@ -119,7 +119,7 @@ record BlueprintTransform(int code) {
         }
         if (!(cells instanceof RailPlan plan)) return result;
         return new RailPlan(result, plan.arcs.stream().map(arc -> new RailPlan.Arc(
-                end(arc.a()), end(arc.b()), arc.material(), arc.girder(), arc.smoothA(), arc.smoothB())).toList());
+                end(arc.a()), end(arc.b()), arc.material(), arc.girder(), arc.smoothA(), arc.smoothB(), arc.grade())).toList());
     }
 
     CompoundTag apply(CompoundTag model) {

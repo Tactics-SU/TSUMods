@@ -13,12 +13,13 @@ final class ConstructionSmoke {
     private static java.util.UUID beforeMirror;
     private static int axisStep, axisRetries;
     private static boolean beforeMe;
+    private static int menuScaleStep;
 
     private static void clickMe(Minecraft mc, boolean enabled) {
         var button = mc.screen.children().stream().filter(w -> w instanceof RadialButton b
                 && b.getMessage().getString().equals(UiFrame.tr("g.me")))
                 .map(w -> (RadialButton) w).findFirst().orElseThrow();
-        if (button.lit.getAsBoolean() != enabled || !mc.screen.mouseClicked(button.getX()+5, button.getY()+5, 0))
+        if (button.lit.getAsBoolean() != enabled || !mc.screen.mouseClicked(button.getX()+42, button.getY()+16, 0))
             throw new AssertionError("ME switch");
     }
     static void openMenu(Minecraft mc, net.minecraft.world.item.ItemStack tool) {
@@ -27,9 +28,12 @@ final class ConstructionSmoke {
         };
         mc.setScreen(menu);
         if (mc.screen instanceof GadgetScreen screen) {
-            var compact = new GadgetScreen(tool);
-            compact.init(mc, 320, 240);
-            checkSides(compact);
+            GadgetScreen compact;
+            for (int w : new int[]{320, 469, 470}) {
+                compact = new GadgetScreen(tool);
+                compact.init(mc, w, 240);
+                checkSides(compact);
+            }
             checkSides(screen);
             return;
         }
@@ -88,6 +92,8 @@ final class ConstructionSmoke {
             for (var b : column) {
                 if (b.getHeight() != 32 || b.getY() != y || b.getX() < 0 || b.getX() + 32 > screen.width
                         || !b.isMouseOver(b.getX() + 31, y + 31)) throw new AssertionError("side bounds");
+                if ((screen.width >= 470) != b.isMouseOver(b.getX() + (right ? 42 : -10), y + 16))
+                    throw new AssertionError("side caption");
                 y += 36;
             }
         }
@@ -173,6 +179,15 @@ final class ConstructionSmoke {
             }
             case 17, 21 -> {
                 boolean entering = ClientSmoke.stage == 18;
+                if (!entering && menuScaleStep < 3) {
+                    int scale = 2 + menuScaleStep++;
+                    checkSides((GadgetScreen) mc.screen);
+                    Screenshot.grab(mc.gameDirectory, "review-menu-" + scale + ".png", mc.getMainRenderTarget(), System.out::println);
+                    mc.options.guiScale().set(scale == 4 ? 2 : scale + 1);
+                    mc.resizeDisplay();
+                    ClientSmoke.stage = 21;
+                    return;
+                }
                 Screenshot.grab(mc.gameDirectory, entering ? "building-main.png" : "building-shapes.png",
                         mc.getMainRenderTarget(), System.out::println);
                 if (entering) {

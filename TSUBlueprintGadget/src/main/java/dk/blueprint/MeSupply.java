@@ -27,7 +27,7 @@ public final class MeSupply {
         return ModList.get().isLoaded("ae2wtlib");
     }
 
-    private static boolean automatic(ItemStack tool) {
+    static boolean automatic(ItemStack tool) {
         if (tool == null || !(tool.getItem() instanceof Blueprint.Gadget) || !available()
                 || !GadgetStorage.autoMe(tool)) return false;
         return switch (GadgetMode.of(tool)) {
@@ -92,11 +92,13 @@ public final class MeSupply {
                 sharedTracks.add(cell.pos);
             }
         }
-        if (pending.size() == sharedTracks.size()) return;
-        if (cells instanceof RailPlan plan)
-            pending = new RailPlan(pending, plan.arcs.stream()
-                    .filter(arc -> !sharedTracks.contains(arc.a().pos()) || !sharedTracks.contains(arc.b().pos()))
-                    .toList());
+        if (cells instanceof RailPlan plan) {
+            var needed = plan.arcs.stream().filter(arc -> !sharedTracks.contains(arc.a().pos())
+                    || !sharedTracks.contains(arc.b().pos())
+                    || RailPlacement.missing(level, origin.offset(arc.a().pos()), origin.offset(arc.b().pos()))).toList();
+            if (pending.size() == sharedTracks.size() && needed.isEmpty()) return;
+            pending = new RailPlan(pending, needed);
+        } else if (pending.isEmpty()) return;
         var world = BG2Data.get(player.server.overworld());
         var inventory = new TemplateInventory(tool, world, new GadgetStorage(tool, world));
         var selection = new PreviewSelection(ignored -> {});
@@ -195,7 +197,7 @@ public final class MeSupply {
     private static java.util.List<IItemHandler> overflow(ServerPlayer player, TemplateInventory inventory) {
         var targets = new java.util.ArrayList<IItemHandler>();
         addBackpack(targets, player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST));
-        if (ModList.get().isLoaded("curios")) Curios.addEquipped(player, targets);
+        equippedBackpacks(player, targets);
         var bound = inventory.boundHandler(player);
         if (bound != null) targets.add(bound);
         return targets;
@@ -210,6 +212,10 @@ public final class MeSupply {
         if (slots != null) targets.add(slots);
     }
 
+    static void equippedBackpacks(ServerPlayer player, java.util.List<IItemHandler> targets) {
+        if (ModList.get().isLoaded("curios")) Curios.addEquipped(player, targets);
+    }
+
     private static final class Curios {
         static void addEquipped(ServerPlayer player, java.util.List<IItemHandler> targets) {
             top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(curios -> {
@@ -217,6 +223,19 @@ public final class MeSupply {
                 for (int i = 0; i < slots.getSlots(); i++) addBackpack(targets, slots.getStackInSlot(i));
             });
         }
+    }
+
+    // Never move items while planning. Check the linked terminal again at each refill.
+    static int offered(ServerPlayer player, ItemStack tool, ItemStack item) {
+        return automatic(tool) && Terminal.present(player) ? Terminal.offered(player, item) : 0;
+    }
+
+    static boolean refill(ServerPlayer player, ItemStack tool, ItemStack item, int amount) {
+        if (amount <= 0 || !automatic(tool) || !Terminal.present(player)) return false;
+        var world = BG2Data.get(player.server.overworld());
+        var inventory = new TemplateInventory(tool, world, new GadgetStorage(tool, world));
+        var result = Terminal.pull(player, item, amount, overflow(player, inventory));
+        return result.remaining() < amount;
     }
 
     // Классы AE2 не загружаются в сборках без беспроводного терминала.
@@ -254,6 +273,19 @@ public final class MeSupply {
         }
 
         private record Result(int remaining, String reason) {}
+
+        static int offered(ServerPlayer player, ItemStack stack) {
+            var handler = de.mari_023.ae2wtlib.wct.CraftingTerminalHandler.getCraftingTerminalHandler(player);
+            var terminal = handler.getCraftingTerminal();
+            if (!enabled(terminal) || !handler.inRange()) return 0;
+            if (terminal.getItem() instanceof appeng.api.implementations.items.IAEItemPowerStorage power
+                    && power.getAECurrentPower(terminal) <= 0) return 0;
+            var grid = handler.getTargetGrid();
+            if (grid == null || !grid.getEnergyService().isNetworkPowered()) return 0;
+            return (int) grid.getStorageService().getInventory().extract(appeng.api.stacks.AEItemKey.of(stack),
+                    100_000, appeng.api.config.Actionable.SIMULATE,
+                    appeng.api.networking.security.IActionSource.ofPlayer(player));
+        }
 
         static Result pull(ServerPlayer player, ItemStack stack, int missing, java.util.List<IItemHandler> overflow) {
             var handler = de.mari_023.ae2wtlib.wct.CraftingTerminalHandler.getCraftingTerminalHandler(player);

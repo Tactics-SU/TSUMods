@@ -20,7 +20,7 @@ final class AreaDraft {
     private final AreaMask grid;
     private BitSet mask, fill, air, occupied;
     private Block material, lining;
-    private boolean single, erase;
+    private boolean single, erase, rectangle;
     private int layer, direction, span = 5, from = -1;
     private Tool tool = Tool.BRUSH;
 
@@ -138,6 +138,11 @@ final class AreaDraft {
     }
 
     void begin(int id, Tool selected, boolean rightClick) {
+        begin(id, selected, rightClick, selected == Tool.RECTANGLE);
+    }
+
+    void begin(int id, Tool selected, boolean rightClick, boolean rectangular) {
+        rectangle = rectangular;
         if (id < 0 || id >= grid.plane()) return;
         save();
         from = id;
@@ -164,7 +169,7 @@ final class AreaDraft {
     void drag(int end) {
         if (from < 0 || end < 0 || end >= grid.plane()) return;
         int w = grid.width(), x0 = from % w, z0 = from / w, x1 = end % w, z1 = end / w;
-        if (tool == Tool.RECTANGLE) {
+        if (rectangle) {
             mask = (BitSet) history.getLast().area().clone();
             fill = (BitSet) history.getLast().fill().clone();
             occupied = (BitSet) history.getLast().occupied().clone();
