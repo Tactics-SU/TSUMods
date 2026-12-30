@@ -1,4 +1,4 @@
-TSU Trains 0.6.0 | Third-party 3D models
+TSU Trains 0.7.0 | Third-party 3D models
 kernelCAD Railway | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
 The models were rescaled, recoloured and fitted to Create bogeys. New cabins and passenger interiors.
 The two diesel bodies and express coach are original geometry. diesel-locomotive and passenger-coach GLBs are retained as references only.

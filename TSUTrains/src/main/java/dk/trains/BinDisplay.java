@@ -70,7 +70,7 @@ final class BinDisplay {
         pose.popPose();
     }
 
-    private static void panel(PoseStack pose,VertexConsumer out,TextureAtlasSprite s,
+    static void panel(PoseStack pose,VertexConsumer out,TextureAtlasSprite s,
                               float left,float bottom,float right,float top,float z,int color) {
         vertex(pose,out,left,bottom,z,s.getU0(),s.getV1(),color);
         vertex(pose,out,right,bottom,z,s.getU1(),s.getV1(),color);

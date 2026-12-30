@@ -12,7 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class Cargo extends MovingInteractionBehaviour {
     static boolean component(BlockState state) {
-        return state.is(Trains.BIN.get()) || state.is(Trains.CARGO_PORT.get()) || state.is(Trains.VESSEL.get())
+        return state.is(Trains.CELL.get()) || state.getBlock() instanceof com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceBlock
+                || state.is(Trains.HOLD.get()) || state.is(Trains.BIN.get()) || state.is(Trains.CARGO_PORT.get()) || state.is(Trains.VESSEL.get())
                 || state.is(Trains.FLUID_PORT.get()) || state.is(Trains.GAUGE.get());
     }
 
@@ -49,14 +50,19 @@ final class Cargo extends MovingInteractionBehaviour {
 
     private static BlockState fitting(Stock stock, Direction back, int row, int col, int y) {
         boolean liquid = stock.tanker();
-        if (!liquid && !stock.freight()) return null;
-        if (stock.freight() && y==3 && rows().contains(row) && (col==0 || col==Layout.WIDTH-1))
+        if (!stock.cargo()) return null;
+        if (stock.battery()) {
+            int length=Layout.LENGTH/stock.cells();
+            if (y==1 && col==Layout.CENTER && row%length==2)
+                return Trains.CELL.get().defaultBlockState().setValue(Battery.COUNT, stock.cells());
+        }
+        if (stock.freight() && !stock.goods() && y==3 && rows().contains(row) && (col==0 || col==Layout.WIDTH-1))
             return Trains.GAUGE.get().defaultBlockState().setValue(Engine.BACK,back);
         if (stock.freight() && col==Layout.CENTER && y==1 && row==binRow(stock,row))
-            return Trains.BIN.get().defaultBlockState().setValue(Bin.COUNT, stock.bins());
+            return (stock.goods()?Trains.HOLD.get():Trains.BIN.get()).defaultBlockState().setValue(Bin.COUNT, stock.bins());
         if (liquid && col == Layout.CENTER && y == 1 && row == tankRow(stock,row))
             return Trains.VESSEL.get().defaultBlockState().setValue(Vessel.COUNT,vessels(stock));
-        if (liquid && y == 2 && rows().contains(row < Layout.LENGTH/2 ? row-1 : row+1) && (col==0 || col==Layout.WIDTH-1))
+        if ((liquid || stock.battery()) && y == 2 && rows().contains(row < Layout.LENGTH/2 ? row-1 : row+1) && (col==0 || col==Layout.WIDTH-1))
             return Trains.GAUGE.get().defaultBlockState().setValue(Engine.BACK,back);
         if (!rows().contains(row)) return null;
         var face = col == 0 ? Layout.Face.SIDE_LOW_COLUMN : Layout.Face.SIDE_HIGH_COLUMN;
@@ -64,7 +70,7 @@ final class Cargo extends MovingInteractionBehaviour {
         boolean roof = Layout.allowsConnector(stock, Layout.Face.ROOF, row, col, layer);
         if (roof || y == 2 && Layout.allowsConnector(stock, face, row, col, layer)) {
             var out = roof ? Direction.UP : col == 0 ? back.getCounterClockWise() : back.getClockWise();
-            return (liquid ? Trains.FLUID_PORT : Trains.CARGO_PORT).get().defaultBlockState()
+            return (stock.battery() ? Battery.port() : (liquid ? Trains.FLUID_PORT : Trains.CARGO_PORT).get()).defaultBlockState()
                     .setValue(DirectionalBlock.FACING, out);
         }
         return null;
@@ -117,6 +123,8 @@ final class Cargo extends MovingInteractionBehaviour {
             }
         }
         if(!(state.getBlock() instanceof Engine body)) return false;
+        if(body.stock.goods()) return GoodsMenu.open(player,state,pos,entity,body.stock);
+        if(body.stock.battery()) return Battery.inspect(player,state,pos,entity,body.stock);
         if(body.stock.tanker()) return TankMenu.open(player,state,pos,entity,body.stock);
         return body.stock.freight() && BinMenu.open(player,state,pos,entity,body.stock);
     }

@@ -71,7 +71,7 @@ class Engine extends Block {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         int id = cell(state), row = id % Layout.AREA / Layout.WIDTH, y = id / Layout.AREA;
-        if (stock.freight() && y == 4) return lowRoof(state, row, id % Layout.WIDTH);
+        if ((stock.freight() || stock.battery()) && y == 4) return lowRoof(state, row, id % Layout.WIDTH);
         if (!stock.powered() && !stock.passenger()) return Shapes.block();
         // Old express coaches may still have the former full-height crown.
         if (stock == Stock.COACH && y == 5) return Shapes.empty();
@@ -104,7 +104,7 @@ class Engine extends Block {
     // The common 3.78-block crown is rounded to sixteenths. Keep the
     // machine room solid below the roof, with headroom in both cabs.
     private VoxelShape lowRoof(BlockState state, int row, int col) {
-        int bottom = stock.freight() || stock == Stock.FRONT_DIESEL && row >= 6 ? 0 : stock.passenger() ? 3 : 4;
+        int bottom = (stock.freight() || stock.battery()) || stock == Stock.FRONT_DIESEL && row >= 6 ? 0 : stock.passenger() ? 3 : 4;
         if (col != 0 && col != Layout.WIDTH - 1) {
             boolean equipment = switch (stock) {
                 case COACH, TRAM -> row <= 2 || row >= 17;
@@ -132,7 +132,7 @@ class Engine extends Block {
                     || y == 1 && stock.cabMount(row, col);
         if (!stock.powered()) {
             if (y == 0) return true;
-            if (stock.freight()) return true;
+            if ((stock.freight() || stock.battery())) return true;
             if (row == 0 || row == 19) return false;
             if (stock.tanker()) return offset < 2 || y <= 3;
             return y <= stock.top;
@@ -155,7 +155,7 @@ class Engine extends Block {
                     : y * Layout.AREA + row * Layout.WIDTH + col;
             if (shell(row, col, y)) plan.put(pos.above(y), part.setValue(PART, id));
         }
-        if (stock.freight() || stock.tanker()) Cargo.fit(stock, plan, pos, back, row, col);
+        if (stock.cargo()) Cargo.fit(stock, plan, pos, back, row, col);
         if (stock.door(row, col)) {
             var facing = col == 0 ? back.getClockWise() : back.getCounterClockWise();
             // A pair slides away from its shared seam. Single cab doors keep their original hinge.
@@ -258,7 +258,7 @@ class Engine extends Block {
     @Override
     protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, net.minecraft.world.phys.BlockHitResult hit) {
-        if ((stock.freight() || stock.tanker()) && Cargo.open(player, state, pos, null))
+        if (stock.cargo() && Cargo.open(player, state, pos, null))
             return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
         return super.useWithoutItem(state, level, pos, player, hit);
     }

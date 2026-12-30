@@ -31,6 +31,29 @@ final class GaugeRenderer implements BlockEntityRenderer<Gauge.Meter> {
             return;
         }
         var floor = world.getBlockState(pos.below(2));
+        if(floor.getBlock() instanceof Engine car && car.stock.battery()) {
+            var back=floor.getValue(Engine.BACK);
+            int cell=Engine.cell(floor);
+            int length=Layout.LENGTH/car.stock.cells();
+            int section=cell/Layout.WIDTH/length;
+            var target=Battery.position(floor,pos.below(2),car.stock,section);
+            if(!(world.getBlockEntity(target) instanceof Battery.Store store)) return;
+            var normal=cell%Layout.WIDTH==0 ? back.getCounterClockWise() : back.getClockWise();
+            pose.pushPose();
+            pose.translate(.5,.46,.5);
+            pose.mulPose(Axis.YP.rotationDegrees(-normal.toYRot()));
+            var sprite=Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                    .apply(ResourceLocation.withDefaultNamespace("block/white_concrete"));
+            var out=buffers.getBuffer(NeoForgeRenderTypes.getUnlitTranslucent(InventoryMenu.BLOCK_ATLAS,false));
+            for(int i=0;i<10;i++) {
+                float y=-.92f+i*.187f;
+                BinDisplay.panel(pose,out,sprite,-.22f,y,.22f,y+.154f,.414f,0xff293844);
+                float fraction=Math.clamp((float)store.energy*10/store.capacity()-i,0,1);
+                if(fraction>0) BinDisplay.panel(pose,out,sprite,-.22f,y,.22f,y+.154f*fraction,.418f,0xff58ffcc);
+            }
+            pose.popPose();
+            return;
+        }
         if (!(floor.getBlock() instanceof Engine body) || !body.stock.tanker()) return;
         int cell = Engine.cell(floor);
         var back = floor.getValue(Engine.BACK);

@@ -57,6 +57,10 @@ public class Trains {
             BLOCKS.registerBlock("fluid_port", PortableStorageInterfaceBlock::forFluids,
                     BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable());
 
+    static final java.util.function.Supplier<Battery> CELL = BLOCKS.registerBlock("battery_cell", Battery::new,
+            BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
+    static final java.util.function.Supplier<Goods> HOLD = BLOCKS.registerBlock("goods_hold", Goods::new,
+            BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
     static final java.util.function.Supplier<Bin> BIN = BLOCKS.registerBlock("cargo_bin", Bin::new,
             BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
     static final java.util.function.Supplier<Vessel> VESSEL = BLOCKS.registerBlock("vessel", Vessel::new,
@@ -77,16 +81,26 @@ public class Trains {
             ENTITIES.register("cargo_bin", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
                     .of(Bin.Store::new,BIN.get()).build(null));
 
+    static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<Goods.Store>> GOODS =
+            ENTITIES.register("goods_hold", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(Goods.Store::new,HOLD.get()).build(null));
+
     static final java.util.function.Supplier<Engine> ENGINE = Stock.DIESEL.block;
     static final java.util.function.Supplier<Item> LOCOMOTIVE = Stock.DIESEL.item;
 
-    public Trains(IEventBus bus) {
+    static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<Battery.Store>> BATTERY =
+            ENTITIES.register("battery_cell", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(Battery.Store::new,CELL.get()).build(null));
+
+    public Trains(IEventBus bus, net.neoforged.fml.ModContainer container) {
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            ClientConfig.register(container);
             NeoForge.EVENT_BUS.addListener(MovingLights::tick);
             ConsoleRenderer.init();
             PortModels.init(bus);
             GaugeRenderer.init(bus);
             BinScreen.init(bus);
+            GoodsRenderer.init(bus);
             PaintModels.init(bus);
         }
         bus.addListener((BlockEntityTypeAddBlocksEvent event) ->
@@ -97,6 +111,9 @@ public class Trains {
         Livery.TYPES.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);
+        Battery.init();
+        Goods.init();
+        GoodsMenu.init();
         Bin.TYPES.register(bus);
         TankMenu.init(bus);
         BinMenu.MENUS.register(bus);
@@ -127,8 +144,15 @@ public class Trains {
 
     private void protectPart(BlockEvent.BreakEvent event) {
         var state = event.getState();
+        if (state.getBlock() instanceof Engine car && car.stock.battery()
+                && Battery.loaded(event.getLevel(),state,event.getPos(),car.stock)) {
+            event.setCanceled(true);
+            event.getPlayer().displayClientMessage(Component.translatable("message.tsutrains.discharge"),true);
+            return;
+        }
         if (state.getBlock() instanceof Engine wagon && wagon.stock.freight()
-                && Bin.loaded(event.getLevel(),state,event.getPos(),wagon.stock)) {
+                && (wagon.stock.goods() ? Goods.loaded(event.getLevel(),state,event.getPos(),wagon.stock)
+                    : Bin.loaded(event.getLevel(),state,event.getPos(),wagon.stock))) {
             event.setCanceled(true);
             event.getPlayer().displayClientMessage(Component.translatable("message.tsutrains.unload"),true);
             return;
@@ -155,9 +179,11 @@ public class Trains {
                     VESSEL.get(), com.simibubi.create.AllMountedStorageTypes.FLUID_TANK.get());
             BlockMovementChecks.registerAttachedCheck(Engine::attached);
             com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(BIN.get(),Bin.TYPE.get());
+            com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(HOLD.get(),Goods.TYPE.get());
             MovingInteractionBehaviour.REGISTRY.register(GAUGE.get(),new Cargo());
-            for(var stock:Stock.values()) if(stock.freight() || stock.tanker())
+            for(var stock:Stock.values()) if(stock.cargo())
                 MovingInteractionBehaviour.REGISTRY.register(stock.block.get(), new Cargo());
+            com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(CELL.get(),Battery.TYPE.get());
             MovementBehaviour.REGISTRY.register(FLUID_PORT.get(), new PortableStorageInterfaceMovement());
             MovementBehaviour.REGISTRY.register(CARGO_PORT.get(), new PortableStorageInterfaceMovement());
             MovementBehaviour.REGISTRY.register(CONSOLE.get(), new ConsoleMovement());

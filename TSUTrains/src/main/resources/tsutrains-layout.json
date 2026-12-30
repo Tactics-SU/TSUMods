@@ -27,12 +27,18 @@
   "vehicles": {
     "locomotive": {"profile":"engine", "base":"standard"},
     "diesel_front": {"profile":"front_engine", "base":"standard"},
+    "goods": {"profile": "cargo", "base": "standard", "zone": "box", "bins": 1, "goods": true},
+    "goods_twin": {"profile": "cargo", "base": "standard", "zone": "box", "bins": 2, "goods": true},
+    "goods_quad": {"profile": "cargo", "base": "standard", "zone": "box", "bins": 4, "goods": true},
     "boxcar":     {"profile":"cargo", "base":"standard", "zone":"box", "bins":1},
     "boxcar_twin":{"profile":"cargo", "base":"standard", "zone":"box", "bins":2},
     "boxcar_quad":{"profile":"cargo", "base":"standard", "zone":"box", "bins":4},
     "tanker":      {"profile":"cargo", "base":"standard", "zone":"tank", "vessels":1},
     "tanker_twin": {"profile":"cargo", "base":"standard", "zone":"tank", "vessels":2},
     "tanker_quad": {"profile":"cargo", "base":"standard", "zone":"tank", "vessels":4},
+    "battery": {"profile":"cargo", "base":"standard", "zone":"box", "cells":1},
+    "battery_twin": {"profile":"cargo", "base":"standard", "zone":"box", "cells":2},
+    "battery_quad": {"profile":"cargo", "base":"standard", "zone":"box", "cells":4},
     "tram":        {"profile":"tram", "base":"standard"},
     "coach":      {"profile":"passenger", "base":"standard"}
   }

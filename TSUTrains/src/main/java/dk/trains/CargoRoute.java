@@ -37,6 +37,8 @@ public final class CargoRoute {
         if (!CONNECTING.isBound()) return all;
         var target = target(false);
         var manager = CONNECTING.get().contraption.getStorage();
+        if (target!=null && manager.getAllItemStorages().get(target) instanceof Goods.Load hold)
+            return new net.neoforged.neoforge.items.wrapper.CombinedInvWrapper(hold.onTrain(manager));
         if (target!=null && manager.getAllItemStorages().get(target) instanceof Bin.Load bin)
             return new net.neoforged.neoforge.items.wrapper.CombinedInvWrapper(bin.onTrain(manager));
         return new net.neoforged.neoforge.items.wrapper.CombinedInvWrapper(new net.neoforged.neoforge.items.ItemStackHandler(0));

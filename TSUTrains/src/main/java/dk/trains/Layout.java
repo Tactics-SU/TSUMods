@@ -9,7 +9,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 final class Layout {
     record Profile(List<Integer> doors, Integer controls, Integer driver,
                    List<Integer> seatRows, List<Integer> seatPairs, List<Integer> seatColumns, Integer partition) {}
-    record Vehicle(String profile, String base, String zone, int vessels, int bins) {}
+    record Vehicle(String profile, String base, String zone, int vessels, int bins, int cells, boolean goods) {}
     record DoorZone(int endMargin, int platformHeight, int openingHeight) {}
     record Zone(int endMargin, List<Integer> rows, List<Integer> roofColumns, List<Integer> sideLayersFromTrackBase) {}
     enum Face { ROOF, SIDE_LOW_COLUMN, SIDE_HIGH_COLUMN, FRONT, REAR, BOTTOM }

@@ -7,7 +7,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 enum Stock {
     DIESEL("locomotive", 4), FRONT_DIESEL("diesel_front", 4),
     BOXCAR("boxcar", 4), BOX_TWIN("boxcar_twin",4), BOX_QUAD("boxcar_quad",4), TANKER("tanker", 4), TWIN("tanker_twin", 4), QUAD("tanker_quad", 4),
-    COACH("coach", 4), TRAM("tram", 4);
+    COACH("coach", 4), TRAM("tram", 4),
+    BATTERY("battery",4), BATTERY_TWIN("battery_twin",4), BATTERY_QUAD("battery_quad",4),
+    GOODS("goods",4), GOODS_TWIN("goods_twin",4), GOODS_QUAD("goods_quad",4);
 
     final String id;
     final int top;
@@ -25,7 +27,11 @@ enum Stock {
         item = Trains.ITEMS.register(id, () -> new Trains.Body(this));
     }
 
+    int cells() { return Layout.SPEC.vehicles().get(id).cells(); }
+    boolean battery() { return cells()>0; }
+    boolean cargo() { return battery() || tanker() || freight(); }
     int bins() { return Layout.SPEC.vehicles().get(id).bins(); }
+    boolean goods() { return Layout.SPEC.vehicles().get(id).goods(); }
     boolean freight() { return bins()>0; }
     boolean tanker() { return Layout.SPEC.vehicles().get(id).vessels() > 0; }
     boolean lowRoofSeries() { return id.equals("tram") || id.equals("coach") || id.equals("locomotive") || id.equals("diesel_front"); }

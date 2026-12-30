@@ -1,0 +1,44 @@
+newmtl black_concrete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/black_concrete
+
+newmtl cyan_concrete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #paint
+
+newmtl cyan_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/cyan_terracotta
+
+newmtl gray_concrete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/gray_concrete
+
+newmtl light_gray_concrete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/light_gray_concrete
+
+newmtl orange_concrete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/orange_concrete
+
+newmtl orange_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/orange_terracotta
+
+newmtl white_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/white_terracotta
+
+newmtl yellow_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/yellow_terracotta

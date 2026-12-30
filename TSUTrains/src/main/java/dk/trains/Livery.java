@@ -30,7 +30,7 @@ record Livery(DyeColor body, DyeColor stripe, DyeColor background, DyeColor roof
         if(equals(FACTORY))stack.remove(TYPE.get()); else stack.set(TYPE.get(),this);
         return stack;
     }
-    static int channels(Stock s){return s.tanker()?3:s.freight()?4:5;}
+    static int channels(Stock s){return s.tanker()?3:(s.freight()||s.battery())?4:5;}
     DyeColor color(int zone){
         return switch(zone){
             case 0->body;case 1->stripe;case 2->background;case 3->roof;case 4->upholstery;

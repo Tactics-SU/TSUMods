@@ -46,7 +46,42 @@ public class RecipeTests {
         h.assertTrue(!BuiltInRegistries.BLOCK.containsKey(id("deck")),"legacy deck");
         for(var legacy:List.of("carriage","integrated_carriage"))
             h.assertTrue(!BuiltInRegistries.ITEM.containsKey(id(legacy)),"legacy "+legacy);
-        h.assertTrue(BuiltInRegistries.ITEM.stream().filter(i->i instanceof Trains.Body).count()==10,"catalog size");
+        h.assertTrue(BuiltInRegistries.ITEM.stream().filter(i->i instanceof Trains.Body).count()==Stock.values().length,"catalog size");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void goodsInventory(GameTestHelper h){
+        var a=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var b=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var loads=new Goods.Load[4];
+        for(int i=0;i<4;i++)loads[i]=new Goods.Load(Goods.QUARTER,List.of());
+        var left=new GoodsMenu(1,a.getInventory(),loads,2,p->true);
+        var right=new GoodsMenu(2,b.getInventory(),loads,2,p->true);
+        var click=net.minecraft.world.inventory.ClickType.PICKUP;
+        a.getInventory().setItem(9,new ItemStack(Items.DIAMOND,64));
+        left.quickMoveStack(a,Goods.TOTAL);
+        h.assertTrue(loads[2].getStackInSlot(0).getCount()==64 && loads[1].groups()==0,"shift section");
+        left.clicked(432,0,click,a);
+        right.clicked(432,0,click,b);
+        h.assertTrue(left.getCarried().getCount()==64 && right.getCarried().isEmpty(),"concurrent goods");
+        left.clicked(432,0,click,a);
+        left.clickMenuButton(a,1);
+        left.clicked(432,0,click,a);
+        h.assertTrue(left.getCarried().isEmpty(),"inactive section");
+        h.assertTrue(!left.clickMenuButton(a,4),"invalid section");
+        left.clickMenuButton(a,2);
+        left.position(647,10,46);
+        left.clicked(647,0,click,a);
+        h.assertTrue(left.getSlot(647).index==647 && left.getSlot(647).isActive(),"last visible slot");
+        for(int i=0;i<Goods.QUARTER;i++){
+            var stack=new ItemStack(Items.DIAMOND,64);
+            if(i!=0)h.assertTrue(loads[2].insertItem(i,stack,false).isEmpty(),"fill goods");
+            h.assertTrue(loads[2].groups()==1+i/27,"group threshold "+i);
+        }
+        h.assertTrue(loads[2].insertItem(215,new ItemStack(Items.DIAMOND),false).getCount()==1,"full section");
+        for(int i=0;i<Goods.QUARTER;i++)loads[2].extractItem(i,64,false);
+        h.assertTrue(loads[2].groups()==0,"empty goods");
         h.succeed();
     }
 

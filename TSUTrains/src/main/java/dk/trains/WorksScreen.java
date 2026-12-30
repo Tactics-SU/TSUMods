@@ -9,7 +9,9 @@ import java.util.*;
 
 final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
     static final Stock[][] GROUPS={{Stock.FRONT_DIESEL,Stock.DIESEL},{Stock.COACH},{Stock.TRAM},
-        {Stock.BOXCAR,Stock.BOX_TWIN,Stock.BOX_QUAD},{Stock.TANKER,Stock.TWIN,Stock.QUAD}};
+        {Stock.BOXCAR,Stock.BOX_TWIN,Stock.BOX_QUAD},{Stock.TANKER,Stock.TWIN,Stock.QUAD},
+        {Stock.BATTERY,Stock.BATTERY_TWIN,Stock.BATTERY_QUAD},
+        {Stock.GOODS,Stock.GOODS_TWIN,Stock.GOODS_QUAD}};
     static final int GOLD=0xffffb44c,INK=0xff162026,GRAY=0xff32424b,TEXT=0xffedf2f2;
     final List<RunnableHit> hits=new ArrayList<>();
     record RunnableHit(int x,int y,int w,int h,Runnable run){

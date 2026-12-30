@@ -234,6 +234,7 @@ public class EngineTests {
                 for (int row=5;row<=18;row++) for (int y=1;y<=2;y++)
                     h.assertTrue(level.isEmptyBlock(row18.relative(back,row-17).above(y)), "tram aisle");
             }
+            final int testPaint=paint;
             var bodyAnchor=anchor;
             var train = new CarriageContraption(back) {
                 void checkRemoval(boolean blocked) {
@@ -261,6 +262,19 @@ public class EngineTests {
                     removeBlocksFromWorld(level, BlockPos.ZERO);
                     var carriage = com.simibubi.create.content.trains.entity.CarriageContraptionEntity.create(level,this);
                     storageProxy = storage;
+                    if(stock.battery()) {
+                        int[] expected=FeCheck.run(h,this,first,stock,back);
+                        addBlocksToWorld(level,new com.simibubi.create.content.contraptions.StructureTransform(first,0,0,0));
+                        remount();
+                        for(int i=0;i<expected.length;i++) {
+                            var p=first.relative(back,i*Layout.LENGTH/stock.cells()-1).above();
+                            var store=(Battery.Store)level.getBlockEntity(p);
+                            h.assertTrue(store!=null && store.energy==expected[i],"FE remount "+i);
+                            store.set(0);
+                        }
+                        checkRemoval(false);
+                        return;
+                    }
                     if (stock.tanker()) {
                         var fluids=getStorage().getFluids();
                         h.assertTrue(fluids.getTanks()==Cargo.vessels(stock), "tank count "+fluids.getTanks());
@@ -269,7 +283,7 @@ public class EngineTests {
                         h.assertTrue(fluids.getTankCapacity(0)*Cargo.vessels(stock)==1_024_000,"capacity");
                     }
                     var items = getStorage().getAllItems();
-                    h.assertTrue(stock.tanker() || items.getSlots() == stock.bins(), "mounted slots " + items.getSlots());
+                    h.assertTrue(stock.tanker() || items.getSlots() == (stock.goods()?Goods.TOTAL:stock.bins()), "mounted slots " + items.getSlots());
                     int count = 0;
                     for (int i=0;i<items.getSlots();i++) count += items.getStackInSlot(i).getCount();
                     h.assertTrue(count==0, "initial load");
@@ -325,6 +339,26 @@ public class EngineTests {
                         var delta=origin.subtract(bodyAnchor);
                         int row=delta.getX()*back.getStepX()+delta.getZ()*back.getStepZ();
                         int index=row/(20/n);
+                        if(stock.goods()){
+                            var expectedPos=bodyAnchor.relative(back,index*(20/n)+2).relative(back.getClockWise(),
+                                    Layout.CENTER-Layout.SPEC.renderColumn()).above().subtract(first);
+                            var hold=(Goods.Load)getStorage().getAllItemStorages().get(expectedPos);
+                            int last=Goods.TOTAL/n-1;
+                            h.assertTrue(port.canTransfer() && handler!=null && handler.getSlots()==last+1 && hold!=null,"goods port "+row);
+                            var material=new net.minecraft.world.item.ItemStack(Blocks.GOLD_BLOCK,index+1);
+                            var tool=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+                            tool.setDamageValue(10+index);
+                            if(hold.getStackInSlot(0).isEmpty()){
+                                h.assertTrue(handler.insertItem(0,material,true).isEmpty() && hold.groups()==0,"simulate goods");
+                                h.assertTrue(handler.insertItem(0,material,false).isEmpty() && handler.insertItem(last,tool,false).isEmpty(),"load mixed");
+                                h.assertTrue(handler.insertItem(last,tool,false).getCount()==1,"tool overflow");
+                                for(int j=1;j<=27;j++)handler.insertItem(j,new net.minecraft.world.item.ItemStack(Blocks.GLASS,64),false);
+                            }
+                            h.assertTrue(hold.groups()==2 && handler.getStackInSlot(0).getCount()==index+1 &&
+                                    handler.getStackInSlot(last).getDamageValue()==10+index,"wrong cargo section "+index);
+                            h.assertTrue(handler.extractItem(1,64,false).getCount()==64 && handler.insertItem(1,new net.minecraft.world.item.ItemStack(Blocks.GLASS,64),false).isEmpty(),"goods exchange");
+                            continue;
+                        }
                         h.assertTrue(port.canTransfer() && handler!=null && handler.getSlots()==1
                                 && handler.getSlotLimit(0)==limit,"station access "+row);
                         var expectedPos=bodyAnchor.relative(back,index*(20/n)+2).relative(back.getClockWise(),
@@ -365,6 +399,33 @@ public class EngineTests {
                     addBlocksToWorld(level,new com.simibubi.create.content.contraptions.StructureTransform(first,0,0,0));
                     remount();
                     var body=level.getBlockState(bodyAnchor);
+                    if(stock.goods()){
+                        h.assertTrue(Goods.loaded(level,body,bodyAnchor,stock),"goods protection");
+                        var loads=new Goods.Load[stock.bins()];
+                        for(int i=0;i<loads.length;i++){
+                            var store=(Goods.Store)level.getBlockEntity(Bin.position(body,bodyAnchor,stock,i));
+                            var hold=loads[i]=store.load;
+                            h.assertTrue(store.visible==2 && hold.getStackInSlot(0).getCount()==i+1
+                                    && hold.getStackInSlot(hold.getSlots()-1).getDamageValue()==10+i
+                                    && hold.contents().size()==29,"restored goods "+i);
+                            var ops=level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+                            var codec=Goods.Load.CODEC.codec();
+                            var decoded=codec.parse(ops,codec.encodeStart(ops,hold).getOrThrow()).getOrThrow();
+                            h.assertTrue(decoded.getStackInSlot(hold.getSlots()-1).getDamageValue()==10+i && decoded.groups()==2,"mounted save");
+                        }
+                        if(testPaint==0){
+                            var menu=new GoodsMenu(1,player.getInventory(),loads,0,p->true);
+                            for(int i=0;i<loads.length;i++){
+                                h.assertTrue(menu.clickMenuButton(player,i),"change section");
+                                h.assertTrue(menu.clickMenuButton(player,GoodsMenu.SORT) && loads[i].contents().size()==29,"sort");
+                                h.assertTrue(loads[i].contents().stream().anyMatch(e->e.stack().getDamageValue()>0),"lost tool");
+                            }
+                        }
+                        for(var hold:loads)for(var e:hold.contents())hold.extractItem(e.slot(),64,false);
+                        checkRemoval(false);
+                        System.out.println("GOODS OK "+stock+" "+back+" 12 ports");
+                        return;
+                    }
                     h.assertTrue(Bin.loaded(level,body,bodyAnchor,stock),"loaded protection");
                     for(int i=0;i<stock.bins();i++){
                         var store=(Bin.Store)level.getBlockEntity(Bin.position(body,bodyAnchor,stock,i));
@@ -376,7 +437,7 @@ public class EngineTests {
                     }
                 }
             };
-            if (stock.freight()) {
+            if (stock.freight() && !stock.goods()) {
                 int length=Layout.LENGTH/stock.bins();
                 for(int row=0;row<Layout.LENGTH;row++) for(var side : new Direction[]{back.getClockWise(),back.getCounterClockWise()}) {
                     var p=row18.relative(back,row+1-18).above(3).relative(side,2);
@@ -412,12 +473,20 @@ public class EngineTests {
                 h.assertTrue(train.getBlocks().values().stream().filter(b->b.state().is(Trains.GAUGE.get())).count()==8,"gauges");
                 train.testCargo();
             }
+            if (stock.battery()) {
+                h.assertTrue(train.getBlocks().values().stream().filter(b->b.state().is(Trains.GAUGE.get())).count()==8,"FE indicators");
+                for(int r:new int[]{4,9,12,17}) for(int side:new int[]{-2,2}) {
+                    var p=first.relative(back,r-4).relative(back.getClockWise(),side).above(2);
+                    h.assertTrue(level.getBlockState(p).is(Trains.GAUGE.get()),"FE gauge row "+r+" side "+side);
+                }
+                train.testCargo();
+            }
             if (stock.freight()) {
                 long interfaces = train.getBlocks().values().stream().filter(b -> b.state().is(Trains.CARGO_PORT.get())).count();
                 h.assertTrue(interfaces==12, "interfaces " + interfaces);
-                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.GAUGE.get())).count()==8,"one display per side connector");
+                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.GAUGE.get())).count()==(stock.goods()?0:8),"one display per side connector");
                 train.testCargo();
-                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.BIN.get())).count()==stock.bins(), "bin count");
+                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(stock.goods()?Trains.HOLD.get():Trains.BIN.get())).count()==stock.bins(), "bin count");
                 for (int r : new int[]{3,8,13,18}) for (Direction side : new Direction[]{back.getClockWise(), back.getCounterClockWise(), Direction.UP}) {
                     var p = row18.relative(back,r-18).above(2).relative(side,2);
                     var psi = level.getBlockState(p);
