@@ -5,36 +5,29 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 enum Stock {
-    DIESEL("locomotive", 4), FRONT_DIESEL("diesel_front", 4), ELECTRIC("electric", 4), STEAM("steam", 4),
-    BOXCAR("boxcar", 4), TANKER("tanker", 4), HOPPER("hopper", 4),
-    FLATBED("flatbed", 0), LUMBER("lumber", 3), MAIL("mail", 4),
-    COACH("coach", 4), COMMUTER("commuter", 5), TRAM("tram", 4);
+    DIESEL("locomotive", 4), FRONT_DIESEL("diesel_front", 4),
+    BOXCAR("boxcar", 4), BOX_TWIN("boxcar_twin",4), BOX_QUAD("boxcar_quad",4), TANKER("tanker", 4), TWIN("tanker_twin", 4), QUAD("tanker_quad", 4),
+    COACH("coach", 4), TRAM("tram", 4);
 
     final String id;
     final int top;
     final Layout.Profile profile;
     final Supplier<Engine> block;
     final Supplier<Item> item;
-    final java.util.List<Supplier<Item>> paints;
 
     Stock(String id, int top) {
         this.id = id;
         this.top = top;
         profile = Layout.SPEC.profiles().get(Layout.SPEC.vehicles().get(id).profile());
         block = Trains.BLOCKS.registerBlock(id.equals("locomotive") ? "engine" : id,
-                properties -> new Engine(properties, this),
+                properties -> lowRoofSeries() ? new LitEngine(properties, this) : new Engine(properties, this),
                 BlockBehaviour.Properties.of().strength(2, 1200).noLootTable().noOcclusion());
-        var variants = new java.util.ArrayList<Supplier<Item>>();
-        for (int i = 0; i < (lowRoofSeries()
-                ? Layout.SPEC.paintOrder().size() : 1); i++) {
-            int paint = i;
-            String name = i == 0 ? id : id + "_" + Layout.SPEC.paintOrder().get(i);
-            variants.add(Trains.ITEMS.register(name, () -> new Trains.Body(this, paint)));
-        }
-        paints = java.util.List.copyOf(variants);
-        item = paints.getFirst();
+        item = Trains.ITEMS.register(id, () -> new Trains.Body(this));
     }
 
+    int bins() { return Layout.SPEC.vehicles().get(id).bins(); }
+    boolean freight() { return bins()>0; }
+    boolean tanker() { return Layout.SPEC.vehicles().get(id).vessels() > 0; }
     boolean lowRoofSeries() { return id.equals("tram") || id.equals("coach") || id.equals("locomotive") || id.equals("diesel_front"); }
     boolean powered() { return profile.controls() != null; }
     boolean passenger() { return profile.seatRows() != null; }
@@ -43,7 +36,7 @@ enum Stock {
     }
     boolean seat(int row, int col) {
         return passenger() && profile.seatColumns().contains(col)
-                && row >= profile.seatRows().getFirst() && row <= profile.seatRows().getLast();
+                && (profile.seatPairs().contains(row) || profile.seatPairs().contains(row-1));
     }
     boolean partition(int row) { return profile.partition() != null && profile.partition() == row; }
     boolean cabMount(int row, int col) {

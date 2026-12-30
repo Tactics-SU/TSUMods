@@ -1,6 +1,8 @@
 package dk.trains;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceBlock;
+import com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceMovement;
 import com.simibubi.create.AllItems;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import com.simibubi.create.AllBlockEntityTypes;
@@ -10,7 +12,6 @@ import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -36,33 +37,75 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class Trains {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("tsutrains");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("tsutrains");
-    static final java.util.function.Supplier<Deck> DECK = BLOCKS.registerBlock("deck", Deck::new,
-            BlockBehaviour.Properties.of().strength(2, 1200).noLootTable());
-    static final java.util.function.Supplier<Item> BODY = ITEMS.register("carriage", () -> new Body(false));
-    static final java.util.function.Supplier<Item> INTEGRATED = ITEMS.register("integrated_carriage", () -> new Body(true));
     static final java.util.function.Supplier<SlidingDoorBlock> DOOR = BLOCKS.register("integrated_door",
             () -> new IntegratedDoor(BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable()));
 
     static final java.util.function.Supplier<ServiceDoor> SERVICE = BLOCKS.register("service_door",
             () -> new ServiceDoor(BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable()));
+    static final java.util.function.Supplier<PassengerSeat> PASSENGER_SEAT = BLOCKS.register("passenger_seat",
+            () -> new PassengerSeat(BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable()));
     static final java.util.function.Supplier<DriverSeat> DRIVER = BLOCKS.register("driver_seat",
             () -> new DriverSeat(BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable()));
     static final java.util.function.Supplier<CabConsole> CONSOLE = BLOCKS.register("cab_console",
             () -> new CabConsole(BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable()));
 
+    public static final java.util.function.Supplier<PortableStorageInterfaceBlock> CARGO_PORT =
+            BLOCKS.registerBlock("cargo_port", PortableStorageInterfaceBlock::forItems,
+                    BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable());
+
+    public static final java.util.function.Supplier<PortableStorageInterfaceBlock> FLUID_PORT =
+            BLOCKS.registerBlock("fluid_port", PortableStorageInterfaceBlock::forFluids,
+                    BlockBehaviour.Properties.of().strength(2, 1200).noOcclusion().noLootTable());
+
+    static final java.util.function.Supplier<Bin> BIN = BLOCKS.registerBlock("cargo_bin", Bin::new,
+            BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
+    static final java.util.function.Supplier<Vessel> VESSEL = BLOCKS.registerBlock("vessel", Vessel::new,
+            BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
+    static final java.util.function.Supplier<Gauge> GAUGE = BLOCKS.registerBlock("tank_gauge", Gauge::new,
+            BlockBehaviour.Properties.of().strength(2,1200).noOcclusion().noLootTable());
+    static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES =
+            DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE,"tsutrains");
+    static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<Gauge.Meter>> METER =
+            ENTITIES.register("tank_gauge", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(Gauge.Meter::new,GAUGE.get()).build(null));
+
+    static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<Vessel.Tank>> TANK =
+            ENTITIES.register("vessel", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(Vessel.Tank::new,VESSEL.get()).build(null));
+
+    static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<Bin.Store>> STORE =
+            ENTITIES.register("cargo_bin", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(Bin.Store::new,BIN.get()).build(null));
+
     static final java.util.function.Supplier<Engine> ENGINE = Stock.DIESEL.block;
     static final java.util.function.Supplier<Item> LOCOMOTIVE = Stock.DIESEL.item;
 
     public Trains(IEventBus bus) {
-        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) ConsoleRenderer.init();
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            NeoForge.EVENT_BUS.addListener(MovingLights::tick);
+            ConsoleRenderer.init();
+            PortModels.init(bus);
+            GaugeRenderer.init(bus);
+            BinScreen.init(bus);
+            PaintModels.init(bus);
+        }
+        bus.addListener((BlockEntityTypeAddBlocksEvent event) ->
+                event.modify(AllBlockEntityTypes.PORTABLE_STORAGE_INTERFACE.get(), CARGO_PORT.get()));
+        bus.addListener((BlockEntityTypeAddBlocksEvent event) ->
+                event.modify(AllBlockEntityTypes.PORTABLE_FLUID_INTERFACE.get(), FLUID_PORT.get()));
+        Works.init(bus);
+        Livery.TYPES.register(bus);
         BLOCKS.register(bus);
+        ENTITIES.register(bus);
+        Bin.TYPES.register(bus);
+        TankMenu.init(bus);
+        BinMenu.MENUS.register(bus);
         ITEMS.register(bus);
         bus.addListener(this::setup);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() != net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) return;
-            for (Stock variant : Stock.values()) for (var paint : variant.paints) event.accept(paint.get());
-            event.accept(BODY.get());
-            event.accept(INTEGRATED.get());
+            for (Stock variant : Stock.values()) event.accept(variant.item.get());
+            event.accept(Works.ITEM.get());
         });
         NeoForge.EVENT_BUS.addListener(this::protectPart);
         NeoForge.EVENT_BUS.addListener(this::protectControls);
@@ -72,35 +115,51 @@ public class Trains {
 
     private static boolean fixed(BlockState floor, BlockState state) {
         if (AllBlocks.BLAZE_BURNER.has(state)) return false;
-        if (Engine.mounted(floor, state)) return true;
-        if (!floor.is(DECK.get()) || !floor.getValue(Deck.INTEGRATED))
-            return false;
-        var fitting = Fitting.at(floor.getValue(Deck.ROW), floor.getValue(Deck.COL));
-        return fitting.raised == floor.getValue(Deck.RAISED) && fitting.accepts(state);
+        return Engine.mounted(floor,state);
     }
 
     private void protectControls(PlayerInteractEvent.RightClickBlock event) {
         if (event.getItemStack().is(AllItems.WRENCH.get()) &&
-                fixed(event.getLevel().getBlockState(event.getPos().below()), event.getLevel().getBlockState(event.getPos())))
+                (Cargo.fixed(event.getLevel(), event.getPos(), event.getLevel().getBlockState(event.getPos())) ||
+                fixed(event.getLevel().getBlockState(event.getPos().below()), event.getLevel().getBlockState(event.getPos()))))
             event.setCanceled(true);
     }
 
     private void protectPart(BlockEvent.BreakEvent event) {
         var state = event.getState();
+        if (state.getBlock() instanceof Engine wagon && wagon.stock.freight()
+                && Bin.loaded(event.getLevel(),state,event.getPos(),wagon.stock)) {
+            event.setCanceled(true);
+            event.getPlayer().displayClientMessage(Component.translatable("message.tsutrains.unload"),true);
+            return;
+        }
+        if (state.getBlock() instanceof Engine body && body.stock.tanker()
+                && Cargo.loaded(event.getLevel(), state, event.getPos())) {
+            event.setCanceled(true);
+            event.getPlayer().displayClientMessage(Component.translatable("message.tsutrains.drain"), true);
+            return;
+        }
         if (!state.is(DOOR.get()) && !state.is(SERVICE.get())) {
-            if (Fitting.equipment(state) && fixed(event.getLevel().getBlockState(event.getPos().below()), state))
+            if (Cargo.fixed(event.getLevel(), event.getPos(), state) || Fitting.equipment(state) && fixed(event.getLevel().getBlockState(event.getPos().below()), state))
                 event.setCanceled(true);
             return;
         }
         int height = state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER ? 2 : 1;
         var floor = event.getLevel().getBlockState(event.getPos().below(height));
-        if (Engine.mounted(floor, state) || floor.is(DECK.get()) && floor.getValue(Deck.INTEGRATED)) event.setCanceled(true);
+        if (Engine.mounted(floor, state)) event.setCanceled(true);
     }
 
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType.REGISTRY.register(
+                    VESSEL.get(), com.simibubi.create.AllMountedStorageTypes.FLUID_TANK.get());
             BlockMovementChecks.registerAttachedCheck(Engine::attached);
-            BlockMovementChecks.registerAttachedCheck(Deck::attached);
+            com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(BIN.get(),Bin.TYPE.get());
+            MovingInteractionBehaviour.REGISTRY.register(GAUGE.get(),new Cargo());
+            for(var stock:Stock.values()) if(stock.freight() || stock.tanker())
+                MovingInteractionBehaviour.REGISTRY.register(stock.block.get(), new Cargo());
+            MovementBehaviour.REGISTRY.register(FLUID_PORT.get(), new PortableStorageInterfaceMovement());
+            MovementBehaviour.REGISTRY.register(CARGO_PORT.get(), new PortableStorageInterfaceMovement());
             MovementBehaviour.REGISTRY.register(CONSOLE.get(), new ConsoleMovement());
             MovingInteractionBehaviour.REGISTRY.register(CONSOLE.get(),
                     new com.simibubi.create.content.contraptions.actors.trainControls.ControlsInteractionBehaviour());
@@ -113,23 +172,23 @@ public class Trains {
 
 
     static class Body extends Item {
-        private final boolean integrated;
-
-        private final Stock stock;
-
-        private final int paint;
-        Body(boolean integrated) { this(integrated, null, 0); }
-        Body(Stock stock, int paint) { this(true, stock, paint); }
-
-        Body(boolean integrated, Stock stock, int paint) {
+        final Stock stock;
+        Body(Stock stock) {
             super(new Properties().stacksTo(1));
-            this.integrated = integrated;
             this.stock = stock;
-            this.paint = paint;
+        }
+
+        @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack,TooltipContext context,
+                java.util.List<Component> lines,net.minecraft.world.item.TooltipFlag flag) {
+            if(!stack.has(Livery.TYPE.get()))return;
+            var paint=Livery.of(stack);
+            for(int i=0;i<Livery.channels(stock);i++)lines.add(Component.translatable("tsutrains.zone."+i)
+                .append(" · ").append(Component.translatable("color.minecraft."+paint.color(i).getName()))
+                .withStyle(net.minecraft.ChatFormatting.GRAY));
         }
 
         private boolean compatible(BlockState state) {
-            return AllBlocks.SMALL_BOGEY.has(state) || stock != null && Engine.doubleAxle(state);
+            return AllBlocks.SMALL_BOGEY.has(state) || Engine.doubleAxle(state);
         }
 
         private boolean bogey(BlockState state, Direction.Axis axis) {
@@ -165,44 +224,21 @@ public class Trains {
                 }
             }
             if (span == 0) return fail(ctx, "bogeys");
-            // Preserve the original 4/18 layout for a 14-block span.
             int front = Layout.FRONTS.get(span);
-            BlockPos origin = (stock == null ? first.above() : first).relative(back, -front).relative(back.getClockWise(), -Layout.CENTER);
+            BlockPos origin = first.relative(back, -front).relative(back.getClockWise(), -Layout.CENTER);
+            var paint=Livery.of(ctx.getItemInHand());
             var plan = new java.util.LinkedHashMap<BlockPos, BlockState>();
             for (int i = 0; i < Layout.LENGTH; i++) {
                 for (int j = 0; j < Layout.WIDTH; j++) {
                     BlockPos pos = origin.relative(back, i).relative(back.getClockWise(), j);
                     boolean pivot = j == Layout.CENTER && (i == front || i == front + span);
-                    if (stock == null && !pivot
-                            && level.getBlockState(pos.below()).getBlock() instanceof AbstractBogeyBlock)
+                    if (level.getBlockState(pos).getBlock() instanceof AbstractBogeyBlock && !pivot)
                         return fail(ctx, "bogeys");
-                    if (stock != null) {
-                        if (level.getBlockState(pos).getBlock() instanceof AbstractBogeyBlock && !pivot)
-                            return fail(ctx, "bogeys");
-                        stock.block.get().column(plan, pos, back, i, j, paint);
-                        if (pivot) plan.remove(pos);
-                        if (player.isShiftKeyDown() && stock.lowRoofSeries() && stock.powered()
-                                && i == stock.profile.driver() && j == Layout.CENTER)
-                            plan.remove(pos.above(2));
-                        continue;
-                    }
-                    plan.put(pos, DECK.get().defaultBlockState().setValue(Deck.BACK, back)
-                            .setValue(Deck.ROW, i).setValue(Deck.COL, j).setValue(Deck.INTEGRATED, integrated));
-                    var fitting = Fitting.at(i, j);
-                    boolean fixed = integrated && !(fitting == Fitting.DRIVER && player.isShiftKeyDown());
-                    if (fitting.raised)
-                        plan.put(pos.above(), plan.get(pos).setValue(Deck.RAISED, true).setValue(Deck.INTEGRATED, fixed));
-                    if (fixed && fitting != Fitting.NONE)
-                        plan.put(pos.above(fitting.raised ? 2 : 1), fitting.builtIn(back));
-                    if (integrated && Deck.doorSlot(i, j)) {
-                        Direction facing = j == 0 ? back.getClockWise() : back.getCounterClockWise();
-                        Direction partner = i % 2 == 1 ? back : back.getOpposite();
-                        var hinge = facing.getClockWise() == partner ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT;
-                        var leaf = DOOR.get().defaultBlockState().setValue(DoorBlock.FACING, facing)
-                                .setValue(DoorBlock.HINGE, hinge).setValue(SlidingDoorBlock.VISIBLE, true);
-                        plan.put(pos.above(), leaf.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
-                        plan.put(pos.above(2), leaf.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-                    }
+                    stock.block.get().column(plan, pos, back, i, j, paint);
+                    if (pivot) plan.remove(pos);
+                    if (player.isShiftKeyDown() && stock.lowRoofSeries() && stock.powered()
+                            && i == stock.profile.driver() && j == Layout.CENTER)
+                        plan.remove(pos.above(2));
                 }
             }
             for (var pos : plan.keySet()) {
@@ -220,7 +256,7 @@ public class Trains {
                         return fail(ctx, "space");
                     }
                 }
-                if (stock != null && stock.powered()) {
+                if (stock.powered()) {
                     Engine.style(level, first);
                     Engine.style(level, first.relative(back, span));
                 }

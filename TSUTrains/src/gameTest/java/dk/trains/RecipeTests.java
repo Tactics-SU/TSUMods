@@ -1,5 +1,12 @@
 package dk.trains;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,13 +37,57 @@ public class RecipeTests {
         h.assertTrue(level.getServer().getAdvancements().get(id("recipes/"+path))!=null,"Missing unlock "+path);
     }
 
+    private static void supply(net.minecraft.world.entity.player.Inventory inv,ItemStack stack,int count){
+        for(int i=0;i<count;i+=32)inv.add(stack.copyWithCount(Math.min(32,count-i)));
+    }
+
+    @GameTest(template="empty")
+    public static void releasedCatalog(GameTestHelper h){
+        h.assertTrue(!BuiltInRegistries.BLOCK.containsKey(id("deck")),"legacy deck");
+        for(var legacy:List.of("carriage","integrated_carriage"))
+            h.assertTrue(!BuiltInRegistries.ITEM.containsKey(id(legacy)),"legacy "+legacy);
+        h.assertTrue(BuiltInRegistries.ITEM.stream().filter(i->i instanceof Trains.Body).count()==10,"catalog size");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void sharedMenus(GameTestHelper h){
+        var a=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var b=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var load=new Bin.Load[]{new Bin.Load(Bin.TOTAL,new ItemStack(Items.DIAMOND),65)};
+        var left=new BinMenu(1,a.getInventory(),load,0,p->true);
+        var right=new BinMenu(2,b.getInventory(),load,0,p->true);
+        var click=net.minecraft.world.inventory.ClickType.PICKUP;
+        left.clicked(0,0,click,a);
+        right.clicked(0,0,click,b);
+        h.assertTrue(left.getCarried().getCount()==64&&right.getCarried().getCount()==1
+                &&load[0].getStackInSlot(0).isEmpty(),"overlapping withdrawals");
+        right.clicked(0,0,click,b);
+        left.clicked(0,0,click,a);
+        right.broadcastChanges();
+        h.assertTrue(right.amount(0)==65&&left.getCarried().isEmpty()&&right.getCarried().isEmpty(),"shared stock");
+        var tank=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(1024000);
+        tank.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        var tanks=new net.neoforged.neoforge.fluids.capability.IFluidHandler[]{tank};
+        var first=new TankMenu(3,a.getInventory(),tanks,0,p->true);
+        var second=new TankMenu(4,b.getInventory(),tanks,0,p->true);
+        first.setCarried(new ItemStack(Items.BUCKET));
+        second.setCarried(new ItemStack(Items.BUCKET));
+        first.clicked(0,0,click,a);
+        second.clicked(0,0,click,b);
+        h.assertTrue(tank.isEmpty()&&first.getSlot(0).getItem().is(Items.WATER_BUCKET)
+                &&second.getSlot(0).getItem().is(Items.BUCKET),"last bucket");
+        h.succeed();
+    }
+
     @GameTest(template="empty")
     public static void workbench(GameTestHelper h) {
         var manager=h.getLevel().getRecipeManager();
-        int base=0,painted=0;
+        int base=0;
         for(var holder:manager.getAllRecipesFor(RecipeType.CRAFTING)) {
             var key=holder.id();
-            if(!key.getNamespace().equals("tsutrains") || key.getPath().startsWith("paint/"))continue;
+            if(!key.getNamespace().equals("tsutrains"))continue;
             var input=new ArrayList<ItemStack>();
             for(var ingredient:holder.value().getIngredients()) {
                 var options=ingredient.getItems();
@@ -49,26 +100,130 @@ public class RecipeTests {
             craft(h,CraftingInput.of(3,3,input),key.getPath(),expected);
             base++;
         }
-        var colors=Layout.SPEC.paintOrder();
-        for(var stock:Stock.values()) {
-            if(!stock.lowRoofSeries())continue;
-            for(int i=0;i<colors.size();i++) {
-                Item source=stock.paints.get(i).get();
-                for(int j=0;j<colors.size();j++) {
-                    var color=colors.get(j);
-                    var dye=DyeItem.byColor(DyeColor.byName(color,DyeColor.CYAN));
-                    var input=CraftingInput.of(2,1,List.of(dye.getDefaultInstance(),source.getDefaultInstance()));
-                    craft(h,input,"paint/"+stock.id+"/"+color,i==j?null:stock.paints.get(j).get());
-                    if(i!=j)painted++;
+        h.assertTrue(base==1 && manager.getAllRecipesFor(Assembly.TYPE.get()).size()==Stock.values().length,"station only");
+        var player=new net.neoforged.neoforge.common.util.FakePlayer(h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"WorksQA")){
+            @Override public boolean hasDisconnected(){return false;}
+        };
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var inv=player.getInventory();
+        var pos=h.absolutePos(new net.minecraft.core.BlockPos(1,1,1));
+        var level=h.getLevel();
+        var state=Works.BLOCK.get().defaultBlockState();
+        player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()-2);
+        level.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
+        var hit=new BlockHitResult(Vec3.atBottomCenterOf(pos),Direction.UP,pos.below(),false);
+        var hand=InteractionHand.MAIN_HAND;
+        for(var facing:Direction.Plane.HORIZONTAL){
+            player.setYRot(facing.getOpposite().toYRot());
+            var axis=facing.getClockWise();
+            var bench=Works.ITEM.get().getDefaultInstance();
+            player.setItemInHand(hand,bench);
+            for(int offset:new int[]{-1,1}){
+                var blocked=pos.relative(axis,offset);
+                level.setBlockAndUpdate(blocked,Blocks.STONE.defaultBlockState());
+                h.assertTrue(!Works.ITEM.get().place(new BlockPlaceContext(player,hand,bench,hit)).consumesAction()
+                        &&bench.getCount()==1&&level.isEmptyBlock(pos)&&level.isEmptyBlock(pos.relative(axis,-offset))
+                        &&level.getBlockState(blocked).is(Blocks.STONE),"blocked wing "+facing+offset);
+                level.removeBlock(blocked,false);
+            }
+            for(int removed=-1;removed<=1;removed++){
+                bench=Works.ITEM.get().getDefaultInstance();
+                player.setItemInHand(hand,bench);
+                h.assertTrue(Works.ITEM.get().place(new BlockPlaceContext(player,hand,bench,hit)).consumesAction()
+                        &&bench.isEmpty(),"place center "+facing);
+                for(int offset=-1;offset<=1;offset++){
+                    var cell=pos.relative(axis,offset);
+                    var part=level.getBlockState(cell);
+                    h.assertTrue(part.is(Works.BLOCK.get())&&part.getValue(Works.FRONT)==facing
+                            &&Works.center(cell,part).equals(pos),"wrong anchor "+offset);
                 }
-                if(stock==Stock.COACH){
-                    var recipe=manager.byKey(id(i==0?"tram":"tram_"+colors.get(i))).orElseThrow();
-                    h.assertTrue(recipe.value().getIngredients().getFirst().test(source.getDefaultInstance()),"Coach colour "+i);
-                }
+                level.destroyBlock(pos.relative(axis,removed),true);
+                for(int offset=-1;offset<=1;offset++)
+                    h.assertTrue(level.isEmptyBlock(pos.relative(axis,offset)),"orphan wing");
+                var drops=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                        new net.minecraft.world.phys.AABB(pos).inflate(2),e->e.getItem().is(Works.ITEM.get()));
+                h.assertTrue(drops.size()==1&&drops.getFirst().getItem().getCount()==1,"single bench drop");
+                drops.getFirst().discard();
             }
         }
-        h.assertTrue(base==30 && painted==960,"Recipe coverage");
-        System.out.println("WORKBENCH base="+base+" paint="+painted+" sameColour=64");
+        level.setBlockAndUpdate(pos,state);
+        Works.BLOCK.get().setPlacedBy(level,pos,state,player,Works.ITEM.get().getDefaultInstance());
+        player.setPos(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5);
+        var display=(Works.Display)level.getBlockEntity(pos);
+        h.assertTrue(display!=null&&display.sample.isEmpty(),"new station");
+        var menu=new Works.Menu(1,inv,net.minecraft.world.inventory.ContainerLevelAccess.create(level,pos));
+        var other=new net.neoforged.neoforge.common.util.FakePlayer(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"WorksQA2")){
+            @Override public boolean hasDisconnected(){return false;}
+        };
+        other.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        other.setPos(player.getX(),player.getY(),player.getZ()+1);
+        var second=new Works.Menu(2,other.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(level,pos));
+        second.clickMenuButton(other,Stock.TWIN.ordinal());
+        var secondCost=second.cost();
+        for(var part:secondCost.parts())supply(other.getInventory(),part.ingredient().getItems()[0],part.count());
+        h.assertTrue(second.cost().ready()&&!second.clickMenuButton(player,Works.Menu.BUILD),"foreign station menu");
+        for(var stock:Stock.values()){
+            inv.clearContent();
+            craft(h,CraftingInput.of(2,1,List.of(stock.item.get().getDefaultInstance(),new ItemStack(Items.RED_DYE))),"",null);
+            menu.clickMenuButton(player,stock.ordinal());
+            menu.clickMenuButton(player,Works.Menu.RESET);
+            var cost=menu.cost();
+            h.assertTrue(!cost.ready()&&!cost.parts().isEmpty(),"empty build "+stock);
+            var recipe=(Assembly)manager.byKey(id(stock.id)).orElseThrow().value();
+            h.assertTrue(recipe.areas().size()==Livery.channels(stock),"paint channels");
+            for(var part:cost.parts()){
+                var stack=part.ingredient().getItems()[0];
+                h.assertTrue(!BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("tsutrains"),"intermediate");
+                supply(inv,stack,part.count());
+            }
+            var previous=display.sample.copy();
+            var last=inv.removeItem(0,1);
+            int before=inv.countItem(last.getItem());
+            h.assertTrue(!menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.countItem(last.getItem())==before,"short bill");
+            h.assertTrue(ItemStack.matches(previous,display.sample),"failed build changed model");
+            inv.add(last);
+            h.assertTrue(menu.clickMenuButton(player,Works.Menu.BUILD)&&menu.getCarried().is(stock.item.get())
+                &&inv.isEmpty()&&!menu.clickMenuButton(player,Works.Menu.BUILD),"build "+stock);
+            h.assertTrue(ItemStack.matches(display.sample,menu.getCarried()),"wrong display "+stock);
+            menu.setCarried(ItemStack.EMPTY);
+        }
+        h.assertTrue(second.selected()==Stock.TWIN&&second.clickMenuButton(other,Works.Menu.BUILD)
+                &&second.getCarried().is(Stock.TWIN.item.get())&&other.getInventory().isEmpty()
+                &&menu.getCarried().isEmpty()&&inv.isEmpty()&&ItemStack.matches(display.sample,second.getCarried()),
+                "independent station bills and shared display");
+        second.setCarried(ItemStack.EMPTY);
+        var original=Stock.COACH.item.get().getDefaultInstance();
+        original.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("QA"));
+        menu.input.setItem(0,original);
+        h.assertTrue(!menu.clickMenuButton(player,Stock.TRAM.ordinal())&&!menu.clickMenuButton(player,127),"bad id");
+        menu.clickMenuButton(player,32+DyeColor.RED.getId());
+        var stripe=menu.cost();
+        var coach=(Assembly)manager.byKey(id(Stock.COACH.id)).orElseThrow().value();
+        h.assertTrue(stripe.parts().size()==1&&stripe.parts().getFirst().count()==Math.ceilDiv(coach.areas().get(1),1_000_000),"only stripe");
+        for(int i=0;i<5;i++)menu.clickMenuButton(player,16+i*16+DyeColor.RED.getId());
+        int need=(int)Math.ceilDiv(coach.areas().stream().mapToLong(Integer::longValue).sum(),1_000_000L);
+        h.assertTrue(menu.cost().parts().size()==1&&menu.cost().parts().getFirst().count()==need,"round by colour");
+        supply(inv,new ItemStack(Items.RED_DYE),need-1);
+        h.assertTrue(!menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.countItem(Items.RED_DYE)==need-1,"atomic cost");
+        inv.add(new ItemStack(Items.RED_DYE));
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.isEmpty()&&menu.input.isEmpty(),"repaint");
+        var output=menu.getCarried();
+        h.assertTrue(output.getHoverName().getString().equals("QA")&&Livery.of(output).equals(menu.paint()),"identity");
+        var restored=new Works.Display(pos,state);
+        restored.loadWithComponents(display.getUpdateTag(player.registryAccess()),player.registryAccess());
+        h.assertTrue(restored.sample.is(Stock.COACH.item.get())&&Livery.of(restored.sample).equals(menu.paint())
+                &&!restored.sample.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME),"display persistence");
+        var saved=output.save(player.registryAccess());
+        h.assertTrue(ItemStack.isSameItemSameComponents(output,ItemStack.parseOptional(player.registryAccess(),
+            (net.minecraft.nbt.CompoundTag)saved)),"livery persistence");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.input.setItem(0,output);
+        menu.removed(player);
+        h.assertTrue(inv.countItem(Stock.COACH.item.get())==1,"returned on close");
+        level.destroyBlock(pos.east(),false);
+        h.assertTrue(!second.stillValid(other)&&!second.clickMenuButton(other,Stock.COACH.ordinal()),"stale session");
         h.succeed();
     }
 }

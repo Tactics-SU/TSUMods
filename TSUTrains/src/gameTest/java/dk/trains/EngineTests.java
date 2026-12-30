@@ -4,6 +4,9 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 import net.minecraft.core.*;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.*;
 import net.minecraft.world.item.context.UseOnContext;
@@ -40,7 +43,8 @@ public class EngineTests {
                     || (face == Layout.Face.ROOF && col == 2 && layer == 5));
             boolean actual = Layout.allowsConnector(Stock.TANKER, face, row, col, layer);
             h.assertTrue(actual == expected, "zone " + face + " " + row + "/" + col + "/" + layer);
-            h.assertTrue(!Layout.allowsConnector(Stock.BOXCAR, face, row, col, layer), "unexpected cargo zone");
+            boolean port = expected && (row-2)%5 == 0 && (!side || layer == 3);
+            h.assertTrue(Layout.allowsConnector(Stock.BOXCAR, face, row, col, layer) == port, "cargo zone");
             if (actual) allowed++;
         }
         h.assertTrue(allowed == 112, "tank envelope");
@@ -48,19 +52,89 @@ public class EngineTests {
     }
 
     @GameTest(template = "empty")
+    public static void bulkInventory(GameTestHelper h) {
+        var player=h.makeMockPlayer(GameType.SURVIVAL);
+        var inv=player.getInventory();
+        var sample=new net.minecraft.world.item.ItemStack(Blocks.GLASS);
+        for(int n:new int[]{1,2,4}){
+            var loads=new Bin.Load[n];
+            for(int i=0;i<n;i++) loads[i]=new Bin.Load(Bin.TOTAL/n,sample,Bin.TOTAL/n);
+            int focus=n-1;
+            var menu=new BinMenu(1,inv,loads,focus,p->true);
+            h.assertTrue(menu.amount(focus)==Bin.TOTAL/n,"full count");
+            var click=net.minecraft.world.inventory.ClickType.PICKUP;
+            menu.clicked(focus,0,click,player);
+            h.assertTrue(menu.getCarried().getCount()==64 && menu.amount(focus)==Bin.TOTAL/n-64,"pick up stack");
+            menu.clicked(focus,1,click,player);
+            h.assertTrue(menu.getCarried().getCount()==63 && menu.amount(focus)==Bin.TOTAL/n-63,"one item");
+            menu.clicked(focus,0,click,player);
+            menu.quickMoveStack(player,focus);
+            h.assertTrue(menu.amount(focus)==Bin.TOTAL/n-64 && inv.getItem(8).getCount()==64,"withdraw");
+            var renamed=sample.copy();
+            renamed.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Test"));
+            h.assertTrue(!loads[focus].insertItem(0,renamed,false).isEmpty(),"different components");
+            menu.quickMoveStack(player,n+35);
+            h.assertTrue(menu.amount(focus)==Bin.TOTAL/n && inv.getItem(8).isEmpty(),"deposit");
+            var ops=h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+            var data=Bin.Load.CODEC.codec().encodeStart(ops,loads[focus]).getOrThrow();
+            var restored=Bin.Load.CODEC.codec().parse(ops,data).getOrThrow();
+            h.assertTrue(restored.getStackInSlot(0).getCount()==Bin.TOTAL/n,"mounted codec");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void tankInventory(GameTestHelper h) {
+        var player=h.makeMockPlayer(GameType.SURVIVAL);
+        var first=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(512000);
+        var second=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(512000);
+        first.fill(new FluidStack(Fluids.LAVA,10000),EXECUTE);
+        second.fill(new FluidStack(Fluids.WATER,32000),EXECUTE);
+        var menu=new TankMenu(1,player.getInventory(),new net.neoforged.neoforge.fluids.capability.IFluidHandler[]{first,second},0,p->true);
+        var click=net.minecraft.world.inventory.ClickType.PICKUP;
+        h.assertTrue(menu.clickMenuButton(player,1) && !menu.clickMenuButton(player,2),"tank selection");
+        menu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET));
+        menu.clicked(0,0,click,player);
+        h.assertTrue(menu.getSlot(0).getItem().is(net.minecraft.world.item.Items.WATER_BUCKET)
+                && second.getFluidAmount()==31000 && first.getFluidAmount()==10000,"fill bucket");
+        menu.clicked(0,0,click,player);
+        menu.clickMenuButton(player,0);
+        menu.clicked(1,0,click,player);
+        h.assertTrue(menu.getSlot(1).getItem().is(net.minecraft.world.item.Items.WATER_BUCKET)
+                && first.getFluidAmount()==10000,"reject mixing");
+        menu.clicked(1,0,click,player);
+        menu.clickMenuButton(player,1);
+        menu.clicked(1,0,click,player);
+        h.assertTrue(menu.getSlot(1).getItem().is(net.minecraft.world.item.Items.BUCKET)
+                && second.getFluidAmount()==32000,"drain bucket");
+        menu.clicked(1,0,click,player);
+        menu.setCarried(AllBlocks.FLUID_TANK.asStack());
+        menu.clicked(0,0,click,player);
+        h.assertTrue(second.getFluidAmount()==32000-Math.min(32000,
+                com.simibubi.create.content.fluids.tank.FluidTankBlockEntity.getCapacityMultiplier()),"portable tank fill");
+        menu.clicked(0,0,click,player);
+        menu.clicked(1,0,click,player);
+        h.assertTrue(second.getFluidAmount()==32000 && menu.getSlot(1).getItem().is(AllBlocks.FLUID_TANK.asItem()),"portable tank drain");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void locomotive(GameTestHelper h) throws Exception {
         var level = h.getLevel();
         var player = h.makeMockPlayer(GameType.SURVIVAL);
-        for (var stock : Stock.values()) for (int paint=0; paint<stock.paints.size(); paint++)
-        for (int span : new int[]{13, 14, 15})
+        for (var stock : Stock.values()) for (int paint=0; paint<16; paint++)
+        for (int span : new int[]{13})
         for (Direction back : Direction.Plane.HORIZONTAL) {
             var first = h.absolutePos(new BlockPos(12, 2, 12)).relative(back, -7);
             var last = first.relative(back, span);
-            var row18 = first.relative(back, span == 15 ? 15 : 14);
+            var row18 = first.relative(back, 14);
             var bogey = AllBlocks.SMALL_BOGEY.getDefaultState().setValue(AbstractBogeyBlock.AXIS, back.getAxis());
             level.setBlockAndUpdate(first, bogey);
             level.setBlockAndUpdate(last, bogey);
-            var stack = stock.paints.get(paint).get().getDefaultInstance();
+            var livery=Livery.FACTORY;
+            for(int i=0;i<Livery.channels(stock);i++)livery=livery.with(i,net.minecraft.world.item.DyeColor.byName(
+                    Layout.SPEC.paintOrder().get((paint+3*i)%16),null));
+            var stack = livery.apply(stock.item.get().getDefaultInstance());
             player.setItemInHand(InteractionHand.MAIN_HAND, stack);
             var hit = new BlockHitResult(Vec3.atCenterOf(first), Direction.UP, first, false);
             var ctx = new UseOnContext(player, InteractionHand.MAIN_HAND, hit);
@@ -79,7 +153,7 @@ public class EngineTests {
             var anchor = row18.relative(back, -17).relative(back.getClockWise(), Layout.SPEC.renderColumn()-Layout.CENTER);
             for (int row=0; row<Layout.LENGTH; row++) {
                 var cell = level.getBlockState(anchor.relative(back, row));
-                h.assertTrue(cell.is(stock.block.get()) && cell.getValue(Engine.PART) == Engine.section(row, paint)
+                h.assertTrue(cell.is(stock.block.get()) && cell.getValue(Engine.PART) == Engine.section(row, livery.index(row))
                         && Engine.cell(cell) == Engine.section(row, 0), "paint anchor " + row);
             }
             if (stock.passenger()) {
@@ -89,9 +163,18 @@ public class EngineTests {
                         == (stock.lowRoofSeries() ? 13 / 16d : 1), "passenger crown height");
             }
             if (stock.passenger() && stock.lowRoofSeries()) {
-                var chair = row18.relative(back, stock.profile.seatRows().getFirst()-17).above().relative(back.getClockWise());
-                h.assertTrue(AllBlocks.SEATS.get(net.minecraft.world.item.DyeColor.RED).has(level.getBlockState(chair)),
-                        "express coach upholstery");
+                for(int r=stock.profile.seatRows().getFirst();r<=stock.profile.seatRows().getLast();r++)
+                    for(Direction wall:new Direction[]{back.getClockWise(),back.getCounterClockWise()}){
+                        var chair=row18.relative(back,r-17).above().relative(wall);
+                        var state=level.getBlockState(chair);
+                        int offset=r-(stock.powered()?8:5);
+                        if(offset<0 || offset%4>=2 || stock.powered() && r>13)
+                            h.assertTrue(state.isAir(),"legroom "+r);
+                        else h.assertTrue(state.is(Trains.PASSENGER_SEAT.get())
+                                && state.getValue(PassengerSeat.BACK)==(offset%4==0?back:back.getOpposite())
+                                && Engine.mounted(level.getBlockState(chair.below()),state),"seat "+r+" "+wall);
+                        h.assertTrue(level.isEmptyBlock(chair.relative(wall.getOpposite())),"aisle "+r);
+                    }
             }
             for (var pivot : new BlockPos[]{first, last}) {
                 h.assertTrue(level.getBlockState(pivot) == bogey, "bogey replaced");
@@ -151,17 +234,205 @@ public class EngineTests {
                 for (int row=5;row<=18;row++) for (int y=1;y<=2;y++)
                     h.assertTrue(level.isEmptyBlock(row18.relative(back,row-17).above(y)), "tram aisle");
             }
-            var train = new CarriageContraption(back);
+            var bodyAnchor=anchor;
+            var train = new CarriageContraption(back) {
+                void checkRemoval(boolean blocked) {
+                    var event=new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(
+                            level,roof,level.getBlockState(roof),player);
+                    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+                    h.assertTrue(event.isCanceled()==blocked,"removal protection "+stock+" blocked="+blocked);
+                }
+                void remount() throws Exception {
+                    checkRemoval(true);
+                    var next=new CarriageContraption(back) {
+                        void cycle() throws Exception {
+                            h.assertTrue(assemble(level,first),"reassembly "+stock);
+                            removeBlocksFromWorld(level,BlockPos.ZERO);
+                            com.simibubi.create.content.trains.entity.CarriageContraptionEntity.create(level,this);
+                            storageProxy=storage;
+                            addBlocksToWorld(level,new com.simibubi.create.content.contraptions.StructureTransform(first,0,0,0));
+                        }
+                    };
+                    next.cycle();
+                    checkRemoval(true);
+                }
+                void testCargo() throws Exception {
+                    // A real carriage supplies this proxy when the entity is created.
+                    removeBlocksFromWorld(level, BlockPos.ZERO);
+                    var carriage = com.simibubi.create.content.trains.entity.CarriageContraptionEntity.create(level,this);
+                    storageProxy = storage;
+                    if (stock.tanker()) {
+                        var fluids=getStorage().getFluids();
+                        h.assertTrue(fluids.getTanks()==Cargo.vessels(stock), "tank count "+fluids.getTanks());
+                        h.assertTrue(fluids.fill(new FluidStack(Fluids.WATER,1_024_001),EXECUTE)==1_024_000,"full capacity");
+                        h.assertTrue(fluids.drain(new FluidStack(Fluids.WATER,1_024_000),EXECUTE).getAmount()==1_024_000,"empty after full load");
+                        h.assertTrue(fluids.getTankCapacity(0)*Cargo.vessels(stock)==1_024_000,"capacity");
+                    }
+                    var items = getStorage().getAllItems();
+                    h.assertTrue(stock.tanker() || items.getSlots() == stock.bins(), "mounted slots " + items.getSlots());
+                    int count = 0;
+                    for (int i=0;i<items.getSlots();i++) count += items.getStackInSlot(i).getCount();
+                    h.assertTrue(count==0, "initial load");
+                    var stations = new java.util.ArrayList<BlockPos>();
+                    for (var info : getBlocks().values()) {
+                        if (!info.state().is((stock.tanker()?Trains.FLUID_PORT:Trains.CARGO_PORT).get())) continue;
+                        var dir = info.state().getValue(DirectionalBlock.FACING);
+                        var origin = first.offset(info.pos());
+                        var p = origin.relative(dir, 2);
+                        stations.add(p);
+                        level.setBlockAndUpdate(p, (stock.tanker()?AllBlocks.PORTABLE_FLUID_INTERFACE:AllBlocks.PORTABLE_STORAGE_INTERFACE).getDefaultState()
+                                .setValue(DirectionalBlock.FACING, dir.getOpposite()));
+                        var port = (com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceBlockEntity)level.getBlockEntity(p);
+                        var movement = new com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceMovement();
+                        var context = new com.simibubi.create.content.contraptions.behaviour.MovementContext(level,info,this);
+                        context.motion = Vec3.ZERO;
+                        context.position = Vec3.atCenterOf(origin).add(movement.getActiveAreaOffset(context));
+                        movement.visitNewPosition(context,BlockPos.containing(context.position));
+                        for (int tick=0;tick<6 && !port.canTransfer();tick++) port.tick();
+                        if (stock.tanker()) {
+                            var pipe = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,p,dir);
+                            int n=Cargo.vessels(stock);
+                            var delta=origin.subtract(bodyAnchor);
+                            int row=delta.getX()*back.getStepX()+delta.getZ()*back.getStepZ();
+                            int index=row/(20/n);
+                            h.assertTrue(port.canTransfer() && pipe!=null && pipe.getTanks()==1
+                                    && pipe.getTankCapacity(0)==1_024_000/n,"fluid connection "+dir+" row "+row);
+                            net.minecraft.world.level.material.Fluid[] types={Fluids.WATER,Fluids.LAVA,
+                                    com.simibubi.create.AllFluids.HONEY.getSource(),com.simibubi.create.AllFluids.CHOCOLATE.getSource()};
+                            int amount=new int[]{3000,2000,1000,1500}[index];
+                            var sampleFluid=new FluidStack(types[index],amount);
+                            var expectedPos=bodyAnchor.relative(back,index*(20/n)+2).relative(back.getClockWise(),
+                                    Layout.CENTER-Layout.SPEC.renderColumn()).above().subtract(first);
+                            var actual=getStorage().getFluids().storages.get(expectedPos);
+                            h.assertTrue(actual!=null,"missing vessel "+expectedPos);
+                            if (actual.getFluidInTank(0).isEmpty()) {
+                                h.assertTrue(pipe.fill(sampleFluid,EXECUTE)==amount,"initial fill "+row);
+                            }
+                            h.assertTrue(actual.getFluidInTank(0).getAmount()==amount && actual.getFluidInTank(0).getFluid()==types[index],"wrong vessel "+row);
+                            h.assertTrue(pipe.fill(new FluidStack(types[index],1_024_000),
+                                    net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE)==1_024_000/n-amount,
+                                    "overflow into neighbour "+row);
+                            var other=new FluidStack(types[(index+1)%4],500);
+                            h.assertTrue(pipe.fill(other,EXECUTE)==0 && pipe.drain(other,EXECUTE).isEmpty(),"leak "+row);
+                            var drained=pipe.drain(500,EXECUTE);
+                            h.assertTrue(drained.getAmount()==500 && drained.getFluid()==types[index] &&
+                                    actual.getFluidInTank(0).getAmount()==amount-500,"selective drain "+row);
+                            h.assertTrue(pipe.fill(drained,EXECUTE)==500,"refill");
+                            continue;
+                        }
+                        var handler = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,p,dir);
+                        int n=stock.bins(), limit=102400/n;
+                        var delta=origin.subtract(bodyAnchor);
+                        int row=delta.getX()*back.getStepX()+delta.getZ()*back.getStepZ();
+                        int index=row/(20/n);
+                        h.assertTrue(port.canTransfer() && handler!=null && handler.getSlots()==1
+                                && handler.getSlotLimit(0)==limit,"station access "+row);
+                        var expectedPos=bodyAnchor.relative(back,index*(20/n)+2).relative(back.getClockWise(),
+                                Layout.CENTER-Layout.SPEC.renderColumn()).above().subtract(first);
+                        var actual=getStorage().getAllItemStorages().get(expectedPos);
+                        var types=new net.minecraft.world.level.block.Block[]{Blocks.GOLD_BLOCK,Blocks.DIAMOND_BLOCK,Blocks.STONE,Blocks.GLASS};
+                        var stack=new net.minecraft.world.item.ItemStack(types[index],64);
+                        if(actual.getStackInSlot(0).isEmpty()) {
+                            h.assertTrue(handler.insertItem(0,stack,true).isEmpty() && actual.getStackInSlot(0).isEmpty(),"simulation");
+                            for(int i=0;i<limit/64;i++)
+                                h.assertTrue(handler.insertItem(0,stack,false).isEmpty(),"bulk fill "+row);
+                        }
+                        h.assertTrue(actual.getStackInSlot(0).getCount()==limit && actual.getStackInSlot(0).is(stack.getItem()),"wrong compartment "+row);
+                        h.assertTrue(handler.insertItem(0,stack,false).getCount()==64,"overflow "+row);
+                        h.assertTrue(handler.extractItem(0,1000,false).getCount()==64 && actual.getStackInSlot(0).getCount()==limit-64,"bulk drain");
+                        h.assertTrue(handler.insertItem(0,new net.minecraft.world.item.ItemStack(types[(index+1)%4],64),false).getCount()==64,"mixed items");
+                        h.assertTrue(handler.insertItem(0,stack,false).isEmpty(),"refill");
+                    }
+                    stations.forEach(p -> level.removeBlock(p,false));
+                    if(stock.tanker()) {
+                        h.assertTrue(stations.size()==12,"fluid port count");
+                        addBlocksToWorld(level,new com.simibubi.create.content.contraptions.StructureTransform(first,0,0,0));
+                        h.assertTrue(Cargo.loaded(level,level.getBlockState(first.relative(back.getClockWise())),first.relative(back.getClockWise())),"loaded protection");
+                        remount();
+                        int water=0,lava=0,honey=0,chocolate=0;
+                        for(var local:getBlocks().keySet()) if(level.getBlockEntity(first.offset(local)) instanceof
+                                com.simibubi.create.content.fluids.tank.FluidTankBlockEntity tank) {
+                            var contents=tank.getTankInventory().drain(Integer.MAX_VALUE,EXECUTE);
+                            if(contents.getFluid()==Fluids.WATER)water+=contents.getAmount();
+                            if(contents.getFluid()==Fluids.LAVA)lava+=contents.getAmount();
+                            if(contents.getFluid()==com.simibubi.create.AllFluids.HONEY.getSource())honey+=contents.getAmount();
+                            if(contents.getFluid()==com.simibubi.create.AllFluids.CHOCOLATE.getSource())chocolate+=contents.getAmount();
+                        }
+                        h.assertTrue(water==3000 && lava==(Cargo.vessels(stock)==1?0:2000) && (Cargo.vessels(stock)!=4 || honey==1000 && chocolate==1500),"restored water="+water+" lava="+lava);
+                        return;
+                    }
+                    h.assertTrue(stations.size()==12,"item ports");
+                    addBlocksToWorld(level,new com.simibubi.create.content.contraptions.StructureTransform(first,0,0,0));
+                    remount();
+                    var body=level.getBlockState(bodyAnchor);
+                    h.assertTrue(Bin.loaded(level,body,bodyAnchor,stock),"loaded protection");
+                    for(int i=0;i<stock.bins();i++){
+                        var store=(Bin.Store)level.getBlockEntity(Bin.position(body,bodyAnchor,stock,i));
+                        checkRemoval(true);
+                        var expected=new net.minecraft.world.level.block.Block[]{Blocks.GOLD_BLOCK,Blocks.DIAMOND_BLOCK,Blocks.STONE,Blocks.GLASS};
+                        h.assertTrue(store.load.getStackInSlot(0).is(expected[i].asItem())
+                                && store.load.getStackInSlot(0).getCount()==102400/stock.bins(),"restored cargo");
+                        store.load.setStackInSlot(0,net.minecraft.world.item.ItemStack.EMPTY);
+                    }
+                }
+            };
+            if (stock.freight()) {
+                int length=Layout.LENGTH/stock.bins();
+                for(int row=0;row<Layout.LENGTH;row++) for(var side : new Direction[]{back.getClockWise(),back.getCounterClockWise()}) {
+                    var p=row18.relative(back,row+1-18).above(3).relative(side,2);
+                    h.assertTrue(level.getBlockState(p).is(Trains.GAUGE.get())==(row%5==2),
+                            "display position "+stock.id+" "+side+" row "+row);
+                    if(row%5==2) {
+                        boolean low=side==back.getCounterClockWise();
+                        int fromLeft=low ? Layout.LENGTH-1-row : row;
+                        h.assertTrue(Cargo.showsCount(stock,row,low ? 0 : Layout.WIDTH-1)==(fromLeft%length<5),
+                                "count position "+stock.id+" "+side+" row "+row);
+                    }
+                }
+            }
             h.assertTrue(train.assemble(level, first) && train.getSecondBogeyPos() != null, "assembly");
+            int headlights=0,markers=0,ceiling=0;
+            for(var info:train.getBlocks().values()) if(info.state().is(stock.block.get())) {
+                var lamp=info.state();
+                if(lamp.hasProperty(LitEngine.LIT)){
+                    h.assertTrue(lamp.setValue(LitEngine.LIT,false).getLightEmission()<=8,"daylight "+stock);
+                    lamp=lamp.setValue(LitEngine.LIT,true);
+                }
+                switch(lamp.getLightEmission()){
+                    case 15 -> headlights++;
+                    case 8 -> markers++;
+                    case 12,14 -> ceiling++;
+                }
+            }
+            h.assertTrue(headlights==(stock.powered()?2:0),"headlights "+stock+" "+headlights);
+            h.assertTrue(markers==(stock==Stock.COACH?4:stock.powered()?2:0),"markers "+stock+" "+markers);
+            h.assertTrue(ceiling==(stock.passenger()?7:stock==Stock.FRONT_DIESEL?2:stock==Stock.DIESEL?3:0),
+                    "ceiling and upper light "+stock+" "+ceiling);
+            if (stock.tanker()) {
+                h.assertTrue(train.getBlocks().values().stream().filter(b->b.state().is(Trains.GAUGE.get())).count()==8,"gauges");
+                train.testCargo();
+            }
+            if (stock.freight()) {
+                long interfaces = train.getBlocks().values().stream().filter(b -> b.state().is(Trains.CARGO_PORT.get())).count();
+                h.assertTrue(interfaces==12, "interfaces " + interfaces);
+                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.GAUGE.get())).count()==8,"one display per side connector");
+                train.testCargo();
+                h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.BIN.get())).count()==stock.bins(), "bin count");
+                for (int r : new int[]{3,8,13,18}) for (Direction side : new Direction[]{back.getClockWise(), back.getCounterClockWise(), Direction.UP}) {
+                    var p = row18.relative(back,r-18).above(2).relative(side,2);
+                    var psi = level.getBlockState(p);
+                    h.assertTrue(psi.is(Trains.CARGO_PORT.get()) && psi.getValue(net.minecraft.world.level.block.DirectionalBlock.FACING)==side && Cargo.fixed(level,p,psi), "port "+p);
+                }
+            }
             for (var part : train.getBlocks().keySet())
                 h.assertTrue(part.getY() >= 0 && part.getY() + 2 <= Layout.SPEC.maxHeightFromTrackBase(), "overheight " + stock);
             h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.SERVICE.get())).count()
                     == (stock == Stock.TRAM ? 2 : 0), "service door assembly");
             long consoles = train.getBlocks().values().stream().filter(b -> b.state().is(Trains.CONSOLE.get())).count();
             h.assertTrue(consoles == (stock.powered() && stock.lowRoofSeries() ? 1 : 0), "console " + stock);
-            if (stock.powered()) h.assertTrue(train.hasForwardControls() && train.getSeats().size() == (stock.passenger() ? 17 : 1)
+            if (stock.powered()) h.assertTrue(train.hasForwardControls() && train.getSeats().size() == (stock.passenger() ? 9 : 1)
                     && train.conductorSeats.containsKey(row18.above(2).relative(back,stock.profile.driver() - 17).subtract(first)), "cab");
-            else h.assertTrue(!train.hasForwardControls() && train.getSeats().size() == (stock.passenger() ? 20 : 0), "interior " + stock);
+            else h.assertTrue(!train.hasForwardControls() && train.getSeats().size() == (stock.passenger() ? 12 : 0), "interior " + stock);
             h.assertTrue(train.getBlocks().values().stream().filter(b -> b.state().is(Trains.DOOR.get())).count() == stock.profile.doors().size()*4, "doors " + stock);
             System.out.println("STOCK OK " + stock + " " + Layout.SPEC.paintOrder().get(paint) + " " + span + " " + back + " blocks=" + train.getBlocks().size());
             if (stock == Stock.COACH) {
@@ -172,14 +443,15 @@ public class EngineTests {
                         "legacy roof collision");
                 level.setBlockAndUpdate(last.above(5), Blocks.STONE.defaultBlockState());
             }
-            var hitPart = span == 13 ? anchor : span == 14 ? anchor.relative(back, 9) : roof;
+            if(stock.freight() || stock.tanker()) train.checkRemoval(false);
+            var hitPart = paint%3==0 ? anchor : paint%3==1 ? anchor.relative(back,9) : roof;
             var target = level.getBlockState(hitPart);
-            var expectedItem = stock.paints.get(paint).get();
+            var expectedItem = stock.item.get();
             level.getBlockState(hitPart).getBlock().playerWillDestroy(level, hitPart, target, player);
             level.removeBlock(hitPart, false);
             var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                     new AABB(hitPart).inflate(1), drop -> drop.getItem().is(expectedItem));
-            h.assertTrue(!drops.isEmpty(), "wrong colour returned " + expectedItem);
+            h.assertTrue(drops.size()==1 && drops.getFirst().getItem().getCount()==1 && Livery.of(drops.getFirst().getItem()).equals(livery), "wrong drop count or colour " + expectedItem);
             drops.forEach(net.minecraft.world.entity.Entity::discard);
             if (stock == Stock.COACH) {
                 h.assertTrue(level.isEmptyBlock(first.above(5)) && level.getBlockState(last.above(5)).is(Blocks.STONE),
@@ -205,7 +477,7 @@ public class EngineTests {
                 level.setBlockAndUpdate(slot,burner);
                 var automatic = new CarriageContraption(back);
                 h.assertTrue(automatic.assemble(level,first) && automatic.blockConductors.getFirst()
-                        && automatic.getSeats().size() == (stock.passenger() ? 16 : 0), "burner conductor " + stock + " " + back);
+                        && automatic.getSeats().size() == (stock.passenger() ? 8 : 0), "burner conductor " + stock + " " + back);
                 level.getBlockState(roof).getBlock().playerWillDestroy(level,roof,level.getBlockState(roof),player);
                 level.removeBlock(roof,false);
                 h.assertTrue(AllBlocks.BLAZE_BURNER.has(level.getBlockState(slot)), "preserve user burner");

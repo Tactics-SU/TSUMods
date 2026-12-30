@@ -1,33 +1,52 @@
 {
-  "category": "misc",
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 48
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 12
+    },
+    {
+      "item": "create:train_door",
+      "count": 2
+    },
+    {
+      "tag": "create:seats",
+      "count": 1
+    },
+    {
+      "item": "create:controls",
+      "count": 1
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 2
+    },
+    {
+      "item": "create:mechanical_pump",
+      "count": 2
+    }
+  ],
+  "paint_micros": [
+    63866617,
+    8511840,
+    22511209,
+    91074722,
+    993056
+  ],
   "result": {
     "id": "tsutrains:diesel_front",
     "count": 1
-  },
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GCG",
-    "DMD",
-    "PFP"
-  ],
-  "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "C": {
-      "item": "create:controls"
-    },
-    "D": {
-      "item": "create:train_door"
-    },
-    "M": {
-      "item": "create:mechanical_pump"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
-    "F": {
-      "item": "tsutrains:carriage"
-    }
   }
 }

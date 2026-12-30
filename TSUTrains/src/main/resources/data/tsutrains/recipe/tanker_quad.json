@@ -1,0 +1,42 @@
+{
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 64
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "create:fluid_tank",
+      "count": 128
+    },
+    {
+      "item": "create:portable_fluid_interface",
+      "count": 12
+    },
+    {
+      "item": "create:mechanical_pump",
+      "count": 4
+    },
+    {
+      "item": "minecraft:chain",
+      "count": 3
+    }
+  ],
+  "paint_micros": [
+    106204917,
+    10178082,
+    8786600
+  ],
+  "result": {
+    "id": "tsutrains:tanker_quad",
+    "count": 1
+  }
+}

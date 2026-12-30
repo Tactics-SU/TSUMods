@@ -1,37 +1,44 @@
 {
-  "category": "misc",
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 48
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 24
+    },
+    {
+      "item": "create:train_door",
+      "count": 8
+    },
+    {
+      "tag": "create:seats",
+      "count": 12
+    },
+    {
+      "tag": "minecraft:planks",
+      "count": 20
+    }
+  ],
+  "paint_micros": [
+    51550125,
+    8726365,
+    33422016,
+    96642629,
+    19625000
+  ],
   "result": {
     "id": "tsutrains:coach",
     "count": 1
-  },
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    {
-      "item": "tsutrains:carriage"
-    },
-    {
-      "item": "create:train_door"
-    },
-    {
-      "item": "create:train_door"
-    },
-    {
-      "item": "create:train_door"
-    },
-    {
-      "item": "create:train_door"
-    },
-    {
-      "tag": "create:seats"
-    },
-    {
-      "tag": "create:seats"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    }
-  ]
+  }
 }

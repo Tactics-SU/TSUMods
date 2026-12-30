@@ -1,33 +1,52 @@
 {
-  "category": "misc",
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 48
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 12
+    },
+    {
+      "item": "create:train_door",
+      "count": 2
+    },
+    {
+      "tag": "create:seats",
+      "count": 1
+    },
+    {
+      "item": "create:controls",
+      "count": 1
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 2
+    },
+    {
+      "item": "create:mechanical_pump",
+      "count": 2
+    }
+  ],
+  "paint_micros": [
+    53895070,
+    12199151,
+    23449597,
+    26820673,
+    993056
+  ],
   "result": {
     "id": "tsutrains:locomotive",
     "count": 1
-  },
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GMG",
-    "DCD",
-    "PFP"
-  ],
-  "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "M": {
-      "item": "create:mechanical_pump"
-    },
-    "D": {
-      "item": "create:train_door"
-    },
-    "C": {
-      "item": "create:controls"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
-    "F": {
-      "item": "tsutrains:carriage"
-    }
   }
 }

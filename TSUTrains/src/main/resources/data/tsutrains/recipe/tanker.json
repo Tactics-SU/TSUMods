@@ -1,31 +1,38 @@
 {
-  "category": "misc",
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 64
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "create:fluid_tank",
+      "count": 128
+    },
+    {
+      "item": "create:portable_fluid_interface",
+      "count": 12
+    },
+    {
+      "item": "create:mechanical_pump",
+      "count": 1
+    }
+  ],
+  "paint_micros": [
+    145098735,
+    13816342,
+    11566438
+  ],
   "result": {
     "id": "tsutrains:tanker",
     "count": 1
-  },
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    {
-      "item": "tsutrains:carriage"
-    },
-    {
-      "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:mechanical_pump"
-    },
-    {
-      "item": "create:iron_sheet"
-    },
-    {
-      "item": "create:iron_sheet"
-    }
-  ]
+  }
 }

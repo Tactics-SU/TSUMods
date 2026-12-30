@@ -12,7 +12,7 @@ description="Locomotives, freight cars and passenger coaches for Create. Base pa
 [[dependencies.tsutrains]]
 modId="create"
 type="required"
-versionRange="[6.0.10]"
+versionRange="[6.0.10,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.tsutrains]]

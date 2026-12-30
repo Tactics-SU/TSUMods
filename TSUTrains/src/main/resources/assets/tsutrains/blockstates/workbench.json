@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "tsutrains:block/workbench_left",
+      "y": 0
+    },
+    "facing=east,part=0": {
+      "model": "tsutrains:block/workbench_left",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "tsutrains:block/workbench_left",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "tsutrains:block/workbench_left",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "tsutrains:block/workbench",
+      "y": 0
+    },
+    "facing=east,part=1": {
+      "model": "tsutrains:block/workbench",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "tsutrains:block/workbench",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "tsutrains:block/workbench",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "tsutrains:block/workbench_right",
+      "y": 0
+    },
+    "facing=east,part=2": {
+      "model": "tsutrains:block/workbench_right",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "tsutrains:block/workbench_right",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "tsutrains:block/workbench_right",
+      "y": 270
+    }
+  }
+}

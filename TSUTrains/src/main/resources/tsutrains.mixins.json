@@ -3,5 +3,6 @@
   "minVersion": "0.8",
   "package": "dk.trains.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CarriageMixin"]
+  "mixins": ["CarriageMixin", "CargoPortMixin", "CargoChange", "BulkThresholdMixin", "FluidStationMixin", "ItemStationMixin"],
+  "client": ["PortRendererMixin", "TrainLightMixin"]
 }

@@ -8,10 +8,20 @@ Ka 0 0 0
 Kd 1 1 1
 map_Kd minecraft:block/cyan_concrete
 
+newmtl cyan_wool
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/cyan_wool
+
 newmtl gray_concrete
 Ka 0 0 0
 Kd 1 1 1
 map_Kd minecraft:block/gray_concrete
+
+newmtl gray_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/gray_terracotta
 
 newmtl light_gray_concrete
 Ka 0 0 0
@@ -28,6 +38,11 @@ Ka 0 0 0
 Kd 1 1 1
 map_Kd minecraft:block/red_concrete
 
+newmtl spruce_planks
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/spruce_planks
+
 newmtl white_concrete
 Ka 1 1 1
 Kd 1 1 1
@@ -37,3 +52,8 @@ newmtl white_terracotta
 Ka 0 0 0
 Kd 1 1 1
 map_Kd minecraft:block/white_terracotta
+
+newmtl yellow_terracotta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/yellow_terracotta

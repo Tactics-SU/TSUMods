@@ -13,18 +13,9 @@ public final class CabConsole extends ControlsBlock {
         // South faces the seat in model space. Include both raised grips in hit tests.
         for (int turns = 0; turns < 4; turns++) {
             DESK[turns] = Shapes.or(box(0,0,0,16,7,16),
-                    rotated(turns,0,7,0,16,11,11), rotated(turns,0,11,0,16,13,5),
-                    rotated(turns,.6,11,5,4.2,14.4,7), rotated(turns,11.8,11,7.7,15.4,13.4,9.7));
+                    Fitting.rotated(turns,0,7,0,16,11,11), Fitting.rotated(turns,0,11,0,16,13,5),
+                    Fitting.rotated(turns,.6,11,5,4.2,14.4,7), Fitting.rotated(turns,11.8,11,7.7,15.4,13.4,9.7));
         }
-    }
-
-    private static VoxelShape rotated(int turns, double x, double y, double z, double X, double Y, double Z) {
-        return switch (turns) {
-            case 1 -> box(16-Z,y,x,16-z,Y,X);
-            case 2 -> box(16-X,y,16-Z,16-x,Y,16-z);
-            case 3 -> box(z,y,16-X,Z,Y,16-x);
-            default -> box(x,y,z,X,Y,Z);
-        };
     }
 
     CabConsole(Properties properties) { super(properties); }

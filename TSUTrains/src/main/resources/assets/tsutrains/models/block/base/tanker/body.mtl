@@ -1,39 +1,34 @@
-newmtl black
+newmtl black_concrete
 Ka 0 0 0
-Kd 0.1488 0.1628 0.1953
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/black_concrete
 
-newmtl c303334
+newmtl cyan_concrete
 Ka 0 0 0
-Kd 0.2233 0.2372 0.2419
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd #paint
 
-newmtl c41484a
+newmtl cyan_terracotta
 Ka 0 0 0
-Kd 0.3023 0.3349 0.3442
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/cyan_terracotta
 
-newmtl cb7c0c1
+newmtl gray_concrete
 Ka 0 0 0
-Kd 0.8512 0.8930 0.8977
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/gray_concrete
 
-newmtl cf08929
+newmtl light_gray_concrete
 Ka 0 0 0
-Kd 1.0000 0.6372 0.1907
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/light_gray_concrete
 
-newmtl gold
+newmtl orange_concrete
 Ka 0 0 0
-Kd 1.0000 0.8093 0.3209
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/orange_concrete
 
-newmtl iron
+newmtl white_terracotta
 Ka 0 0 0
-Kd 0.2558 0.2651 0.3163
-map_Kd minecraft:block/white_concrete
-
-newmtl red
-Ka 0 0 0
-Kd 0.2512 0.5302 0.5674
-map_Kd minecraft:block/white_concrete
+Kd 1 1 1
+map_Kd minecraft:block/white_terracotta

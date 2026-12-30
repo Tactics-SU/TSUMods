@@ -9,63 +9,63 @@
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=white": {
-      "model": "tsutrains:block/series_lower_left_white",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=orange": {
-      "model": "tsutrains:block/series_lower_left_orange",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=magenta": {
-      "model": "tsutrains:block/series_lower_left_magenta",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_left_light_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=yellow": {
-      "model": "tsutrains:block/series_lower_left_yellow",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=lime": {
-      "model": "tsutrains:block/series_lower_left_lime",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=pink": {
-      "model": "tsutrains:block/series_lower_left_pink",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=gray": {
-      "model": "tsutrains:block/series_lower_left_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_left_light_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=purple": {
-      "model": "tsutrains:block/series_lower_left_purple",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=blue": {
-      "model": "tsutrains:block/series_lower_left_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=brown": {
-      "model": "tsutrains:block/series_lower_left_brown",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=green": {
-      "model": "tsutrains:block/series_lower_left_green",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=red": {
-      "model": "tsutrains:block/series_lower_left_red",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=left,paint=black": {
-      "model": "tsutrains:block/series_lower_left_black",
+      "model": "tsutrains:block/series_lower_left",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=cyan": {
@@ -73,63 +73,63 @@
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=white": {
-      "model": "tsutrains:block/series_lower_right_white",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=orange": {
-      "model": "tsutrains:block/series_lower_right_orange",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=magenta": {
-      "model": "tsutrains:block/series_lower_right_magenta",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_right_light_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=yellow": {
-      "model": "tsutrains:block/series_lower_right_yellow",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=lime": {
-      "model": "tsutrains:block/series_lower_right_lime",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=pink": {
-      "model": "tsutrains:block/series_lower_right_pink",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=gray": {
-      "model": "tsutrains:block/series_lower_right_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_right_light_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=purple": {
-      "model": "tsutrains:block/series_lower_right_purple",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=blue": {
-      "model": "tsutrains:block/series_lower_right_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=brown": {
-      "model": "tsutrains:block/series_lower_right_brown",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=green": {
-      "model": "tsutrains:block/series_lower_right_green",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=red": {
-      "model": "tsutrains:block/series_lower_right_red",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=lower,series=true,hinge=right,paint=black": {
-      "model": "tsutrains:block/series_lower_right_black",
+      "model": "tsutrains:block/series_lower_right",
       "y": 0
     },
     "facing=east,half=upper,series=false": {
@@ -149,63 +149,63 @@
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=white": {
-      "model": "tsutrains:block/series_lower_left_white",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=orange": {
-      "model": "tsutrains:block/series_lower_left_orange",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=magenta": {
-      "model": "tsutrains:block/series_lower_left_magenta",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_left_light_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=yellow": {
-      "model": "tsutrains:block/series_lower_left_yellow",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=lime": {
-      "model": "tsutrains:block/series_lower_left_lime",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=pink": {
-      "model": "tsutrains:block/series_lower_left_pink",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=gray": {
-      "model": "tsutrains:block/series_lower_left_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_left_light_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=purple": {
-      "model": "tsutrains:block/series_lower_left_purple",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=blue": {
-      "model": "tsutrains:block/series_lower_left_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=brown": {
-      "model": "tsutrains:block/series_lower_left_brown",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=green": {
-      "model": "tsutrains:block/series_lower_left_green",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=red": {
-      "model": "tsutrains:block/series_lower_left_red",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=left,paint=black": {
-      "model": "tsutrains:block/series_lower_left_black",
+      "model": "tsutrains:block/series_lower_left",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=cyan": {
@@ -213,63 +213,63 @@
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=white": {
-      "model": "tsutrains:block/series_lower_right_white",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=orange": {
-      "model": "tsutrains:block/series_lower_right_orange",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=magenta": {
-      "model": "tsutrains:block/series_lower_right_magenta",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_right_light_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=yellow": {
-      "model": "tsutrains:block/series_lower_right_yellow",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=lime": {
-      "model": "tsutrains:block/series_lower_right_lime",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=pink": {
-      "model": "tsutrains:block/series_lower_right_pink",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=gray": {
-      "model": "tsutrains:block/series_lower_right_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_right_light_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=purple": {
-      "model": "tsutrains:block/series_lower_right_purple",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=blue": {
-      "model": "tsutrains:block/series_lower_right_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=brown": {
-      "model": "tsutrains:block/series_lower_right_brown",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=green": {
-      "model": "tsutrains:block/series_lower_right_green",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=red": {
-      "model": "tsutrains:block/series_lower_right_red",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=lower,series=true,hinge=right,paint=black": {
-      "model": "tsutrains:block/series_lower_right_black",
+      "model": "tsutrains:block/series_lower_right",
       "y": 90
     },
     "facing=south,half=upper,series=false": {
@@ -289,63 +289,63 @@
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=white": {
-      "model": "tsutrains:block/series_lower_left_white",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=orange": {
-      "model": "tsutrains:block/series_lower_left_orange",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=magenta": {
-      "model": "tsutrains:block/series_lower_left_magenta",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_left_light_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=yellow": {
-      "model": "tsutrains:block/series_lower_left_yellow",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=lime": {
-      "model": "tsutrains:block/series_lower_left_lime",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=pink": {
-      "model": "tsutrains:block/series_lower_left_pink",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=gray": {
-      "model": "tsutrains:block/series_lower_left_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_left_light_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=purple": {
-      "model": "tsutrains:block/series_lower_left_purple",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=blue": {
-      "model": "tsutrains:block/series_lower_left_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=brown": {
-      "model": "tsutrains:block/series_lower_left_brown",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=green": {
-      "model": "tsutrains:block/series_lower_left_green",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=red": {
-      "model": "tsutrains:block/series_lower_left_red",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=left,paint=black": {
-      "model": "tsutrains:block/series_lower_left_black",
+      "model": "tsutrains:block/series_lower_left",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=cyan": {
@@ -353,63 +353,63 @@
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=white": {
-      "model": "tsutrains:block/series_lower_right_white",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=orange": {
-      "model": "tsutrains:block/series_lower_right_orange",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=magenta": {
-      "model": "tsutrains:block/series_lower_right_magenta",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_right_light_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=yellow": {
-      "model": "tsutrains:block/series_lower_right_yellow",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=lime": {
-      "model": "tsutrains:block/series_lower_right_lime",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=pink": {
-      "model": "tsutrains:block/series_lower_right_pink",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=gray": {
-      "model": "tsutrains:block/series_lower_right_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_right_light_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=purple": {
-      "model": "tsutrains:block/series_lower_right_purple",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=blue": {
-      "model": "tsutrains:block/series_lower_right_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=brown": {
-      "model": "tsutrains:block/series_lower_right_brown",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=green": {
-      "model": "tsutrains:block/series_lower_right_green",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=red": {
-      "model": "tsutrains:block/series_lower_right_red",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=lower,series=true,hinge=right,paint=black": {
-      "model": "tsutrains:block/series_lower_right_black",
+      "model": "tsutrains:block/series_lower_right",
       "y": 180
     },
     "facing=west,half=upper,series=false": {
@@ -429,63 +429,63 @@
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=white": {
-      "model": "tsutrains:block/series_lower_left_white",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=orange": {
-      "model": "tsutrains:block/series_lower_left_orange",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=magenta": {
-      "model": "tsutrains:block/series_lower_left_magenta",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_left_light_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=yellow": {
-      "model": "tsutrains:block/series_lower_left_yellow",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=lime": {
-      "model": "tsutrains:block/series_lower_left_lime",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=pink": {
-      "model": "tsutrains:block/series_lower_left_pink",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=gray": {
-      "model": "tsutrains:block/series_lower_left_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_left_light_gray",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=purple": {
-      "model": "tsutrains:block/series_lower_left_purple",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=blue": {
-      "model": "tsutrains:block/series_lower_left_blue",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=brown": {
-      "model": "tsutrains:block/series_lower_left_brown",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=green": {
-      "model": "tsutrains:block/series_lower_left_green",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=red": {
-      "model": "tsutrains:block/series_lower_left_red",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=left,paint=black": {
-      "model": "tsutrains:block/series_lower_left_black",
+      "model": "tsutrains:block/series_lower_left",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=cyan": {
@@ -493,63 +493,63 @@
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=white": {
-      "model": "tsutrains:block/series_lower_right_white",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=orange": {
-      "model": "tsutrains:block/series_lower_right_orange",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=magenta": {
-      "model": "tsutrains:block/series_lower_right_magenta",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=light_blue": {
-      "model": "tsutrains:block/series_lower_right_light_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=yellow": {
-      "model": "tsutrains:block/series_lower_right_yellow",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=lime": {
-      "model": "tsutrains:block/series_lower_right_lime",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=pink": {
-      "model": "tsutrains:block/series_lower_right_pink",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=gray": {
-      "model": "tsutrains:block/series_lower_right_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=light_gray": {
-      "model": "tsutrains:block/series_lower_right_light_gray",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=purple": {
-      "model": "tsutrains:block/series_lower_right_purple",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=blue": {
-      "model": "tsutrains:block/series_lower_right_blue",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=brown": {
-      "model": "tsutrains:block/series_lower_right_brown",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=green": {
-      "model": "tsutrains:block/series_lower_right_green",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=red": {
-      "model": "tsutrains:block/series_lower_right_red",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=lower,series=true,hinge=right,paint=black": {
-      "model": "tsutrains:block/series_lower_right_black",
+      "model": "tsutrains:block/series_lower_right",
       "y": 270
     },
     "facing=north,half=upper,series=false": {

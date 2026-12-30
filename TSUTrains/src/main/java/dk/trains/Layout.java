@@ -8,12 +8,13 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 // Coordinates are zero-based. The same file drives the offline model exporter.
 final class Layout {
     record Profile(List<Integer> doors, Integer controls, Integer driver,
-                   List<Integer> seatRows, List<Integer> seatColumns, Integer partition) {}
-    record Vehicle(String profile, String base, String zone) {}
+                   List<Integer> seatRows, List<Integer> seatPairs, List<Integer> seatColumns, Integer partition) {}
+    record Vehicle(String profile, String base, String zone, int vessels, int bins) {}
     record DoorZone(int endMargin, int platformHeight, int openingHeight) {}
-    record Zone(int endMargin, List<Integer> roofColumns, List<Integer> sideLayersFromTrackBase) {}
+    record Zone(int endMargin, List<Integer> rows, List<Integer> roofColumns, List<Integer> sideLayersFromTrackBase) {}
     enum Face { ROOF, SIDE_LOW_COLUMN, SIDE_HIGH_COLUMN, FRONT, REAR, BOTTOM }
-    record Spec(int length, int width, int layers, int maxHeightFromTrackBase, int bodyOffset, int renderColumn, List<String> paintOrder,
+    record Glass(int first, int last, float halfWidth, int quarterSteps) {}
+    record Spec(List<float[]> tankProfile, Glass sightGlass, int length, int width, int layers, int maxHeightFromTrackBase, int bodyOffset, int renderColumn, List<String> paintOrder,
                 DoorZone doorZone, Map<String, Zone> connectorZones, LinkedHashMap<String, int[]> bogeys,
                 Map<String, Profile> profiles, Map<String, Vehicle> vehicles) {}
 
@@ -46,7 +47,7 @@ final class Layout {
         int first = doors.endMargin(), last = LENGTH - 1 - first;
         for (Profile profile : SPEC.profiles().values()) {
             if (profile.seatRows() == null) continue;
-            int entrance = profile.partition() == null ? first : profile.partition()+1;
+            int entrance = profile.partition() == null ? first : profile.partition();
             if (profile.partition() != null && profile.driver() >= profile.partition()-1)
                 throw new IllegalStateException("Cab requires clearance before partition");
             var expected = List.of(entrance, entrance+1, last-1, last);
@@ -81,6 +82,7 @@ final class Layout {
         String key = SPEC.vehicles().get(stock.id).zone();
         if (key == null || col < 0 || col >= WIDTH || layer < 0 || layer >= SPEC.maxHeightFromTrackBase()) return false;
         Zone zone = SPEC.connectorZones().get(key);
+        if (zone.rows() != null && !zone.rows().contains(row)) return false;
         if (row < zone.endMargin() || row >= LENGTH - zone.endMargin()) return false;
         return switch (face) {
             case ROOF -> layer == SPEC.bodyOffset() + stock.top && zone.roofColumns().contains(col);

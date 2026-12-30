@@ -1,0 +1,81 @@
+package dk.trains;
+
+import com.google.common.collect.ImmutableMap;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+import com.simibubi.create.content.contraptions.behaviour.MovementContext;
+import com.simibubi.create.content.contraptions.minecart.TrainCargoManager;
+import dk.trains.mixin.CargoChange;
+import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+public final class CargoRoute {
+    public static boolean isBulkStack(TrainCargoManager manager, net.minecraft.world.item.ItemStack stack) {
+        for (var storage : manager.getAllItemStorages().values())
+            if (storage instanceof Bin.Load bin && bin.getStackInSlot(0)==stack) return true;
+        return false;
+    }
+
+    // Only the synchronous handshake needs the moving end's local coordinates.
+    public static final ScopedValue<MovementContext> CONNECTING = ScopedValue.newInstance();
+
+    private static BlockPos target(boolean liquid) {
+        var ctx = CONNECTING.get();
+        var blocks = ctx.contraption.getBlocks();
+        // Two blocks down is a side floor tile or a central shell tile.
+        // The floor under a roof socket can be occupied by a bogey.
+        var reference = ctx.localPos.below(2);
+        var panel = blocks.get(reference);
+        if (panel == null || !(panel.state().getBlock() instanceof Engine engine) || !(liquid ? engine.stock.tanker() : engine.stock.freight()))
+            return null;
+        var back = panel.state().getValue(Engine.BACK);
+        int row = Engine.cell(panel.state()) % Layout.AREA / Layout.WIDTH;
+        return Engine.origin(panel.state(),reference).relative(back.getClockWise(),Layout.CENTER)
+                .relative(back,liquid ? Cargo.tankRow(engine.stock,row) : Cargo.binRow(engine.stock,row)).above();
+    }
+
+    public static net.neoforged.neoforge.items.wrapper.CombinedInvWrapper items(net.neoforged.neoforge.items.wrapper.CombinedInvWrapper all) {
+        if (!CONNECTING.isBound()) return all;
+        var target = target(false);
+        var manager = CONNECTING.get().contraption.getStorage();
+        if (target!=null && manager.getAllItemStorages().get(target) instanceof Bin.Load bin)
+            return new net.neoforged.neoforge.items.wrapper.CombinedInvWrapper(bin.onTrain(manager));
+        return new net.neoforged.neoforge.items.wrapper.CombinedInvWrapper(new net.neoforged.neoforge.items.ItemStackHandler(0));
+    }
+
+    public static MountedFluidStorageWrapper select(MountedFluidStorageWrapper all) {
+        if (!CONNECTING.isBound()) return all;
+        var ctx = CONNECTING.get();
+        var blocks = ctx.contraption.getBlocks();
+        var target = target(true);
+        if (target==null) return new MountedFluidStorageWrapper(ImmutableMap.of());
+        if (blocks.get(target)==null || !blocks.get(target).state().is(Trains.VESSEL.get()))
+            return new MountedFluidStorageWrapper(ImmutableMap.of());
+        return vessel(ctx.contraption.getStorage(),target);
+    }
+
+    static MountedFluidStorageWrapper vessel(com.simibubi.create.content.contraptions.MountedStorageManager manager, BlockPos target) {
+        var storage=manager.getFluids().storages.get(target);
+        if(storage==null) return new MountedFluidStorageWrapper(ImmutableMap.of());
+        return new MountedFluidStorageWrapper(ImmutableMap.of(target,storage)) {
+            private void changed(FluidAction action,int amount) {
+                if (action.execute() && amount>0 && manager instanceof TrainCargoManager train)
+                    ((CargoChange)train).tsu$changeDetected();
+            }
+            @Override public int fill(FluidStack fluid,FluidAction action) {
+                int amount=super.fill(fluid,action);
+                changed(action,amount);
+                return amount;
+            }
+            @Override public FluidStack drain(FluidStack fluid,FluidAction action) {
+                var result=super.drain(fluid,action);
+                changed(action,result.getAmount());
+                return result;
+            }
+            @Override public FluidStack drain(int amount,FluidAction action) {
+                var result=super.drain(amount,action);
+                changed(action,result.getAmount());
+                return result;
+            }
+        };
+    }
+}

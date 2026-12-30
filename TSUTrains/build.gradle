@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.152'
 }
 group = 'dk.trains'
-version = '0.5.0'
+version = '0.6.0'
 base.archivesName = 'tsutrains'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
@@ -20,7 +20,10 @@ neoForge {
     mods { tsutrains { sourceSet sourceSets.main } }
 }
 def createJar = file(providers.gradleProperty('createJar').getOrElse('libs/create-1.21.1-6.0.10.jar'))
+def jeiJar = file(providers.gradleProperty('jeiJar').getOrElse('libs/jei-1.21.1-neoforge-19.53.0.425.jar'))
 dependencies {
+    compileOnly files(jeiJar)
+    if (providers.gradleProperty('withJei').isPresent()) runtimeOnly files(jeiJar)
     implementation files(createJar)
     compileOnly files(zipTree(createJar).matching { include 'META-INF/jarjar/*.jar' })
 }

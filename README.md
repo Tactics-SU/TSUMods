@@ -8,7 +8,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |
-| [TSUTrains](TSUTrains/README.md) | 13 Create rolling stock models with four recolorable designs | [Build](TSUTrains/README.md#сборка) |
+| [TSUTrains](TSUTrains/README.md) | 10 Create rolling stock models, assembly workbench, sectional cargo and custom liveries | [Build](TSUTrains/README.md#сборка) |
 | [TSUClaimsMap](TSUClaimsMap/README.md) | Show FTB Chunks claims and public display names on squaremap | [Server build](TSUClaimsMap/README.md#build--сборка) |
 | [TSUPollution](TSUPollution/README.md) | Model machine emissions, ventilation and smog | [Build](TSUPollution/README.md#build--сборка) · [API example](TSUPollution/observe/addon/Example.java) |
 | [TSUGeology](TSUGeology/README.md) | Mineral deposits, sampling and a standalone simulator | [Mod and simulator](TSUGeology/README.md#build--сборка) |

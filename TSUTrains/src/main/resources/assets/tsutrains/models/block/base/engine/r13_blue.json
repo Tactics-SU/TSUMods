@@ -1,1 +1,0 @@
-{"render_type": "minecraft:cutout", "loader": "neoforge:obj", "model": "tsutrains:models/block/base/engine/r13.obj", "automatic_culling": false, "ambientocclusion": false, "textures": {"particle": "minecraft:block/gray_concrete", "paint": "minecraft:block/blue_concrete"}}

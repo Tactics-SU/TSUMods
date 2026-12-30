@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 0,
+   "y": 0
+  },
+  "facing=down": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 180,
+   "y": 0
+  },
+  "facing=north": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 90,
+   "y": 0
+  },
+  "facing=east": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsutrains:block/cargo_port/socket",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

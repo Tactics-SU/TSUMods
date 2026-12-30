@@ -1,48 +1,34 @@
 package dk.trains;
 
+import static net.minecraft.world.level.block.Block.box;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
 import com.simibubi.create.AllBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-// Zero-based coordinates from the cab end of Berezka-07.nbt.
 enum Fitting {
-    NONE(false), CONTROLS(true), DRIVER(true), PASSENGER(false), REAR(true);
+    CONTROLS, DRIVER;
 
-    final boolean raised;
-
-    Fitting(boolean raised) {
-        this.raised = raised;
-    }
-
-    static Fitting at(int row, int col) {
-        if (col == 2 && row == 2) return CONTROLS;
-        if (col == 2 && row == 3) return DRIVER;
-        if (col == 1 || col == 3) {
-            if (row >= 8 && row <= 13) return PASSENGER;
-            if (row == 17) return REAR;
-        }
-        return NONE;
+    static VoxelShape rotated(int turns, double x, double y, double z, double X, double Y, double Z) {
+        return switch (turns) {
+            case 1 -> box(16-Z,y,x,16-z,Y,X);
+            case 2 -> box(16-X,y,16-Z,16-x,Y,16-z);
+            case 3 -> box(z,y,16-X,Z,Y,16-x);
+            default -> box(x,y,z,X,Y,Z);
+        };
     }
 
     static boolean equipment(BlockState state) {
-        return state.is(Trains.DRIVER.get()) || state.is(Trains.CONSOLE.get()) || AllBlocks.SEATS.contains(state.getBlock()) || AllBlocks.TRAIN_CONTROLS.has(state)
+        return state.is(Trains.PASSENGER_SEAT.get()) || state.is(Trains.DRIVER.get()) || state.is(Trains.CONSOLE.get()) || AllBlocks.SEATS.contains(state.getBlock()) || AllBlocks.TRAIN_CONTROLS.has(state)
                 || AllBlocks.BLAZE_BURNER.has(state);
-    }
-
-    boolean accepts(BlockState state) {
-        return switch (this) {
-            case CONTROLS -> AllBlocks.TRAIN_CONTROLS.has(state);
-            case DRIVER -> AllBlocks.SEATS.contains(state.getBlock()) || AllBlocks.BLAZE_BURNER.has(state);
-            case PASSENGER, REAR -> AllBlocks.SEATS.contains(state.getBlock());
-            default -> false;
-        };
     }
 
     BlockState builtIn(Direction back) {
         if (this == CONTROLS) return AllBlocks.TRAIN_CONTROLS.getDefaultState()
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, back);
-        return AllBlocks.SEATS.get(this == DRIVER ? DyeColor.BLACK : DyeColor.CYAN).getDefaultState();
+        return AllBlocks.SEATS.get(DyeColor.BLACK).getDefaultState();
     }
 }

@@ -16,6 +16,246 @@
    "model": "tsutrains:block/base/boxcar/r0",
    "y": 270
   },
+  "facing=south,part=600": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=600": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=600": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=600": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=620": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=620": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=620": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=620": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=640": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=640": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=640": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=640": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=660": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=660": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=660": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=660": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=680": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=680": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=680": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=680": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=700": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=700": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=700": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=700": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=720": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=720": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=720": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=720": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=740": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=740": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=740": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=740": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=760": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=760": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=760": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=760": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=780": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=780": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=780": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=780": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=800": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=800": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=800": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=800": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=820": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=820": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=820": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=820": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=840": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=840": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=840": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=840": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=860": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=860": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=860": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=860": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
+  "facing=south,part=880": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 0
+  },
+  "facing=west,part=880": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 90
+  },
+  "facing=north,part=880": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 180
+  },
+  "facing=east,part=880": {
+   "model": "tsutrains:block/base/boxcar/r0",
+   "y": 270
+  },
   "facing=south,part=6": {
    "model": "tsutrains:block/base/boxcar/r1",
    "y": 0
@@ -29,6 +269,246 @@
    "y": 180
   },
   "facing=east,part=6": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=601": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=601": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=601": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=601": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=621": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=621": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=621": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=621": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=641": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=641": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=641": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=641": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=661": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=661": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=661": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=661": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=681": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=681": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=681": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=681": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=701": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=701": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=701": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=701": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=721": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=721": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=721": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=721": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=741": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=741": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=741": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=741": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=761": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=761": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=761": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=761": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=781": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=781": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=781": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=781": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=801": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=801": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=801": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=801": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=821": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=821": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=821": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=821": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=841": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=841": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=841": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=841": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=861": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=861": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=861": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=861": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 270
+  },
+  "facing=south,part=881": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 0
+  },
+  "facing=west,part=881": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 90
+  },
+  "facing=north,part=881": {
+   "model": "tsutrains:block/base/boxcar/r1",
+   "y": 180
+  },
+  "facing=east,part=881": {
    "model": "tsutrains:block/base/boxcar/r1",
    "y": 270
   },
@@ -48,6 +528,246 @@
    "model": "tsutrains:block/base/boxcar/r2",
    "y": 270
   },
+  "facing=south,part=602": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=602": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=602": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=602": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=622": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=622": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=622": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=622": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=642": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=642": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=642": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=642": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=662": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=662": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=662": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=662": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=682": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=682": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=682": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=682": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=702": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=702": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=702": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=702": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=722": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=722": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=722": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=722": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=742": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=742": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=742": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=742": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=762": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=762": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=762": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=762": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=782": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=782": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=782": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=782": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=802": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=802": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=802": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=802": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=822": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=822": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=822": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=822": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=842": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=842": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=842": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=842": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=862": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=862": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=862": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=862": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
+  "facing=south,part=882": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 0
+  },
+  "facing=west,part=882": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 90
+  },
+  "facing=north,part=882": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 180
+  },
+  "facing=east,part=882": {
+   "model": "tsutrains:block/base/boxcar/r2",
+   "y": 270
+  },
   "facing=south,part=16": {
    "model": "tsutrains:block/base/boxcar/r3",
    "y": 0
@@ -61,6 +781,246 @@
    "y": 180
   },
   "facing=east,part=16": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=603": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=603": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=603": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=603": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=623": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=623": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=623": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=623": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=643": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=643": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=643": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=643": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=663": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=663": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=663": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=663": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=683": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=683": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=683": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=683": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=703": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=703": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=703": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=703": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=723": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=723": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=723": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=723": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=743": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=743": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=743": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=743": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=763": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=763": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=763": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=763": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=783": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=783": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=783": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=783": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=803": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=803": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=803": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=803": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=823": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=823": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=823": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=823": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=843": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=843": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=843": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=843": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=863": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=863": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=863": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=863": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 270
+  },
+  "facing=south,part=883": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 0
+  },
+  "facing=west,part=883": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 90
+  },
+  "facing=north,part=883": {
+   "model": "tsutrains:block/base/boxcar/r3",
+   "y": 180
+  },
+  "facing=east,part=883": {
    "model": "tsutrains:block/base/boxcar/r3",
    "y": 270
   },
@@ -80,6 +1040,246 @@
    "model": "tsutrains:block/base/boxcar/r4",
    "y": 270
   },
+  "facing=south,part=604": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=604": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=604": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=604": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=624": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=624": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=624": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=624": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=644": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=644": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=644": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=644": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=664": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=664": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=664": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=664": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=684": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=684": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=684": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=684": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=704": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=704": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=704": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=704": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=724": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=724": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=724": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=724": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=744": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=744": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=744": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=744": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=764": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=764": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=764": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=764": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=784": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=784": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=784": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=784": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=804": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=804": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=804": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=804": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=824": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=824": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=824": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=824": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=844": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=844": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=844": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=844": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=864": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=864": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=864": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=864": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
+  "facing=south,part=884": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 0
+  },
+  "facing=west,part=884": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 90
+  },
+  "facing=north,part=884": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 180
+  },
+  "facing=east,part=884": {
+   "model": "tsutrains:block/base/boxcar/r4",
+   "y": 270
+  },
   "facing=south,part=26": {
    "model": "tsutrains:block/base/boxcar/r5",
    "y": 0
@@ -93,6 +1293,246 @@
    "y": 180
   },
   "facing=east,part=26": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=605": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=605": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=605": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=605": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=625": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=625": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=625": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=625": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=645": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=645": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=645": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=645": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=665": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=665": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=665": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=665": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=685": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=685": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=685": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=685": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=705": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=705": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=705": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=705": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=725": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=725": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=725": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=725": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=745": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=745": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=745": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=745": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=765": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=765": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=765": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=765": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=785": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=785": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=785": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=785": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=805": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=805": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=805": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=805": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=825": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=825": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=825": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=825": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=845": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=845": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=845": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=845": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=865": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=865": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=865": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=865": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 270
+  },
+  "facing=south,part=885": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 0
+  },
+  "facing=west,part=885": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 90
+  },
+  "facing=north,part=885": {
+   "model": "tsutrains:block/base/boxcar/r5",
+   "y": 180
+  },
+  "facing=east,part=885": {
    "model": "tsutrains:block/base/boxcar/r5",
    "y": 270
   },
@@ -112,6 +1552,246 @@
    "model": "tsutrains:block/base/boxcar/r6",
    "y": 270
   },
+  "facing=south,part=606": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=606": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=606": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=606": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=626": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=626": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=626": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=626": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=646": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=646": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=646": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=646": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=666": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=666": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=666": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=666": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=686": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=686": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=686": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=686": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=706": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=706": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=706": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=706": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=726": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=726": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=726": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=726": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=746": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=746": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=746": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=746": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=766": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=766": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=766": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=766": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=786": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=786": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=786": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=786": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=806": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=806": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=806": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=806": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=826": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=826": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=826": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=826": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=846": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=846": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=846": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=846": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=866": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=866": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=866": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=866": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
+  "facing=south,part=886": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 0
+  },
+  "facing=west,part=886": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 90
+  },
+  "facing=north,part=886": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 180
+  },
+  "facing=east,part=886": {
+   "model": "tsutrains:block/base/boxcar/r6",
+   "y": 270
+  },
   "facing=south,part=36": {
    "model": "tsutrains:block/base/boxcar/r7",
    "y": 0
@@ -125,6 +1805,246 @@
    "y": 180
   },
   "facing=east,part=36": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=607": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=607": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=607": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=607": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=627": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=627": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=627": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=627": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=647": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=647": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=647": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=647": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=667": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=667": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=667": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=667": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=687": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=687": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=687": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=687": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=707": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=707": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=707": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=707": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=727": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=727": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=727": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=727": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=747": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=747": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=747": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=747": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=767": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=767": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=767": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=767": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=787": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=787": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=787": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=787": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=807": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=807": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=807": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=807": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=827": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=827": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=827": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=827": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=847": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=847": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=847": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=847": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=867": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=867": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=867": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=867": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 270
+  },
+  "facing=south,part=887": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 0
+  },
+  "facing=west,part=887": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 90
+  },
+  "facing=north,part=887": {
+   "model": "tsutrains:block/base/boxcar/r7",
+   "y": 180
+  },
+  "facing=east,part=887": {
    "model": "tsutrains:block/base/boxcar/r7",
    "y": 270
   },
@@ -144,6 +2064,246 @@
    "model": "tsutrains:block/base/boxcar/r8",
    "y": 270
   },
+  "facing=south,part=608": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=608": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=608": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=608": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=628": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=628": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=628": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=628": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=648": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=648": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=648": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=648": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=668": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=668": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=668": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=668": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=688": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=688": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=688": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=688": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=708": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=708": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=708": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=708": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=728": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=728": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=728": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=728": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=748": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=748": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=748": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=748": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=768": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=768": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=768": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=768": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=788": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=788": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=788": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=788": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=808": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=808": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=808": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=808": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=828": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=828": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=828": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=828": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=848": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=848": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=848": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=848": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=868": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=868": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=868": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=868": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
+  "facing=south,part=888": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 0
+  },
+  "facing=west,part=888": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 90
+  },
+  "facing=north,part=888": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 180
+  },
+  "facing=east,part=888": {
+   "model": "tsutrains:block/base/boxcar/r8",
+   "y": 270
+  },
   "facing=south,part=46": {
    "model": "tsutrains:block/base/boxcar/r9",
    "y": 0
@@ -157,6 +2317,246 @@
    "y": 180
   },
   "facing=east,part=46": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=609": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=609": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=609": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=609": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=629": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=629": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=629": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=629": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=649": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=649": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=649": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=649": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=669": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=669": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=669": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=669": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=689": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=689": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=689": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=689": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=709": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=709": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=709": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=709": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=729": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=729": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=729": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=729": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=749": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=749": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=749": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=749": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=769": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=769": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=769": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=769": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=789": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=789": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=789": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=789": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=809": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=809": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=809": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=809": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=829": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=829": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=829": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=829": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=849": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=849": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=849": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=849": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=869": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=869": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=869": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=869": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 270
+  },
+  "facing=south,part=889": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 0
+  },
+  "facing=west,part=889": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 90
+  },
+  "facing=north,part=889": {
+   "model": "tsutrains:block/base/boxcar/r9",
+   "y": 180
+  },
+  "facing=east,part=889": {
    "model": "tsutrains:block/base/boxcar/r9",
    "y": 270
   },
@@ -176,6 +2576,246 @@
    "model": "tsutrains:block/base/boxcar/r10",
    "y": 270
   },
+  "facing=south,part=610": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=610": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=610": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=610": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=630": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=630": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=630": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=630": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=650": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=650": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=650": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=650": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=670": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=670": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=670": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=670": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=690": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=690": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=690": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=690": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=710": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=710": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=710": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=710": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=730": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=730": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=730": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=730": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=750": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=750": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=750": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=750": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=770": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=770": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=770": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=770": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=790": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=790": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=790": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=790": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=810": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=810": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=810": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=810": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=830": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=830": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=830": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=830": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=850": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=850": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=850": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=850": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=870": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=870": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=870": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=870": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
+  "facing=south,part=890": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 0
+  },
+  "facing=west,part=890": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 90
+  },
+  "facing=north,part=890": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 180
+  },
+  "facing=east,part=890": {
+   "model": "tsutrains:block/base/boxcar/r10",
+   "y": 270
+  },
   "facing=south,part=56": {
    "model": "tsutrains:block/base/boxcar/r11",
    "y": 0
@@ -189,6 +2829,246 @@
    "y": 180
   },
   "facing=east,part=56": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=611": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=611": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=611": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=611": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=631": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=631": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=631": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=631": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=651": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=651": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=651": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=651": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=671": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=671": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=671": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=671": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=691": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=691": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=691": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=691": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=711": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=711": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=711": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=711": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=731": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=731": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=731": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=731": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=751": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=751": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=751": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=751": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=771": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=771": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=771": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=771": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=791": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=791": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=791": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=791": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=811": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=811": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=811": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=811": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=831": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=831": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=831": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=831": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=851": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=851": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=851": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=851": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=871": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=871": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=871": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=871": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 270
+  },
+  "facing=south,part=891": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 0
+  },
+  "facing=west,part=891": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 90
+  },
+  "facing=north,part=891": {
+   "model": "tsutrains:block/base/boxcar/r11",
+   "y": 180
+  },
+  "facing=east,part=891": {
    "model": "tsutrains:block/base/boxcar/r11",
    "y": 270
   },
@@ -208,6 +3088,246 @@
    "model": "tsutrains:block/base/boxcar/r12",
    "y": 270
   },
+  "facing=south,part=612": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=612": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=612": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=612": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=632": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=632": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=632": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=632": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=652": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=652": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=652": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=652": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=672": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=672": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=672": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=672": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=692": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=692": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=692": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=692": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=712": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=712": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=712": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=712": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=732": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=732": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=732": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=732": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=752": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=752": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=752": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=752": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=772": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=772": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=772": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=772": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=792": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=792": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=792": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=792": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=812": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=812": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=812": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=812": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=832": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=832": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=832": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=832": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=852": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=852": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=852": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=852": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=872": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=872": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=872": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=872": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
+  "facing=south,part=892": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 0
+  },
+  "facing=west,part=892": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 90
+  },
+  "facing=north,part=892": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 180
+  },
+  "facing=east,part=892": {
+   "model": "tsutrains:block/base/boxcar/r12",
+   "y": 270
+  },
   "facing=south,part=66": {
    "model": "tsutrains:block/base/boxcar/r13",
    "y": 0
@@ -221,6 +3341,246 @@
    "y": 180
   },
   "facing=east,part=66": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=613": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=613": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=613": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=613": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=633": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=633": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=633": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=633": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=653": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=653": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=653": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=653": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=673": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=673": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=673": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=673": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=693": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=693": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=693": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=693": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=713": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=713": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=713": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=713": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=733": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=733": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=733": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=733": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=753": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=753": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=753": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=753": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=773": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=773": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=773": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=773": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=793": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=793": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=793": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=793": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=813": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=813": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=813": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=813": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=833": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=833": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=833": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=833": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=853": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=853": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=853": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=853": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=873": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=873": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=873": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=873": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 270
+  },
+  "facing=south,part=893": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 0
+  },
+  "facing=west,part=893": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 90
+  },
+  "facing=north,part=893": {
+   "model": "tsutrains:block/base/boxcar/r13",
+   "y": 180
+  },
+  "facing=east,part=893": {
    "model": "tsutrains:block/base/boxcar/r13",
    "y": 270
   },
@@ -240,6 +3600,246 @@
    "model": "tsutrains:block/base/boxcar/r14",
    "y": 270
   },
+  "facing=south,part=614": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=614": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=614": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=614": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=634": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=634": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=634": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=634": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=654": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=654": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=654": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=654": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=674": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=674": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=674": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=674": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=694": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=694": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=694": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=694": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=714": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=714": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=714": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=714": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=734": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=734": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=734": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=734": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=754": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=754": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=754": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=754": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=774": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=774": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=774": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=774": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=794": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=794": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=794": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=794": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=814": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=814": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=814": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=814": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=834": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=834": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=834": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=834": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=854": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=854": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=854": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=854": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=874": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=874": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=874": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=874": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
+  "facing=south,part=894": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 0
+  },
+  "facing=west,part=894": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 90
+  },
+  "facing=north,part=894": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 180
+  },
+  "facing=east,part=894": {
+   "model": "tsutrains:block/base/boxcar/r14",
+   "y": 270
+  },
   "facing=south,part=76": {
    "model": "tsutrains:block/base/boxcar/r15",
    "y": 0
@@ -253,6 +3853,246 @@
    "y": 180
   },
   "facing=east,part=76": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=615": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=615": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=615": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=615": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=635": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=635": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=635": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=635": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=655": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=655": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=655": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=655": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=675": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=675": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=675": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=675": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=695": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=695": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=695": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=695": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=715": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=715": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=715": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=715": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=735": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=735": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=735": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=735": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=755": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=755": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=755": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=755": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=775": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=775": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=775": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=775": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=795": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=795": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=795": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=795": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=815": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=815": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=815": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=815": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=835": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=835": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=835": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=835": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=855": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=855": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=855": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=855": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=875": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=875": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=875": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=875": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 270
+  },
+  "facing=south,part=895": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 0
+  },
+  "facing=west,part=895": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 90
+  },
+  "facing=north,part=895": {
+   "model": "tsutrains:block/base/boxcar/r15",
+   "y": 180
+  },
+  "facing=east,part=895": {
    "model": "tsutrains:block/base/boxcar/r15",
    "y": 270
   },
@@ -272,6 +4112,246 @@
    "model": "tsutrains:block/base/boxcar/r16",
    "y": 270
   },
+  "facing=south,part=616": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=616": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=616": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=616": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=636": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=636": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=636": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=636": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=656": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=656": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=656": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=656": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=676": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=676": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=676": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=676": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=696": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=696": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=696": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=696": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=716": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=716": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=716": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=716": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=736": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=736": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=736": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=736": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=756": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=756": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=756": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=756": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=776": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=776": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=776": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=776": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=796": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=796": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=796": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=796": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=816": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=816": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=816": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=816": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=836": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=836": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=836": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=836": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=856": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=856": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=856": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=856": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=876": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=876": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=876": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=876": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
+  "facing=south,part=896": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 0
+  },
+  "facing=west,part=896": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 90
+  },
+  "facing=north,part=896": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 180
+  },
+  "facing=east,part=896": {
+   "model": "tsutrains:block/base/boxcar/r16",
+   "y": 270
+  },
   "facing=south,part=86": {
    "model": "tsutrains:block/base/boxcar/r17",
    "y": 0
@@ -285,6 +4365,246 @@
    "y": 180
   },
   "facing=east,part=86": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=617": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=617": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=617": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=617": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=637": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=637": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=637": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=637": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=657": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=657": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=657": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=657": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=677": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=677": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=677": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=677": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=697": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=697": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=697": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=697": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=717": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=717": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=717": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=717": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=737": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=737": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=737": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=737": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=757": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=757": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=757": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=757": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=777": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=777": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=777": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=777": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=797": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=797": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=797": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=797": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=817": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=817": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=817": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=817": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=837": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=837": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=837": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=837": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=857": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=857": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=857": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=857": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=877": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=877": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=877": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=877": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 270
+  },
+  "facing=south,part=897": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 0
+  },
+  "facing=west,part=897": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 90
+  },
+  "facing=north,part=897": {
+   "model": "tsutrains:block/base/boxcar/r17",
+   "y": 180
+  },
+  "facing=east,part=897": {
    "model": "tsutrains:block/base/boxcar/r17",
    "y": 270
   },
@@ -304,6 +4624,246 @@
    "model": "tsutrains:block/base/boxcar/r18",
    "y": 270
   },
+  "facing=south,part=618": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=618": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=618": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=618": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=638": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=638": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=638": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=638": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=658": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=658": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=658": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=658": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=678": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=678": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=678": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=678": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=698": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=698": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=698": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=698": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=718": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=718": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=718": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=718": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=738": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=738": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=738": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=738": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=758": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=758": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=758": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=758": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=778": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=778": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=778": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=778": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=798": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=798": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=798": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=798": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=818": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=818": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=818": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=818": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=838": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=838": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=838": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=838": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=858": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=858": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=858": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=858": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=878": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=878": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=878": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=878": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
+  "facing=south,part=898": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 0
+  },
+  "facing=west,part=898": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 90
+  },
+  "facing=north,part=898": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 180
+  },
+  "facing=east,part=898": {
+   "model": "tsutrains:block/base/boxcar/r18",
+   "y": 270
+  },
   "facing=south,part=96": {
    "model": "tsutrains:block/base/boxcar/r19",
    "y": 0
@@ -317,6 +4877,246 @@
    "y": 180
   },
   "facing=east,part=96": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=619": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=619": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=619": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=619": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=639": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=639": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=639": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=639": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=659": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=659": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=659": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=659": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=679": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=679": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=679": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=679": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=699": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=699": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=699": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=699": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=719": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=719": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=719": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=719": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=739": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=739": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=739": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=739": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=759": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=759": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=759": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=759": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=779": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=779": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=779": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=779": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=799": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=799": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=799": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=799": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=819": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=819": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=819": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=819": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=839": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=839": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=839": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=839": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=859": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=859": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=859": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=859": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=879": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=879": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=879": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=879": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 270
+  },
+  "facing=south,part=899": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 0
+  },
+  "facing=west,part=899": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 90
+  },
+  "facing=north,part=899": {
+   "model": "tsutrains:block/base/boxcar/r19",
+   "y": 180
+  },
+  "facing=east,part=899": {
    "model": "tsutrains:block/base/boxcar/r19",
    "y": 270
   },
@@ -2058,906 +6858,6 @@
    "model": "tsutrains:block/hidden"
   },
   "part=599": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=600": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=601": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=602": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=603": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=604": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=605": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=606": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=607": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=608": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=609": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=610": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=611": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=612": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=613": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=614": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=615": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=616": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=617": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=618": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=619": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=620": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=621": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=622": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=623": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=624": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=625": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=626": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=627": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=628": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=629": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=630": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=631": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=632": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=633": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=634": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=635": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=636": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=637": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=638": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=639": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=640": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=641": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=642": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=643": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=644": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=645": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=646": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=647": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=648": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=649": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=650": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=651": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=652": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=653": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=654": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=655": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=656": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=657": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=658": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=659": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=660": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=661": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=662": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=663": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=664": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=665": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=666": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=667": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=668": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=669": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=670": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=671": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=672": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=673": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=674": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=675": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=676": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=677": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=678": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=679": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=680": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=681": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=682": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=683": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=684": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=685": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=686": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=687": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=688": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=689": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=690": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=691": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=692": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=693": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=694": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=695": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=696": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=697": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=698": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=699": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=700": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=701": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=702": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=703": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=704": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=705": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=706": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=707": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=708": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=709": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=710": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=711": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=712": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=713": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=714": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=715": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=716": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=717": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=718": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=719": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=720": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=721": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=722": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=723": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=724": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=725": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=726": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=727": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=728": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=729": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=730": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=731": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=732": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=733": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=734": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=735": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=736": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=737": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=738": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=739": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=740": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=741": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=742": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=743": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=744": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=745": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=746": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=747": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=748": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=749": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=750": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=751": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=752": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=753": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=754": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=755": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=756": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=757": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=758": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=759": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=760": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=761": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=762": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=763": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=764": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=765": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=766": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=767": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=768": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=769": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=770": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=771": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=772": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=773": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=774": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=775": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=776": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=777": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=778": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=779": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=780": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=781": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=782": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=783": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=784": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=785": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=786": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=787": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=788": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=789": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=790": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=791": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=792": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=793": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=794": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=795": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=796": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=797": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=798": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=799": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=800": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=801": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=802": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=803": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=804": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=805": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=806": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=807": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=808": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=809": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=810": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=811": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=812": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=813": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=814": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=815": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=816": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=817": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=818": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=819": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=820": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=821": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=822": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=823": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=824": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=825": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=826": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=827": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=828": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=829": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=830": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=831": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=832": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=833": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=834": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=835": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=836": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=837": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=838": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=839": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=840": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=841": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=842": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=843": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=844": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=845": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=846": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=847": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=848": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=849": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=850": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=851": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=852": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=853": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=854": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=855": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=856": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=857": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=858": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=859": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=860": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=861": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=862": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=863": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=864": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=865": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=866": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=867": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=868": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=869": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=870": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=871": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=872": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=873": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=874": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=875": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=876": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=877": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=878": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=879": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=880": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=881": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=882": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=883": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=884": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=885": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=886": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=887": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=888": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=889": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=890": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=891": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=892": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=893": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=894": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=895": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=896": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=897": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=898": {
-   "model": "tsutrains:block/hidden"
-  },
-  "part=899": {
    "model": "tsutrains:block/hidden"
   }
  }
