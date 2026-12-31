@@ -1,9 +1,18 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dk.tracks.mixin",
+  "package": "dk.tracks.infrastructure.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["HoverAccess", "PlacementAccess", "PreviewMixin", "TrackVisualMixin", "TrackRendererMixin"],
-  "mixins": ["GradeMixin", "MetricsMixin", "SegmentMixin", "PavingMixin", "PlacementMixin", "CacheAccess", "DistanceAccess"],
-  "injectors": {"defaultRequire": 1}
+  "mixins": [
+    "GradeMixin",
+    "MetricsMixin",
+    "SegmentMixin",
+    "PavingMixin",
+    "PlacementMixin",
+    "CacheAccess",
+    "DistanceAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

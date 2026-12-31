@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dk.tracks.presentation.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "HoverAccess",
+    "PlacementAccess",
+    "PreviewMixin",
+    "TrackVisualMixin",
+    "TrackRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

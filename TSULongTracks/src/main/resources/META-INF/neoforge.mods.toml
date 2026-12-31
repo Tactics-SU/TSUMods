@@ -20,3 +20,5 @@ versionRange="[1.21.1]"
 side="BOTH"
 [[mixins]]
 config="tsulongtracks.mixins.json"
+[[mixins]]
+config="tsulongtracks.client.mixins.json"

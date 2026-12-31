@@ -12,6 +12,7 @@
   "tsulongtracks.settings.distance": "Макс. длина по XZ",
   "tsulongtracks.settings.distance.range": "1–362 блока  /  0 — весь предел",
   "tsulongtracks.settings.distance.tip": "Расстояние по горизонтали между центрами крайних блоков. Высота учитывается только в общем пределе аддона. Действует и в режиме Create.",
+  "tsulongtracks.settings.server_limit": "Лимит сервера по XZ: %s блоков",
   "tsulongtracks.settings.scope": "Личные настройки новых соединений",
   "tsulongtracks.settings.invalid": "Проверьте выделенные значения",
   "tsulongtracks.settings.reset": "Сбросить",

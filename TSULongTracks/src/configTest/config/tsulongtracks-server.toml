@@ -1,0 +1,8 @@
+[placement]
+maxDistance = 32
+defaultRadius = 64
+defaultDistance = 96
+defaultGrade = 4
+
+[chunks]
+refreshTicks = 7

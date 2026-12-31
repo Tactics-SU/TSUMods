@@ -1,0 +1,39 @@
+// Kept local so the mod also builds outside the workspace.
+def checker = tasks.register('compileQualityRules', JavaCompile) {
+    source = fileTree('gradle/quality') { include '*.java' }
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('quality/classes')
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+def style = tasks.register('checkStyle', JavaExec) {
+    group = 'verification'
+    description = 'Check all Java sources, including optional test suites.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(checker.flatMap { it.destinationDirectory })
+    mainClass = 'StyleCheck'
+    inputs.files(fileTree('src') { include '*/java/**/*.java' })
+    inputs.file('gradle/quality/style-baseline.txt')
+    def report = layout.buildDirectory.file('reports/quality/style.txt')
+    outputs.file(report)
+    outputs.file(layout.buildDirectory.file('reports/quality/active-baseline.txt'))
+    args report.get().asFile
+}
+
+def architecture = tasks.register('checkArchitecture', JavaExec) {
+    group = 'verification'
+    description = 'Resolve production dependencies and verify module and layer boundaries.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(checker.flatMap { it.destinationDirectory },
+            tasks.named('compileJava', JavaCompile).flatMap { it.destinationDirectory }) + sourceSets.main.compileClasspath
+    mainClass = 'ArchitectureCheck'
+    inputs.file('gradle/quality/legacy-client.txt')
+    inputs.files(fileTree('src/main/java') { include '**/*.java' })
+    def report = layout.buildDirectory.file('reports/quality/architecture.txt')
+    outputs.file(report)
+    args report.get().asFile, project.group.toString()
+}
+
+tasks.named('check') { dependsOn style, architecture }

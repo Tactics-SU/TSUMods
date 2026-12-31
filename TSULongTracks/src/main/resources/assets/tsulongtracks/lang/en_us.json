@@ -12,6 +12,7 @@
   "tsulongtracks.settings.distance": "Max. distance in XZ",
   "tsulongtracks.settings.distance.range": "1–362 blocks  /  0 for full range",
   "tsulongtracks.settings.distance.tip": "Horizontal distance between endpoint block centers, including in Create mode. Only the global limit counts elevation.",
+  "tsulongtracks.settings.server_limit": "Server XZ limit: %s blocks",
   "tsulongtracks.settings.scope": "Personal settings for new connections",
   "tsulongtracks.settings.invalid": "Check highlighted values",
   "tsulongtracks.settings.reset": "Reset",

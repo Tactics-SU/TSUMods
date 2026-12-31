@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.152'
 }
 group = 'dk.tracks'
-version = '0.6.0'
+version = '0.6.1'
 base.archivesName = 'tsulongtracks'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
@@ -24,10 +24,20 @@ dependencies {
     implementation files(createJar)
     compileOnly files(zipTree(createJar).matching { include 'META-INF/jarjar/*.jar' })
 }
-if (providers.gradleProperty('gameTests').isPresent()) {
-    sourceSets.main.java.srcDir 'src/gameTest/java'
+def configTests = providers.gradleProperty('configTests').isPresent()
+if (providers.gradleProperty('gameTests').isPresent() || configTests) {
+    sourceSets.main.java.srcDir(configTests ? 'src/configTest/java' : 'src/gameTest/java')
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
     jar.enabled = false
+}
+if (configTests) {
+    def testWorld = layout.buildDirectory.dir("config-test-${System.currentTimeMillis()}").get().asFile
+    neoForge.runs.gameTestServer.gameDirectory = testWorld
+    def prepareConfig = tasks.register('prepareTestConfig', Copy) {
+        from 'src/configTest/config'
+        into new File(testWorld, 'config')
+    }
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach { dependsOn prepareConfig }
 }
 def artifactVersion = project.version
 processResources {
@@ -45,3 +55,33 @@ tasks.withType(net.neoforged.nfrtgradle.NeoFormRuntimeTask).configureEach {
 tasks.withType(net.neoforged.nfrtgradle.CreateMinecraftArtifacts).configureEach {
     toolsJavaExecutable.set(modJava)
 }
+
+apply from: 'gradle/quality/quality.gradle'
+
+// Only the composition root belongs outside the four layers.
+def production = fileTree('src/main/java') { include '**/*.java' }
+tasks.named('checkArchitecture') {
+    doLast {
+        production.visit { file ->
+            if (!file.directory && file.path != 'dk/tracks/LongTracks.java'
+                    && !(file.path ==~ /dk\/tracks\/(domain|application|infrastructure|presentation)\/.+\.java/)) {
+                throw new GradleException("Select an architectural layer for ${file.path}")
+            }
+        }
+    }
+}
+
+sourceSets {
+    domainTest {
+        compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + compileClasspath
+    }
+}
+tasks.register('domainTest', JavaExec) {
+    group = 'verification'
+    description = 'Check geometry, settings and chunk coverage without starting a game.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.domainTest.runtimeClasspath
+    mainClass = 'dk.tracks.DomainTests'
+}
+tasks.named('check') { dependsOn 'domainTest' }
