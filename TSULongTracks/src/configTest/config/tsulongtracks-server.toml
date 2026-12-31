@@ -6,3 +6,4 @@ defaultGrade = 4
 
 [chunks]
 refreshTicks = 7
+scanBudget = 128

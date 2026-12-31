@@ -21,18 +21,17 @@ public final class GradePlanner {
                 }
             });
 
-    public static SmartGrade resolve(GradeGeometry key) {
-        if (key == null) {
-            return null;
-        }
-        return CACHE.computeIfAbsent(key, k -> Optional.ofNullable(GradeFitter.fit(k))).orElse(null);
+    /** Empty when Create should keep its original curve. Cache both successful and rejected fits. */
+    public static Optional<SmartGrade> resolve(Optional<GradeGeometry> geometry) {
+        return geometry.flatMap(key -> CACHE.computeIfAbsent(key, GradeFitter::fit));
     }
 
-    public static SmartGrade plan(Vec3 a, Vec3 b, Vec3 from, Vec3 to) {
+    public static Optional<SmartGrade> plan(Vec3 a, Vec3 b, Vec3 from, Vec3 to) {
         return plan(a, b, from, to, 4, GradeSettings.DEFAULT);
     }
 
-    public static SmartGrade plan(Vec3 a, Vec3 b, Vec3 from, Vec3 to, int version, GradeSettings settings) {
+    public static Optional<SmartGrade> plan(Vec3 a, Vec3 b, Vec3 from, Vec3 to,
+            int version, GradeSettings settings) {
         return resolve(GradeGeometry.straight(a, b, from, to, version, settings));
     }
 }

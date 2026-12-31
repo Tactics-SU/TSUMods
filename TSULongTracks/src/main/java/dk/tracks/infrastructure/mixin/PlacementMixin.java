@@ -3,6 +3,7 @@ package dk.tracks.infrastructure.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.TrackPlacement;
+import dk.tracks.domain.GradeSettings;
 import dk.tracks.infrastructure.create.CurveGrades;
 import dk.tracks.infrastructure.minecraft.PlayerGrades;
 import dk.tracks.infrastructure.minecraft.TrackConfig;
@@ -69,8 +70,8 @@ abstract class PlacementMixin {
     private static double longTracks$distanceGuard(BlockPos from, Vec3i to, Level level, Player player,
             BlockPos target, BlockState state,
             net.minecraft.world.item.ItemStack stack, boolean girder, boolean extended) {
-        var settings = player == null ? TrackConfig.defaults() : new PlayerGrades(player).settings();
-        var end = to instanceof BlockPos pos ? pos : new BlockPos(to.getX(), to.getY(), to.getZ());
+        GradeSettings settings = player == null ? TrackConfig.defaults() : new PlayerGrades(player).settings();
+        BlockPos end = to instanceof BlockPos pos ? pos : new BlockPos(to.getX(), to.getY(), to.getZ());
         return settings.cappedAt(TrackConfig.limit()).permits(from, end) ? 0 : Double.POSITIVE_INFINITY;
     }
 }

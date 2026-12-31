@@ -16,6 +16,7 @@ import dk.tracks.infrastructure.minecraft.ArcTickets;
 import dk.tracks.infrastructure.minecraft.PlayerGrades;
 import dk.tracks.infrastructure.mixin.CacheAccess;
 import dk.tracks.infrastructure.mixin.DistanceAccess;
+import dk.tracks.presentation.network.SettingsPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -55,7 +56,7 @@ public class TrackTests {
         }
         var previous = a;
         // Chords between successive samples slightly underestimate arc length.
-        double tolerance = g.turnShape() == null ? 1e-6 : 1e-5;
+        double tolerance = g.turnShape().isEmpty() ? 1e-6 : 1e-5;
         double last = 0, x = 0;
         for (int i = 1; i <= 2000; i++) {
             double t = i / 2000d;
@@ -124,13 +125,15 @@ public class TrackTests {
         h.assertTrue(new PlayerGrades(player).settings().equals(GradeSettings.DEFAULT), "empty hands");
         player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(track));
         h.assertTrue(new PlayerGrades(player).holding(), "off hand");
-        new PlayerGrades(player).request(new GradeSettings(7, 2, 200, 0));
+        new SettingsPayload(0x00320207, 0).settings().ifPresent(new PlayerGrades(player)::request);
         h.assertTrue(new PlayerGrades(player).settings().equals(GradeSettings.DEFAULT), "invalid settings");
         var origin = new Vec3(0, 10, 0);
         var end = new Vec3(71, 0, 0);
         var axis = new Vec3(1, 0, 0);
-        var baseline = GradePlanner.plan(origin, end, axis, axis.scale(-1));
-        var forced = GradePlanner.plan(origin, end, axis, axis.scale(-1), 3, new GradeSettings(48, 2, 200, 4));
+        SmartGrade baseline = GradePlanner.plan(origin, end, axis, axis.scale(-1))
+                .orElseThrow();
+        SmartGrade forced = GradePlanner.plan(origin, end, axis, axis.scale(-1), 3, new GradeSettings(48, 2, 200, 4))
+                .orElseThrow();
         h.assertTrue(baseline.ratio().equals("1:5") && forced.ratio().equals("1:4"), "preferred grade and cache");
         for (int height : new int[] {20, 40, 44, 50, 60, 61, 78, 85, 86, 102, 256}) {
             var selected = height == 78 ? custom : GradeSettings.DEFAULT;
@@ -246,9 +249,10 @@ public class TrackTests {
                     h.assertTrue(curve != null && CurveGrades.of(curve) != null, "missing turn " + id);
                     var downhill = dy < 0 ? curve : curve.secondary();
                     verifyGrade(h, downhill);
-                    h.assertTrue(CurveGrades.plan(downhill, 3, GradeSettings.DEFAULT) == null, "legacy turn " + id);
-                    var custom = CurveGrades.plan(downhill, 4, new GradeSettings(64, 5, 0));
-                    h.assertTrue(custom != null && custom.ratio().equals("1:5") && custom.entryBend() == 20,
+                    h.assertTrue(CurveGrades.plan(downhill, 3, GradeSettings.DEFAULT).isEmpty(), "legacy turn " + id);
+                    SmartGrade custom = CurveGrades.plan(downhill, 4, new GradeSettings(64, 5, 0))
+                            .orElseThrow();
+                    h.assertTrue(custom.ratio().equals("1:5") && custom.entryBend() == 20,
                             "turn settings " + id);
                     var chunks = ArcGraph.chunks(downhill);
                     h.assertTrue(chunks.equals(ArcGraph.chunks(downhill.secondary())), "reverse chunks " + id);
@@ -368,7 +372,7 @@ public class TrackTests {
             h.assertTrue(String.valueOf(msg.get(diagonal)).contains("too_far"), "diagonal personal cap");
         }
         h.assertTrue(new PlayerGrades(player).settings().equals(limit), "limit missing");
-        new PlayerGrades(player).request(new GradeSettings(48, 2, 200, 0, 363));
+        new SettingsPayload(GradeFormat.pack(standard), 363).settings().ifPresent(new PlayerGrades(player)::request);
         h.assertTrue(new PlayerGrades(player).settings().equals(limit), "invalid limit accepted");
         new PlayerGrades(player).request(GradeSettings.DEFAULT);
         var result = TrackPlacement.tryConnect(level, player, b, target, item, false, true);

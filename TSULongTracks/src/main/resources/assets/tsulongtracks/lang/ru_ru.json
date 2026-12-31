@@ -1,4 +1,8 @@
 {
+  "tsulongtracks.mode.fallback": "  → Create",
+  "tsulongtracks.mode.distance": "XZ  %s",
+  "tsulongtracks.settings.decrease": "-",
+  "tsulongtracks.settings.increase": "+",
   "tsulongtracks.mode.smart": "Умный уклон  ·  %s + колесо",
   "tsulongtracks.mode.create": "Create  ·  %s + колесо",
   "key.tsulongtracks.settings": "TSU Long Tracks — параметры уклона",

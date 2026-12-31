@@ -46,12 +46,12 @@ public final class ChunkCoverage {
             path.accept(key(q));
             return;
         }
-        var ap = a.lerp(p, .5);
-        var pq = p.lerp(q, .5);
-        var qb = q.lerp(b, .5);
-        var left = ap.lerp(pq, .5);
-        var right = pq.lerp(qb, .5);
-        var mid = left.lerp(right, .5);
+        Vec3 ap = a.lerp(p, .5);
+        Vec3 pq = p.lerp(q, .5);
+        Vec3 qb = q.lerp(b, .5);
+        Vec3 left = ap.lerp(pq, .5);
+        Vec3 right = pq.lerp(qb, .5);
+        Vec3 mid = left.lerp(right, .5);
         split(path, a, ap, left, mid, depth + 1);
         split(path, mid, right, qb, b, depth + 1);
     }

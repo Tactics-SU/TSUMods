@@ -11,6 +11,7 @@ import dk.tracks.infrastructure.minecraft.PlayerGrades;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Random;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
@@ -40,17 +41,19 @@ public class GradeSweep {
         int d = distance - 1;
         Vec3 b = origin.add(axis.scale(d)).add(0, -drop, 0);
         Vec3 opposite = axis.scale(-1);
-        var g = GradePlanner.plan(origin, b, axis, opposite);
-        var reverse = GradePlanner.plan(b, origin, opposite, axis);
-        check((g == null) == (reverse == null), id, "asymmetric plan");
+        Optional<SmartGrade> forward = GradePlanner.plan(origin, b, axis, opposite);
+        Optional<SmartGrade> backward = GradePlanner.plan(b, origin, opposite, axis);
+        check(forward.isPresent() == backward.isPresent(), id, "asymmetric plan");
         boolean far = distance * distance + drop * drop > 131072;
         boolean steep = Math.round(Math.hypot(distance, drop) + 1) < Math.max(6, drop * (drop < 4 ? 4 : 3));
         if (far || steep || d < 9 || drop < 3 || 3 * drop > d) {
-            check(g == null, id, "ineligible slope");
+            check(forward.isEmpty(), id, "ineligible slope");
         }
-        if (g == null) {
+        if (forward.isEmpty()) {
             return (far ? "distance" : steep ? "too_steep" : "standard") + ",,,,,,,,,,,";
         }
+        SmartGrade g = forward.orElseThrow();
+        SmartGrade reverse = backward.orElseThrow();
         check(g.entrance + g.middleRun() + g.exit == d && g.middleRun() > 0, id, "bad span");
         check(g.firstDrop() + g.middleDrop() + g.lastDrop() == drop && g.grade <= 1, id, "bad rise");
         double minimum = SmartGrade.minimumBend(g.grade) - 1e-8;
@@ -136,13 +139,15 @@ public class GradeSweep {
         message.setAccessible(true);
         for (int i = 1; i <= 4; i++) {
             int d = 15 + 32 * i;
-            var g = GradePlanner.plan(Vec3.ZERO, new Vec3(d, -5 * i, 0), EAST, EAST.scale(-1));
-            check(g != null && g.ratio().equals("5:32") && g.before == 1 && g.after == 2 && g.entryBend() == 12
+            SmartGrade g = GradePlanner.plan(Vec3.ZERO, new Vec3(d, -5 * i, 0), EAST, EAST.scale(-1))
+                    .orElseThrow();
+            check(g.ratio().equals("5:32") && g.before == 1 && g.after == 2 && g.entryBend() == 12
                             && g.exitBend() == 12,
                     "5:32", "standard " + i);
-            var classic = GradePlanner.plan(
-                    Vec3.ZERO, new Vec3(24 + 25 * i, -5 * i, 0), EAST, EAST.scale(-1), 4, new GradeSettings(48, 5, 0));
-            check(classic != null && classic.before == 4 && classic.after == 4 && classic.entryBend() == 16
+            SmartGrade classic = GradePlanner.plan(
+                    Vec3.ZERO, new Vec3(24 + 25 * i, -5 * i, 0), EAST, EAST.scale(-1), 4, new GradeSettings(48, 5, 0))
+                    .orElseThrow();
+            check(classic.before == 4 && classic.after == 4 && classic.entryBend() == 16
                             && classic.exitBend() == 16 && classic.ratio().equals("1:5"),
                     "1:5", "standard " + i);
         }

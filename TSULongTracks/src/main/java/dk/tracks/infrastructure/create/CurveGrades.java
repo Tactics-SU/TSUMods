@@ -6,34 +6,42 @@ import dk.tracks.application.IGradedCurve;
 import dk.tracks.domain.GradeGeometry;
 import dk.tracks.domain.GradeSettings;
 import dk.tracks.domain.SmartGrade;
+import java.util.Optional;
+import net.minecraft.world.phys.Vec3;
 
 public final class CurveGrades {
     private CurveGrades() {}
 
+    /** Injected into Create runtime data. Call only during curve resolution. */
     public interface Metrics {
+        /** Updates derived metrics for a successfully fitted profile. */
         void longTracks$apply(SmartGrade grade);
     }
 
+    /** Writable side of a Create connection, used only while constructing or restoring it. */
     public interface Owner extends IGradedCurve {
+        /** Replaces any previous profile. An unsupported version or shape restores stock behavior. */
         void longTracks$enable(int version, GradeSettings settings);
     }
 
+    /** Compatibility accessor for Create integrations. Returns null for a stock curve. */
     public static SmartGrade of(BezierConnection curve) {
-        return ((IGradedCurve) curve).longTracks$grade();
+        return ((IGradedCurve) curve).longTracks$grade().orElse(null);
     }
 
-    public static SmartGrade plan(BezierConnection curve, int version, GradeSettings settings) {
+    public static Optional<SmartGrade> plan(BezierConnection curve, int version,
+            GradeSettings settings) {
         if (curve.smoothing != null) {
-            return null;
+            return Optional.empty();
         }
-        var a = curve.starts.getFirst();
-        var b = curve.starts.getSecond();
-        var from = curve.axes.getFirst();
-        var to = curve.axes.getSecond();
+        Vec3 a = curve.starts.getFirst();
+        Vec3 b = curve.starts.getSecond();
+        Vec3 from = curve.axes.getFirst();
+        Vec3 to = curve.axes.getSecond();
         if (GradeGeometry.isTurn(a, b, from, to, version, settings,
                 curve.bePositions.getFirst(), curve.bePositions.getSecond())) {
             // Create can use different handles for the two directions of an asymmetric turn.
-            var high = a.y > b.y ? curve : curve.secondary();
+            BezierConnection high = a.y > b.y ? curve : curve.secondary();
             return GradePlanner.resolve(GradeGeometry.turn(high.starts.getFirst(), high.starts.getSecond(),
                     high.axes.getFirst(), high.axes.getSecond(), high.getHandleLength(), settings));
         }

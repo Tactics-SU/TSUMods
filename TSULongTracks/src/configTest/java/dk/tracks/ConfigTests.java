@@ -28,6 +28,7 @@ public final class ConfigTests {
         var level = h.getLevel();
         var player = h.makeMockPlayer(GameType.CREATIVE);
         var grades = new PlayerGrades(player);
+        h.assertTrue(TrackConfig.scanBudget() == 128, "graph budget");
         h.assertTrue(TrackConfig.refreshTicks() == 7, "ticket interval");
         h.assertTrue(grades.settings().equals(new GradeSettings(64, 4, 96)), "configured defaults");
         var track = (TrackBlock) BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:track"));

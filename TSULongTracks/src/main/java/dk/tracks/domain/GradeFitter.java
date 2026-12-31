@@ -1,10 +1,12 @@
 package dk.tracks.domain;
 
+import java.util.Optional;
+
 /** Versioned fitting rules. Earlier versions reproduce the geometry of saved connections. */
 public final class GradeFitter {
     private GradeFitter() {}
 
-    public static SmartGrade fit(GradeGeometry key) {
+    public static Optional<SmartGrade> fit(GradeGeometry key) {
         return key.version() == 1 ? legacy((int) key.span(), key.drop()) : choose(key);
     }
 
@@ -19,14 +21,14 @@ public final class GradeFitter {
         return a;
     }
 
-    private static SmartGrade choose(GradeGeometry key) {
+    private static Optional<SmartGrade> choose(GradeGeometry key) {
         // Fit integral tangent points, keeping the fractional XZ remainder
         // on the lower flat so neither the grade nor the radius changes.
-        HorizontalTurn turn = key.shape() == null ? null : new HorizontalTurn(key.shape());
+        HorizontalTurn turn = key.shape().isEmpty() ? null : new HorizontalTurn(key.shape().get());
         double span = turn == null ? key.span() : turn.length();
         int d = (int) span, h = key.drop();
         if (d < 9 || h * 3 > span) {
-            return null;
+            return Optional.empty();
         }
         GradeSettings s = key.settings();
         boolean modern = key.version() == 4;
@@ -44,7 +46,7 @@ public final class GradeFitter {
                     periods = 0;
                 }
                 int a = half + periods * q, y = periods * p;
-                return new SmartGrade(span, h, new Fit(a, a, y, y, (double) p / q, 0), 4, s, spare, turn);
+                return Optional.of(new SmartGrade(span, h, new Fit(a, a, y, y, (double) p / q, 0), 4, s, spare, turn));
             }
         }
         boolean old = key.version() == 2;
@@ -106,20 +108,20 @@ public final class GradeFitter {
             }
         }
         if (best == null) {
-            return null;
+            return Optional.empty();
         }
         if (!modern) {
-            return new SmartGrade(d, h, best, key.version(), s);
+            return Optional.of(new SmartGrade(d, h, best, key.version(), s));
         }
         double half = .75 * s.radius() * best.slope;
         int a = (int) Math.ceil(best.first / best.slope + half - 1e-9);
         int b = (int) Math.ceil(best.last / best.slope + half - 1e-9);
-        return new SmartGrade(
-                span, h, new Fit(a, b, best.first, best.last, best.slope, 0), 4, s, best.a + best.b - a - b, turn);
+        return Optional.of(new SmartGrade(
+                span, h, new Fit(a, b, best.first, best.last, best.slope, 0), 4, s, best.a + best.b - a - b, turn));
     }
 
     // Saved 0.2.0 curves must retain their exact profile.
-    private static SmartGrade legacy(int d, int h) {
+    private static Optional<SmartGrade> legacy(int d, int h) {
         Fit best = null;
         // Enumerate integral joins. Bound the mean grade of each ramp so its
         // curvature never changes sign. Longer ramps soften steeper descents.
@@ -159,6 +161,6 @@ public final class GradeFitter {
                 }
             }
         }
-        return best == null ? null : new SmartGrade(d, h, best, 1, GradeSettings.V2);
+        return best == null ? Optional.empty() : Optional.of(new SmartGrade(d, h, best, 1, GradeSettings.V2));
     }
 }

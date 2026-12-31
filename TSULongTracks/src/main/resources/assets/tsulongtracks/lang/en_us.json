@@ -1,4 +1,8 @@
 {
+  "tsulongtracks.mode.fallback": "  → Create",
+  "tsulongtracks.mode.distance": "XZ  %s",
+  "tsulongtracks.settings.decrease": "-",
+  "tsulongtracks.settings.increase": "+",
   "tsulongtracks.mode.smart": "Smart grade  ·  %s + scroll",
   "tsulongtracks.mode.create": "Create  ·  %s + scroll",
   "key.tsulongtracks.settings": "TSU Long Tracks — Smart grade settings",

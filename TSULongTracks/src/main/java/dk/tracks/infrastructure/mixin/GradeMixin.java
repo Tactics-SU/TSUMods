@@ -8,6 +8,7 @@ import dk.tracks.application.GradeFormat;
 import dk.tracks.domain.GradeSettings;
 import dk.tracks.domain.SmartGrade;
 import dk.tracks.infrastructure.create.CurveGrades;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,12 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class GradeMixin implements CurveGrades.Owner {
     @Unique private SmartGrade longTracks$profile;
 
-    public SmartGrade longTracks$grade() {
-        return longTracks$profile;
+    public Optional<SmartGrade> longTracks$grade() {
+        return Optional.ofNullable(longTracks$profile);
     }
 
     public void longTracks$enable(int version, GradeSettings settings) {
-        longTracks$profile = CurveGrades.plan((BezierConnection) (Object) this, version, settings);
+        longTracks$profile = CurveGrades.plan((BezierConnection) (Object) this, version, settings).orElse(null);
     }
 
     @Inject(method = {"secondary", "clone()Lcom/simibubi/create/content/trains/track/BezierConnection;"},
@@ -58,9 +59,9 @@ abstract class GradeMixin implements CurveGrades.Owner {
     @Inject(method = "<init>(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;)V", at = @At("RETURN"))
     private void longTracks$load(CompoundTag tag, BlockPos origin, CallbackInfo ci) {
         if (tag.contains("LongTracksGradeV4")) {
-            longTracks$enable(4, GradeFormat.unpack(tag.getInt("LongTracksGradeV4")));
+            longTracks$decode(4, tag.getInt("LongTracksGradeV4"));
         } else if (tag.contains("LongTracksGradeV3")) {
-            longTracks$enable(3, GradeFormat.unpack(tag.getInt("LongTracksGradeV3")));
+            longTracks$decode(3, tag.getInt("LongTracksGradeV3"));
         } else if (tag.getBoolean("LongTracksGradeV2")) {
             longTracks$enable(2, GradeSettings.DEFAULT);
         } else if (tag.getBoolean("LongTracksGradeV1")) {
@@ -79,7 +80,19 @@ abstract class GradeMixin implements CurveGrades.Owner {
     @Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At("RETURN"))
     private void longTracks$receive(FriendlyByteBuf buffer, CallbackInfo ci) {
         int version = buffer.readUnsignedByte();
-        longTracks$enable(version, version >= 3 ? GradeFormat.unpack(buffer.readInt()) : GradeSettings.DEFAULT);
+        if (version >= 3) {
+            longTracks$decode(version, buffer.readInt());
+        } else {
+            longTracks$enable(version, GradeSettings.DEFAULT);
+        }
+    }
+
+    @Unique
+    private void longTracks$decode(int version, int bits) {
+        Optional<GradeSettings> settings = GradeFormat.unpack(bits);
+        if (settings.isPresent()) {
+            longTracks$enable(version, settings.get());
+        }
     }
 
     @Inject(method = "resolve", at = @At("RETURN"))

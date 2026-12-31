@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class TrackConfig {
     private static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.IntValue LIMIT, RADIUS, PERSONAL, TICKET_INTERVAL;
+    private static final ModConfigSpec.IntValue LIMIT, RADIUS, PERSONAL, TICKET_INTERVAL, SCAN_BUDGET;
     private static final ModConfigSpec.ConfigValue<Integer> PREFERRED;
 
     static {
@@ -24,6 +24,8 @@ public final class TrackConfig {
                 .worldRestart().define("defaultGrade", GradeSettings.DEFAULT.preferred(),
                         value -> value instanceof Integer n && GradeSettings.validPreference(n));
         builder.pop().push("chunks");
+        SCAN_BUDGET = builder.comment("Maximum total networks, nodes and directed edges visited per tick.")
+                .worldRestart().defineInRange("scanBudget", 8192, 64, 65536);
         TICKET_INTERVAL = builder.comment("Ticks between graph scans. Tickets expire after 40 ticks.")
                 .worldRestart().defineInRange("refreshTicks", 10, 1, 20);
         builder.pop();
@@ -43,6 +45,10 @@ public final class TrackConfig {
 
     public static int limit() {
         return SPEC.isLoaded() ? LIMIT.getAsInt() : 0;
+    }
+
+    public static int scanBudget() {
+        return SPEC.isLoaded() ? SCAN_BUDGET.getAsInt() : 8192;
     }
 
     public static int refreshTicks() {

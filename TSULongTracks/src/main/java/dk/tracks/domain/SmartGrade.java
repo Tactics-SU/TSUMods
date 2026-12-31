@@ -2,6 +2,7 @@ package dk.tracks.domain;
 
 import dk.tracks.domain.GradeFitter.Fit;
 import java.util.Arrays;
+import java.util.Optional;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -18,8 +19,8 @@ public final class SmartGrade {
     private final double straightScale;
     private final HorizontalTurn turn;
 
-    public HorizontalTurn.Shape turnShape() {
-        return turn == null ? null : turn.shape;
+    public Optional<HorizontalTurn.Shape> turnShape() {
+        return turn == null ? Optional.empty() : Optional.of(turn.shape);
     }
 
     public int firstDrop() {

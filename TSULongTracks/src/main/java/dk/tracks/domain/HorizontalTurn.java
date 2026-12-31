@@ -1,5 +1,7 @@
 package dk.tracks.domain;
 
+import java.util.Optional;
+
 import java.util.Arrays;
 import net.minecraft.world.phys.Vec3;
 
@@ -7,15 +9,15 @@ import net.minecraft.world.phys.Vec3;
 public final class HorizontalTurn {
     public record Shape(Vec3 p, Vec3 q, Vec3 end) {}
 
-    public static Shape shape(Vec3 delta, Vec3 from, Vec3 to, double handle) {
+    public static Optional<Shape> shape(Vec3 delta, Vec3 from, Vec3 to, double handle) {
         Vec3 end = new Vec3(delta.x, 0, delta.z);
         Vec3 p = from.normalize().scale(handle);
         Vec3 q = end.add(to.normalize().scale(handle));
         // Reject degenerate or backtracking control polygons.
         if (!(handle > 0 && p.dot(end) > 0 && end.subtract(q).dot(end) > 0 && q.subtract(p).dot(end) > 0)) {
-            return null;
+            return Optional.empty();
         }
-        return new Shape(p, q, end);
+        return Optional.of(new Shape(p, q, end));
     }
 
     private static final int STEPS = 512;

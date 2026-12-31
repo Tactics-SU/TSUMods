@@ -9,6 +9,7 @@ import dk.tracks.domain.GradeSettings;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -58,15 +59,16 @@ public record PlayerGrades(Player player) implements IGradePlayer {
 
     @Override
     public GradeSettings settings() {
-        var tag = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        var settings = GradeFormat.unpack(tag.getInt(KEY), tag.getInt(LIMIT));
-        return settings.valid() ? settings.modern() : TrackConfig.defaults();
+        CompoundTag tag = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return GradeFormat.unpack(tag.getInt(KEY), tag.getInt(LIMIT))
+                .map(GradeSettings::modern)
+                .orElseGet(TrackConfig::defaults);
     }
 
     @Override
     public void store(GradeSettings settings) {
-        var data = player.getPersistentData();
-        var tag = data.getCompound(Player.PERSISTED_NBT_TAG);
+        CompoundTag data = player.getPersistentData();
+        CompoundTag tag = data.getCompound(Player.PERSISTED_NBT_TAG);
         tag.putInt(KEY, GradeFormat.pack(settings));
         tag.putInt(LIMIT, settings.maxDistance());
         data.put(Player.PERSISTED_NBT_TAG, tag);

@@ -21,7 +21,7 @@ abstract class PreviewMixin {
                             + "F)Lnet/minecraft/world/phys/Vec3;"))
     private static Vec3 longTracks$bezier(Vec3 a, Vec3 b, Vec3 p, Vec3 q, float t, Operation<Vec3> original,
             @Local(index = 14) BezierConnection curve) {
-        SmartGrade profile = ((IGradedCurve) curve).longTracks$grade();
+        SmartGrade profile = ((IGradedCurve) curve).longTracks$grade().orElse(null);
         return profile == null ? original.call(a, b, p, q, t) : profile.sample(a, b, t, false);
     }
 
@@ -33,7 +33,7 @@ abstract class PreviewMixin {
                             + "F)Lnet/minecraft/world/phys/Vec3;"))
     private static Vec3 longTracks$bezierDerivative(Vec3 a, Vec3 b, Vec3 p, Vec3 q, float t, Operation<Vec3> original,
             @Local(index = 14) BezierConnection curve) {
-        SmartGrade profile = ((IGradedCurve) curve).longTracks$grade();
+        SmartGrade profile = ((IGradedCurve) curve).longTracks$grade().orElse(null);
         return profile == null ? original.call(a, b, p, q, t) : profile.sample(a, b, t, true);
     }
 }

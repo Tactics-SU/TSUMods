@@ -36,4 +36,60 @@ def architecture = tasks.register('checkArchitecture', JavaExec) {
     args report.get().asFile, project.group.toString()
 }
 
-tasks.named('check') { dependsOn style, architecture }
+def translations = tasks.register('checkTranslations') {
+    group = 'verification'
+    description = 'Compare English and Russian translation keys and Minecraft format arguments.'
+    def originals = project.ext.has('translationOriginals') ? project.ext.translationOriginals : [:]
+    def assets = file('src/main/resources/assets')
+    inputs.files(originals.values())
+    def languages = fileTree('src/main/resources/assets') {
+        include '*/lang/en_us.json', '*/lang/ru_ru.json'
+    }
+    inputs.files(languages)
+    doLast {
+        def arguments = { String text ->
+            int implicit = 0
+            def slots = []
+            text.eachMatch(/%%|%(?:(\d+)\$)?[sd]/) { token, index ->
+                if (token != '%%') {
+                    slots.add(index ? index.toInteger() : ++implicit)
+                }
+            }
+            slots.sort()
+        }
+        def errors = []
+        def directories = languages.files.collect { it.parentFile }.toSet()
+        originals.keySet().each { namespace -> directories.add(new File(assets, "${namespace}/lang")) }
+        directories.each { directory ->
+            def readLanguage = { name ->
+                def source = new File(directory, name + '.json')
+                def original = originals[directory.parentFile.name]
+                if (name == 'en_us' && !source.exists() && original != null) {
+                    source = original.singleFile
+                }
+                if (!source.isFile()) {
+                    throw new GradleException("Missing translation file: ${source}")
+                }
+                def values = new groovy.json.JsonSlurper().parse(source, 'UTF-8')
+                if (!(values instanceof Map) || !values.values().every { it instanceof String }) {
+                    throw new GradleException("Expected translation strings in ${source}")
+                }
+                values
+            }
+            def en = readLanguage('en_us')
+            def ru = readLanguage('ru_ru')
+            (en.keySet() + ru.keySet()).each { key ->
+                if (!en.containsKey(key) || !ru.containsKey(key)) {
+                    errors.add("translation-key: ${directory}/${en.containsKey(key) ? 'ru_ru' : 'en_us'}.json: ${key}")
+                } else if (arguments(en[key]) != arguments(ru[key])) {
+                    errors.add("translation-arguments: ${directory}: ${key}")
+                }
+            }
+        }
+        if (errors) {
+            throw new GradleException(errors.join(System.lineSeparator()))
+        }
+    }
+}
+
+tasks.named('check') { dependsOn style, architecture, translations }

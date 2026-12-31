@@ -9,6 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class GradeNetwork {
     private final Function<Player, IGradePlayer> players;
@@ -39,22 +40,24 @@ public final class GradeNetwork {
     }
 
     public void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("5");
+        PayloadRegistrar registrar = event.registrar("5");
         registrar.playToServer(GradeMode.TYPE, GradeMode.CODEC, (mode, ctx) -> {
-            var session = players.apply(ctx.player());
+            IGradePlayer session = players.apply(ctx.player());
             if (session.selecting()) {
                 session.setEnabled(mode.smart());
             }
         });
         registrar.playBidirectional(SettingsPayload.TYPE, SettingsPayload.CODEC, (payload, ctx) -> {
-            var player = ctx.player();
-            var session = players.apply(player);
+            Player player = ctx.player();
+            IGradePlayer session = players.apply(player);
             if (player instanceof ServerPlayer) {
-                session.request(payload.settings());
+                payload.settings().ifPresent(session::request);
                 sync(player);
-            } else if (payload.settings().valid()) {
-                session.store(payload.settings());
-                TrackPlacement.cached = null;
+            } else {
+                payload.settings().ifPresent(settings -> {
+                    session.store(settings);
+                    TrackPlacement.cached = null;
+                });
             }
         });
     }

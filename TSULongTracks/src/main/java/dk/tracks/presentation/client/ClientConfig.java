@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     private static final ModConfigSpec SPEC;
     static final ModConfigSpec.BooleanValue SHOW_HUD;
-    static final ModConfigSpec.IntValue HUD_OFFSET, REFRESH, MARGIN, MANAGED_DISTANCE;
+    static final ModConfigSpec.IntValue HUD_OFFSET, REFRESH, MARGIN, MANAGED_DISTANCE, SCAN_BUDGET;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -17,6 +17,8 @@ public final class ClientConfig {
         HUD_OFFSET = builder.comment("Height above the crosshair in GUI pixels.")
                 .defineInRange("hudOffset", 38, 0, 150);
         builder.pop().push("render");
+        SCAN_BUDGET = builder.comment("Maximum total networks, nodes and directed edges visited per tick.")
+                .defineInRange("scanBudget", 8192, 64, 65536);
         REFRESH = builder.comment("Ticks between client graph scans. Lower values cost more CPU.")
                 .defineInRange("refreshTicks", 5, 1, 20);
         MARGIN = builder.comment("Extra chunks around the render distance.")

@@ -1,9 +1,12 @@
 package dk.tracks.presentation.client;
 
+import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.TrackPlacement;
 import dk.tracks.application.IGradePlayer;
 import dk.tracks.application.IGradedCurve;
 import dk.tracks.domain.GradeSettings;
+import dk.tracks.domain.SmartGrade;
 import dk.tracks.presentation.client.mixin.HoverAccess;
 import dk.tracks.presentation.client.mixin.PlacementAccess;
 import dk.tracks.presentation.network.GradeMode;
@@ -12,7 +15,10 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -62,7 +68,7 @@ public final class GradeControls {
     }
 
     private boolean canOpen() {
-        var mc = Minecraft.getInstance();
+        Minecraft mc = Minecraft.getInstance();
         return mc.screen == null && mc.getOverlay() == null && mc.player != null
                 && players.apply(mc.player).holding();
     }
@@ -71,7 +77,7 @@ public final class GradeControls {
     public void tick(ClientTickEvent.Post event) {
         while (open.consumeClick()) {
             if (canOpen()) {
-                var mc = Minecraft.getInstance();
+                Minecraft mc = Minecraft.getInstance();
                 mc.setScreen(new GradeScreen(players.apply(mc.player), defaults.get(), limit.getAsInt()));
             }
         }
@@ -84,7 +90,7 @@ public final class GradeControls {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void scroll(InputEvent.MouseScrollingEvent event) {
-        var mc = Minecraft.getInstance();
+        Minecraft mc = Minecraft.getInstance();
         if (!active(mc) || event.getScrollDeltaY() == 0 || event.isLeftDown() || event.isRightDown()) {
             return;
         }
@@ -102,30 +108,30 @@ public final class GradeControls {
 
     @SubscribeEvent
     public void overlay(RenderGuiEvent.Post event) {
-        var mc = Minecraft.getInstance();
+        Minecraft mc = Minecraft.getInstance();
         if (!ClientConfig.SHOW_HUD.get() || !active(mc) || mc.options.hideGui) {
             return;
         }
         boolean smart = players.apply(mc.player).enabled();
-        var text = Component.translatable(smart ? "tsulongtracks.mode.smart" : "tsulongtracks.mode.create",
+        MutableComponent text = Component.translatable(smart ? "tsulongtracks.mode.smart" : "tsulongtracks.mode.create",
                 mc.options.keySprint.getTranslatedKeyMessage());
-        var info = TrackPlacement.cached;
+        TrackPlacement.PlacementInfo info = TrackPlacement.cached;
         if (smart && info != null) {
-            var curve = ((PlacementAccess) info).longTracks$curve();
-            var g = curve == null ? null : ((IGradedCurve) curve).longTracks$grade();
+            BezierConnection curve = ((PlacementAccess) info).longTracks$curve();
+            SmartGrade g = curve == null ? null : ((IGradedCurve) curve).longTracks$grade().orElse(null);
             if (g != null) {
                 text.append("  ·  " + g.ratio() + "  [" + g.before + " + " + blocks(g.entryBend()) + " + "
                         + blocks(g.span - g.before - g.after - g.entryBend() - g.exitBend()) + " + "
                         + blocks(g.exitBend()) + " + " + blocks(g.after) + "]");
             } else if (curve != null) {
-                text.append("  → Create");
+                text.append(Component.translatable("tsulongtracks.mode.fallback"));
             }
         }
         int limit = players.apply(mc.player).settings().cappedAt(this.limit.getAsInt()).maxDistance();
         int y = event.getGuiGraphics().guiHeight() / 2 - ClientConfig.HUD_OFFSET.getAsInt();
-        var gui = event.getGuiGraphics();
-        var target = HoverAccess.longTracks$target();
-        var from = mc.player.getMainHandItem().get(com.simibubi.create.AllDataComponents.TRACK_CONNECTING_FROM);
+        GuiGraphics gui = event.getGuiGraphics();
+        BlockPos target = HoverAccess.longTracks$target();
+        TrackPlacement.ConnectingFrom from = mc.player.getMainHandItem().get(AllDataComponents.TRACK_CONNECTING_FROM);
         if (info != null && target != null && from != null) {
             double sq = GradeSettings.horizontalSquared(from.pos(), target);
             double distance = Math.sqrt(sq);
@@ -135,7 +141,8 @@ public final class GradeControls {
             if (limit > 0) {
                 label += " / " + limit;
             }
-            gui.drawCenteredString(mc.font, "XZ  " + label, gui.guiWidth() / 2, y - 12,
+            Component distanceText = Component.translatable("tsulongtracks.mode.distance", label);
+            gui.drawCenteredString(mc.font, distanceText, gui.guiWidth() / 2, y - 12,
                     limit > 0 && sq > limit * limit ? 0xff7777 : 0xffe1a1);
         }
         gui.drawCenteredString(

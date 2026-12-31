@@ -1,5 +1,6 @@
 package dk.tracks.domain;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 
 /** Geometry of a saved curve excludes the personal placement limit. */
@@ -11,6 +12,24 @@ public record GradeSettings(int radius, int minBend, int factor, int preferred, 
     public static final int MAX_RADIUS = 128;
     public static final GradeSettings DEFAULT = new GradeSettings(48, FIVE_IN_32, 0);
     static final GradeSettings V2 = new GradeSettings(20, 2, 200, 0);
+
+    public GradeSettings {
+        if (!valid(radius, minBend, factor, preferred, maxDistance)) {
+            throw new IllegalArgumentException("Invalid grade settings");
+        }
+    }
+
+    /** Reject untrusted values before construction, including older saved bend parameters. */
+    public static Optional<GradeSettings> parse(int radius, int minBend, int factor, int preferred, int maxDistance) {
+        if (!valid(radius, minBend, factor, preferred, maxDistance)) {
+            return Optional.empty();
+        }
+        return Optional.of(new GradeSettings(radius, minBend, factor, preferred, maxDistance));
+    }
+
+    public static Optional<GradeSettings> parse(int radius, int preferred, int maxDistance) {
+        return parse(radius, 2, 150, preferred, maxDistance);
+    }
 
     public GradeSettings(int radius, int preferred, int maxDistance) {
         this(radius, 2, 150, preferred, maxDistance);
@@ -50,7 +69,7 @@ public record GradeSettings(int radius, int minBend, int factor, int preferred, 
         return value == 0 || value >= 3 && value <= FIVE_IN_32;
     }
 
-    public boolean valid() {
+    private static boolean valid(int radius, int minBend, int factor, int preferred, int maxDistance) {
         return radius >= MIN_RADIUS && radius <= MAX_RADIUS && minBend >= 2 && minBend <= 16
                 && factor >= 150 && factor <= 300 && validPreference(preferred)
                 && maxDistance >= 0 && maxDistance <= MAX_DISTANCE;

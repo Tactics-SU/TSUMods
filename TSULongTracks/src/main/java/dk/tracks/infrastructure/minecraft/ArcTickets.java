@@ -4,6 +4,7 @@ import dk.tracks.domain.ChunkCoverage;
 import dk.tracks.infrastructure.create.ArcGraph;
 import dk.tracks.infrastructure.mixin.CacheAccess;
 import dk.tracks.infrastructure.mixin.DistanceAccess;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.Comparator;
@@ -12,11 +13,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.LongConsumer;
 import java.util.function.LongPredicate;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.DistanceManager;
 import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.Ticket;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.util.SortedArraySet;
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -35,13 +40,15 @@ public final class ArcTickets {
     }
 
     public void tick(ServerTickEvent.Post event) {
-        var server = event.getServer();
-        if (server.getTickCount() % TrackConfig.refreshTicks() != 0) {
+        MinecraftServer server = event.getServer();
+        boolean refresh = server.getTickCount() % TrackConfig.refreshTicks() == 0;
+        Map<ServerLevel, List<long[]>> arcs = graph.update(server, refresh, TrackConfig.scanBudget());
+        // Renew tickets even while the next graph snapshot is still being built.
+        if (!refresh) {
             return;
         }
 
-        var arcs = graph.scan(server);
-        for (var level : server.getAllLevels()) {
+        for (ServerLevel level : server.getAllLevels()) {
             if (!arcs.containsKey(level) && !held.containsKey(level)) {
                 continue;
             }
@@ -50,12 +57,12 @@ public final class ArcTickets {
     }
 
     private void refresh(ServerLevel level, List<long[]> arcs) {
-        var cache = level.getChunkSource();
-        var active = externalChunks(cache);
+        ServerChunkCache cache = level.getChunkSource();
+        LongSet active = externalChunks(cache);
         LongSet wanted = new LongOpenHashSet();
         LongPredicate external = active::contains;
         LongConsumer request = wanted::add;
-        for (var path : arcs) {
+        for (long[] path : arcs) {
             ChunkCoverage.needed(path, external, request);
         }
         for (long key : held.getOrDefault(level, LongSet.of())) {
@@ -76,12 +83,12 @@ public final class ArcTickets {
     }
 
     private static LongSet externalChunks(ServerChunkCache cache) {
-        var manager = ((CacheAccess) cache).longTracks$manager();
-        var tickets = ((DistanceAccess) manager).longTracks$tickets();
+        DistanceManager manager = ((CacheAccess) cache).longTracks$manager();
+        Long2ObjectMap<SortedArraySet<Ticket<?>>> tickets = ((DistanceAccess) manager).longTracks$tickets();
         LongSet active = new LongOpenHashSet();
         int full = ChunkLevel.byStatus(FullChunkStatus.FULL);
         for (var entry : tickets.long2ObjectEntrySet()) {
-            for (var ticket : entry.getValue()) {
+            for (Ticket<?> ticket : entry.getValue()) {
                 if (ticket.getType() == ARC) {
                     continue;
                 }

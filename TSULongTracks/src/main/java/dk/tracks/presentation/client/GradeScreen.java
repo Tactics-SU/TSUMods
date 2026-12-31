@@ -4,6 +4,7 @@ import com.simibubi.create.content.trains.track.TrackPlacement;
 import dk.tracks.application.IGradePlayer;
 import dk.tracks.domain.GradeSettings;
 import dk.tracks.presentation.network.SettingsPayload;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -57,8 +58,9 @@ public final class GradeScreen extends Screen {
         }
         return v.matches("[0-9]{1,3}") && Integer.parseInt(v) <= MAX[i] ? Integer.parseInt(v) : -1;
     }
-    private GradeSettings value() {
-        return new GradeSettings(number(0), number(1), number(2));
+
+    private Optional<GradeSettings> value() {
+        return GradeSettings.parse(number(0), number(1), number(2));
     }
 
     private void step(int i, int delta) {
@@ -83,7 +85,7 @@ public final class GradeScreen extends Screen {
         if (apply == null) {
             return;
         }
-        apply.active = value().valid() && player.holding();
+        apply.active = value().isPresent() && player.holding();
         for (int i = 0; i < IDS.length; i++) {
             int n = number(i);
             boolean valid = i == 1 ? GradeSettings.validPreference(n) : n >= MIN[i];
@@ -98,7 +100,7 @@ public final class GradeScreen extends Screen {
         apply = null;
         for (int i = 0; i < IDS.length; i++) {
             int row = i, top = y + 38 + 28 * i;
-            var box = fields[i] = addRenderableWidget(new EditBox(font, x + 218, top + 1, 48, 18, tr(IDS[i])));
+            EditBox box = fields[i] = addRenderableWidget(new EditBox(font, x + 218, top + 1, 48, 18, tr(IDS[i])));
             box.setMaxLength(i == 1 ? 4 : 3);
             box.setFilter(v -> v.matches("[0-9]{0,3}") || row == 1 && "5:32".startsWith(v));
             box.setValue(draft[i]);
@@ -108,7 +110,7 @@ public final class GradeScreen extends Screen {
                 validateFields();
             });
             for (int d : new int[] {-1, 1}) {
-                addRenderableWidget(Button.builder(Component.literal(d < 0 ? "-" : "+"), b -> step(row, d))
+                addRenderableWidget(Button.builder(tr(d < 0 ? "decrease" : "increase"), b -> step(row, d))
                                 .bounds(x + (d < 0 ? 192 : 272), top, 20, 20)
                                 .build());
             }
@@ -123,10 +125,11 @@ public final class GradeScreen extends Screen {
     }
 
     private void save() {
-        if (!value().valid() || !player.holding()) {
+        Optional<GradeSettings> settings = value();
+        if (settings.isEmpty() || !player.holding()) {
             return;
         }
-        PacketDistributor.sendToServer(new SettingsPayload(value()));
+        PacketDistributor.sendToServer(new SettingsPayload(settings.get()));
         TrackPlacement.cached = null;
         onClose();
     }
@@ -170,8 +173,8 @@ public final class GradeScreen extends Screen {
             g.drawString(font, tr(IDS[i]), x + 12, top, 0xfff4f4f4);
             g.drawString(font, tr(IDS[i] + ".range"), x + 12, top + 12, 0xffb3c9d4);
         }
-        boolean ok = value().valid();
-        var message = ok && serverLimit > 0
+        boolean ok = value().isPresent();
+        Component message = ok && serverLimit > 0
                 ? Component.translatable("tsulongtracks.settings.server_limit", serverLimit)
                 : tr(ok ? "scope" : "invalid");
         g.drawCenteredString(font, message, width / 2, y + 125, ok ? 0xffa7e7c5 : 0xffff8888);

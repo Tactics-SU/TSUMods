@@ -60,6 +60,9 @@ public final class ArchitectureCheck extends TreePathScanner<Void, Void> {
                 Path path = Path.of(source.getSourceFile().toUri());
                 file = ROOT.relativize(path).toString().replace('\\', '/');
                 String pkg = String.valueOf(source.getPackageName());
+                if (!pkg.equals(pkg.toLowerCase(java.util.Locale.ROOT))) {
+                    errors.add(path + ": lowercase-package expected");
+                }
                 if (!pkg.equals(group) && !pkg.startsWith(group + ".")) {
                     errors.add(path + ": expected package under " + group);
                 }
