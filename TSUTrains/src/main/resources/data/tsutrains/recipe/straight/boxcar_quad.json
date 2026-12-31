@@ -1,0 +1,46 @@
+{
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 64
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "create:item_vault",
+      "count": 80
+    },
+    {
+      "item": "create:portable_storage_interface",
+      "count": 12
+    },
+    {
+      "tag": "minecraft:planks",
+      "count": 32
+    },
+    {
+      "item": "minecraft:chain",
+      "count": 3
+    }
+  ],
+  "paint_micros": [
+    102000000,
+    8083968,
+    10833333,
+    90935780
+  ],
+  "result": {
+    "id": "tsutrains:boxcar_quad",
+    "count": 1,
+    "components": {
+      "tsutrains:straight": true
+    }
+  }
+}

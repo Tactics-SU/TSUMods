@@ -20,12 +20,7 @@ final class FeCheck {
 
         var movement = new PortableEnergyInterfaceMovement();
         int count = stock.cells();
-        int expectedCapacity=switch(count) {
-            case 1 -> 102_400_000;
-            case 2 -> 51_200_000;
-            case 4 -> 25_600_000;
-            default -> throw new IllegalStateException("unknown FE layout");
-        };
+        int expectedCapacity=TrainConfig.energy()/count;
         var cells = train.getStorage().getAllItemStorages();
         var expected = new int[count];
         var ports = new ArrayList<Port>();
@@ -37,8 +32,14 @@ final class FeCheck {
             var cell=(Battery.Load)value;
             int capacity=expectedCapacity;
             h.assertTrue(cell.receiveEnergy(-1,false)==0 && cell.extractEnergy(1,false)==0,"empty cell");
-            h.assertTrue(cell.receiveEnergy(Integer.MAX_VALUE,false)==capacity && cell.receiveEnergy(1,false)==0,"overcharge");
-            h.assertTrue(cell.extractEnergy(Integer.MAX_VALUE,false)==capacity && cell.getEnergyStored()==0,"overdraw");
+            int transfer=Math.min(TrainConfig.transfer(Integer.MAX_VALUE),capacity);
+            h.assertTrue(cell.receiveEnergy(Integer.MAX_VALUE,false)==transfer,"charge limit");
+            h.assertTrue(cell.extractEnergy(Integer.MAX_VALUE,false)==transfer&&cell.getEnergyStored()==0,"discharge limit");
+            if(transfer==capacity){
+                cell.receiveEnergy(capacity,false);
+                h.assertTrue(cell.receiveEnergy(1,false)==0,"overcharge");
+                cell.extractEnergy(capacity,false);
+            }
         }
         {
             for (var b : train.getBlocks().values()) if (b.state().is(Battery.port())) {

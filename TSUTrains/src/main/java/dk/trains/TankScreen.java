@@ -42,7 +42,7 @@ final class TankScreen extends AbstractContainerScreen<TankMenu> {
         if(i>=0) {
             var fluid=menu.contents[i];
             var name=fluid.isEmpty()?Component.translatable("menu.tsutrains.empty"):fluid.getHoverName();
-            g.renderTooltip(font,name.copy().append("  "+fluid.getAmount()+" / "+Vessel.TOTAL/menu.contents.length+" mB"),x,y);
+            g.renderTooltip(font,name.copy().append("  "+fluid.getAmount()+" / "+menu.capacities[i]+" mB"),x,y);
         }
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my) {
@@ -67,7 +67,7 @@ final class TankScreen extends AbstractContainerScreen<TankMenu> {
                     g.blit(cx-8,y+35,0,16,16,sprite,((tint>>16)&255)/255f,((tint>>8)&255)/255f,(tint&255)/255f,1);
                 }
             }
-            int filled=menu.contents[i].getAmount()*46/(Vessel.TOTAL/menu.contents.length);
+            int filled=(int)Math.min(46,menu.contents[i].getAmount()*46L/menu.capacities[i]);
             g.fill(cx-23,y+67,cx+23,y+71,0xff182126);
             g.fill(cx-23,y+67,cx-23+filled,y+71,0xff72dfef);
         }
@@ -78,11 +78,11 @@ final class TankScreen extends AbstractContainerScreen<TankMenu> {
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
         g.drawString(font,title.copy().append("  ·  mB"),8,9,0xffffffff);
-        var selected=Component.translatable("menu.tsutrains.tank",menu.selected.get()+1);
+        var selected=Component.translatable("menu.tsutrains.tank",menu.sectionLabel==null?menu.selected.get()+1:menu.sectionLabel);
         g.drawString(font,selected,245-font.width(selected),9,0xffffda96);
         for(int i=0;i<menu.contents.length;i++){
             int cx=center(i);
-            g.drawString(font,""+(i+1),cx-23,36,0xfff8d08b);
+            g.drawString(font,menu.sectionLabel==null?""+(i+1):menu.sectionLabel,cx-23,36,0xfff8d08b);
             g.drawCenteredString(font,Integer.toString(menu.contents[i].getAmount()),cx,55,0xffffffff);
         }
         for(int i=0;i<2;i++) {

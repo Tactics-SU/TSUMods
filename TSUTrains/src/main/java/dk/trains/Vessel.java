@@ -24,8 +24,9 @@ final class Vessel extends Block implements EntityBlock {
 
     static final class Tank extends FluidTankBlockEntity {
         Tank(BlockPos pos, BlockState state) { super(Trains.TANK.get(),pos,state); }
-
-        private int volume() { return TOTAL / getBlockState().getValue(COUNT); }
+        private int volume() {
+            return TrainConfig.fluid()/getBlockState().getValue(COUNT);
+        }
 
         // A client may receive a replacement at the same position in one tick
         // and reuse the block entity for a different number of vessels.
@@ -36,6 +37,9 @@ final class Vessel extends Block implements EntityBlock {
 
         @Override protected SmartFluidTank createInventory() {
             return new SmartFluidTank(volume(),this::onFluidStackChanged) {
+                @Override public int fill(FluidStack fluid,FluidAction action) {
+                    return getFluidAmount()>=getCapacity()?0:super.fill(fluid,action);
+                }
                 // Create recomputes capacity from multiblock dimensions on NBT load.
                 @Override public FluidTank setCapacity(int ignored) { return super.setCapacity(volume()); }
             };

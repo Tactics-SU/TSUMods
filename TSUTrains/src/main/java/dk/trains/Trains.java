@@ -107,7 +107,10 @@ public class Trains {
                 event.modify(AllBlockEntityTypes.PORTABLE_STORAGE_INTERFACE.get(), CARGO_PORT.get()));
         bus.addListener((BlockEntityTypeAddBlocksEvent event) ->
                 event.modify(AllBlockEntityTypes.PORTABLE_FLUID_INTERFACE.get(), FLUID_PORT.get()));
+        TrainConfig.register(container);
         Works.init(bus);
+        Sections.init();
+        CargoEngine.init();
         Livery.TYPES.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);
@@ -121,7 +124,7 @@ public class Trains {
         bus.addListener(this::setup);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() != net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) return;
-            for (Stock variant : Stock.values()) event.accept(variant.item.get());
+            for (Stock variant : Stock.values()) if(variant.available())event.accept(variant.item.get());
             event.accept(Works.ITEM.get());
         });
         NeoForge.EVENT_BUS.addListener(this::protectPart);
@@ -144,6 +147,18 @@ public class Trains {
 
     private void protectPart(BlockEvent.BreakEvent event) {
         var state = event.getState();
+        if(state.getBlock() instanceof Engine e && Sections.eligible(e.stock)){
+            var start=Engine.origin(state,event.getPos());
+            var back=state.getValue(Engine.BACK);
+            var layout=Sections.read(event.getLevel(),start,back,null);
+            if(layout==null||layout.mixed()){
+                if(layout==null||layout.loaded(event.getLevel(),start,back)){
+                    event.setCanceled(true);
+                    event.getPlayer().displayClientMessage(Component.translatable("message.tsutrains.empty_all"),true);
+                }
+                return;
+            }
+        }
         if (state.getBlock() instanceof Engine car && car.stock.battery()
                 && Battery.loaded(event.getLevel(),state,event.getPos(),car.stock)) {
             event.setCanceled(true);
@@ -181,8 +196,10 @@ public class Trains {
             com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(BIN.get(),Bin.TYPE.get());
             com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(HOLD.get(),Goods.TYPE.get());
             MovingInteractionBehaviour.REGISTRY.register(GAUGE.get(),new Cargo());
-            for(var stock:Stock.values()) if(stock.cargo())
+            for(var stock:Stock.values()) if(stock.cargo()){
                 MovingInteractionBehaviour.REGISTRY.register(stock.block.get(), new Cargo());
+                MovingInteractionBehaviour.REGISTRY.register(stock.straight.get(), new Cargo());
+            }
             com.simibubi.create.api.contraption.storage.item.MountedItemStorageType.REGISTRY.register(CELL.get(),Battery.TYPE.get());
             MovementBehaviour.REGISTRY.register(FLUID_PORT.get(), new PortableStorageInterfaceMovement());
             MovementBehaviour.REGISTRY.register(CARGO_PORT.get(), new PortableStorageInterfaceMovement());
@@ -206,11 +223,22 @@ public class Trains {
 
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack,TooltipContext context,
                 java.util.List<Component> lines,net.minecraft.world.item.TooltipFlag flag) {
+            if(stock.cargo())lines.add(Component.translatable(CargoEngine.straight(stack)?"tsutrains.ends.flat.hint":"tsutrains.ends.slope.hint")
+                .withStyle(net.minecraft.ChatFormatting.GOLD));
+            if(!Sections.usable(stack))lines.add(Component.translatable("tsutrains.requires_fe").withStyle(net.minecraft.ChatFormatting.RED));
+            var layout=Sections.of(stack);
+            if(layout!=null)for(int i=0;i<4;i+=layout.joined(i/2)?2:1)
+                lines.add(Component.literal((i+1)+(layout.joined(i/2)?"–"+(i+2):"")+" · ")
+                    .append(Component.translatable("tsutrains.module."+layout.kind(i))));
             if(!stack.has(Livery.TYPE.get()))return;
             var paint=Livery.of(stack);
             for(int i=0;i<Livery.channels(stock);i++)lines.add(Component.translatable("tsutrains.zone."+i)
                 .append(" · ").append(Component.translatable("color.minecraft."+paint.color(i).getName()))
                 .withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+
+        @Override public Component getName(net.minecraft.world.item.ItemStack stack){
+            return Sections.of(stack)==null?super.getName(stack):Component.translatable("tsutrains.type.7");
         }
 
         private boolean compatible(BlockState state) {
@@ -229,6 +257,7 @@ public class Trains {
 
         @Override
         public InteractionResult useOn(UseOnContext ctx) {
+            if(!Sections.usable(ctx.getItemInHand()))return fail(ctx,"requires_fe");
             Level level = ctx.getLevel();
             var player = ctx.getPlayer();
             BlockPos first = ctx.getClickedPos();
@@ -253,6 +282,8 @@ public class Trains {
             int front = Layout.FRONTS.get(span);
             BlockPos origin = first.relative(back, -front).relative(back.getClockWise(), -Layout.CENTER);
             var paint=Livery.of(ctx.getItemInHand());
+            var layout=Sections.of(ctx.getItemInHand());
+            boolean straight=CargoEngine.straight(ctx.getItemInHand());
             var plan = new java.util.LinkedHashMap<BlockPos, BlockState>();
             for (int i = 0; i < Layout.LENGTH; i++) {
                 for (int j = 0; j < Layout.WIDTH; j++) {
@@ -260,7 +291,7 @@ public class Trains {
                     boolean pivot = j == Layout.CENTER && (i == front || i == front + span);
                     if (level.getBlockState(pos).getBlock() instanceof AbstractBogeyBlock && !pivot)
                         return fail(ctx, "bogeys");
-                    stock.block.get().column(plan, pos, back, i, j, paint);
+                    (layout==null?stock:layout.at(i/Sections.STEP)).block.get().column(plan, pos, back, i, j, paint, straight);
                     if (pivot) plan.remove(pos);
                     if (player.isShiftKeyDown() && stock.lowRoofSeries() && stock.powered()
                             && i == stock.profile.driver() && j == Layout.CENTER)

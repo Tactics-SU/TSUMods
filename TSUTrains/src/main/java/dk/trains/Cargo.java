@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class Cargo extends MovingInteractionBehaviour {
     static boolean component(BlockState state) {
-        return state.is(Trains.CELL.get()) || state.getBlock() instanceof com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceBlock
+        return state.is(Trains.CELL.get()) || Stock.BATTERY.available() && state.is(Battery.port())
                 || state.is(Trains.HOLD.get()) || state.is(Trains.BIN.get()) || state.is(Trains.CARGO_PORT.get()) || state.is(Trains.VESSEL.get())
                 || state.is(Trains.FLUID_PORT.get()) || state.is(Trains.GAUGE.get());
     }
@@ -43,7 +43,7 @@ final class Cargo extends MovingInteractionBehaviour {
         int count=vessels(((Engine)state.getBlock()).stock);
         for (int row=2; row<Layout.LENGTH; row+=Layout.LENGTH/count)
             if (!(level.getBlockEntity(axis.relative(back,row).above()) instanceof Vessel.Tank tank)
-                    || tank.getTankInventory().getCapacity()!=Vessel.TOTAL/count
+                    || tank.getBlockState().getValue(Vessel.COUNT)!=count
                     || tank.getTankInventory().getFluidAmount()>0) return true;
         return false;
     }
@@ -69,6 +69,7 @@ final class Cargo extends MovingInteractionBehaviour {
         int layer = y + Layout.SPEC.bodyOffset();
         boolean roof = Layout.allowsConnector(stock, Layout.Face.ROOF, row, col, layer);
         if (roof || y == 2 && Layout.allowsConnector(stock, face, row, col, layer)) {
+            if(!stock.available())return null;
             var out = roof ? Direction.UP : col == 0 ? back.getCounterClockWise() : back.getClockWise();
             return (stock.battery() ? Battery.port() : (liquid ? Trains.FLUID_PORT : Trains.CARGO_PORT).get()).defaultBlockState()
                     .setValue(DirectionalBlock.FACING, out);

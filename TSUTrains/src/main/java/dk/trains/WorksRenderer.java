@@ -17,14 +17,14 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
     private static PartialModel part(String path){
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath("tsutrains","block/"+path));
     }
-    private static final PartialModel BOGEY=part("mini_bogey"), LEFT=part("series_lower_left"),
+    private static final PartialModel SOCKET=part("workbench_socket"), BOGEY=part("mini_bogey"), LEFT=part("series_lower_left"),
             RIGHT=part("series_lower_right"), UPPER=part("series_upper");
     static void init(){} // Load partials before models are baked.
     private final IdentityHashMap<BakedModel,PaintModels> doors=new IdentityHashMap<>();
     private final RandomSource random=RandomSource.create(0);
     private void draw(PartialModel part,Livery paint,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         BakedModel model=part.get();
-        if(part!=BOGEY)model=doors.computeIfAbsent(model,m->new PaintModels(m,false,false,false));
+        if(part!=BOGEY&&part!=SOCKET)model=doors.computeIfAbsent(model,m->new PaintModels(m,false,false,false));
         var vertices=buffers.getBuffer(RenderType.cutout());
         for(var quad:model.getQuads(null,null,random)){
             int zone=quad.getTintIndex();
@@ -38,6 +38,16 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
     }
     @Override public void render(Works.Display display,float partial,PoseStack pose,MultiBufferSource buffers,
                                   int light,int overlay){
+        if(display.connections!=0)for(var side:net.minecraft.core.Direction.values()){
+            if(!display.connected(side))continue;
+            pose.pushPose();
+            pose.translate(.5,.5,.5);
+            if(side==net.minecraft.core.Direction.DOWN)pose.mulPose(Axis.XP.rotationDegrees(90));
+            else pose.mulPose(Axis.YP.rotationDegrees(-side.toYRot()));
+            pose.translate(-.5,-.5,-.5);
+            draw(SOCKET,Livery.FACTORY,pose,buffers,light,overlay);
+            pose.popPose();
+        }
         if(display.sample.isEmpty())return;
         var mc=Minecraft.getInstance();
         pose.pushPose();

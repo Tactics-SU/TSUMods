@@ -37,7 +37,10 @@ final class PaintModels extends BakedModelWrapper<BakedModel> {
             for(var stock:Stock.values())e.register((s,i)->i>=0&&i<5?rgb(i,Livery.of(s).color(i)):-1,stock.item.get());
         });
         bus.addListener((RegisterColorHandlersEvent.Block e)->{
-            for(var stock:Stock.values())e.register(PaintModels::tint,stock.block.get());
+            for(var stock:Stock.values()){
+                e.register(PaintModels::tint,stock.block.get());
+                if(stock.cargo())e.register(PaintModels::tint,stock.straight.get());
+            }
             e.register(PaintModels::tint,Trains.DOOR.get(),Trains.PASSENGER_SEAT.get(),Trains.DRIVER.get(),
                 Trains.CARGO_PORT.get(),Trains.FLUID_PORT.get());
         });
@@ -45,6 +48,7 @@ final class PaintModels extends BakedModelWrapper<BakedModel> {
             Map<String,Stock> stocks=new HashMap<>();
             for(var s:Stock.values()){
                 stocks.put(s.id,s);
+                if(s.cargo())stocks.put(s.id+"_straight",s);
                 stocks.put(s.block.get().builtInRegistryHolder().key().location().getPath(),s);
             }
             e.getModels().replaceAll((id,m)->{
@@ -82,7 +86,49 @@ final class PaintModels extends BakedModelWrapper<BakedModel> {
     @Override public BakedModel applyTransform(ItemDisplayContext c,PoseStack pose,boolean left){
         originalModel.applyTransform(c,pose,left);return this;
     }
-    @Override public List<BakedModel> getRenderPasses(ItemStack s,boolean fancy){return List.of(this);}
+    // Reuse the same row meshes as the placed wagon, in the icon exporter's coordinates.
+    // Cache by stock and quarter, never by the full combination or paint.
+    private final Map<Integer,BakedModel> modules=new HashMap<>();
+    @Override public List<BakedModel> getRenderPasses(ItemStack s,boolean fancy){
+        var layout=Sections.of(s);
+        boolean straight=CargoEngine.straight(s);
+        if(layout==null&&!straight)return List.of(this);
+        var parts=new ArrayList<BakedModel>(4);
+        for(int i=0;i<4;i++){
+            int slot=i;
+            var stock=layout==null?Works.stock(s):layout.at(i);
+            parts.add(modules.computeIfAbsent(stock.ordinal()*8+i+(straight?4:0),k->module(stock,slot,straight)));
+        }
+        return parts;
+    }
+    private BakedModel module(Stock stock,int slot,boolean straight){
+        var quads=new ArrayList<BakedQuad>();
+        var random=RandomSource.create(0);
+        for(int row=slot*Sections.STEP;row<(slot+1)*Sections.STEP;row++){
+            var state=(straight?stock.straight.get().defaultBlockState().setValue(CargoEngine.ROW,row)
+                    :stock.block.get().defaultBlockState().setValue(Engine.PART,Engine.section(row,0)))
+                    .setValue(Engine.BACK,Direction.SOUTH);
+            var model=Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+            for(var q:model.getQuads(state,null,random,ModelData.EMPTY,null)){
+                int[] v=q.getVertices().clone();
+                for(int n=0;n<v.length;n+=v.length/4){
+                    v[n]=mini(Float.intBitsToFloat(v[n])+Layout.CENTER-Layout.SPEC.renderColumn()-.5f);
+                    v[n+1]=mini(Float.intBitsToFloat(v[n+1])-2);
+                    v[n+2]=mini(Float.intBitsToFloat(v[n+2])+row-Layout.LENGTH/2f);
+                }
+                quads.add(new BakedQuad(v,q.getTintIndex(),q.getDirection(),q.getSprite(),q.isShade(),q.hasAmbientOcclusion()));
+            }
+        }
+        return new BakedModelWrapper<BakedModel>(originalModel){
+            @Override public List<BakedQuad> getQuads(BlockState s,Direction face,RandomSource random){
+                return face==null?quads:List.of();
+            }
+            @Override public List<BakedQuad> getQuads(BlockState s,Direction face,RandomSource random,ModelData data,RenderType type){
+                return getQuads(s,face,random);
+            }
+        };
+    }
+    private static int mini(float value){return Float.floatToRawIntBits(.5f+.052f*value);}
     @Override public List<BakedQuad> getQuads(BlockState s,Direction face,RandomSource random){
         return wrap(originalModel.getQuads(s,face,random));
     }

@@ -48,10 +48,10 @@ record Livery(DyeColor body, DyeColor stripe, DyeColor background, DyeColor roof
         int target=row-row%5+channel;
         var pos=start.relative(back,target).relative(back.getClockWise(),Layout.SPEC.renderColumn());
         var anchor=world.getBlockState(pos);
-        if(!anchor.is(engine)||anchor.getValue(Engine.BACK)!=back||Engine.cell(anchor)!=Engine.section(target,0))
+        if(!(anchor.getBlock() instanceof Engine panel)||panel.stock!=engine.stock||anchor.getValue(Engine.BACK)!=back||Engine.cell(anchor)!=Engine.section(target,0))
             return FACTORY.color(channel);
-        int part=anchor.getValue(Engine.PART);
-        int index=part<Engine.PAINT_BASE?0:1+(part-Engine.PAINT_BASE)/Layout.LENGTH;
+        int part=anchor.getOptionalValue(Engine.PART).orElse(0);
+        int index=CargoEngine.straight(anchor)?anchor.getValue(CargoEngine.COLOR):part<Engine.PAINT_BASE?0:1+(part-Engine.PAINT_BASE)/Layout.LENGTH;
         return DyeColor.byName(Layout.SPEC.paintOrder().get(index),DyeColor.CYAN);
     }
     static Livery recover(BlockGetter world,BlockPos start,Direction back,Engine engine){

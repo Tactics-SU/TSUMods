@@ -32,7 +32,7 @@ import java.util.function.Predicate;
 final class TankMenu extends AbstractContainerMenu {
     static final java.util.function.Supplier<MenuType<TankMenu>> TYPE=BinMenu.MENUS.register("tank",
             ()->IMenuTypeExtension.create((id,inv,buf)->new TankMenu(id,inv,new IFluidHandler[buf.readVarInt()],
-                    buf.readVarInt(),p->true)));
+                    buf.readVarInt(),buf.readVarInt(),p->true,buf.readVarIntArray(4))));
 
     record Update(int menu,int index,FluidStack fluid) implements CustomPacketPayload {
         static final Type<Update> ID=new Type<>(ResourceLocation.fromNamespaceAndPath("tsutrains","tank_contents"));
@@ -42,7 +42,7 @@ final class TankMenu extends AbstractContainerMenu {
         @Override public Type<Update> type(){return ID;}
     }
     static void init(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent e)->e.registrar("1").playToClient(Update.ID,Update.CODEC,(msg,ctx)->{
+        bus.addListener((RegisterPayloadHandlersEvent e)->e.registrar("2").playToClient(Update.ID,Update.CODEC,(msg,ctx)->{
             if(ctx.player().containerMenu instanceof TankMenu menu && menu.containerId==msg.menu()
                     && msg.index()>=0 && msg.index()<menu.contents.length)
                 menu.contents[msg.index()]=msg.fluid();
@@ -53,13 +53,15 @@ final class TankMenu extends AbstractContainerMenu {
         var level=player.level();
         if(level.isClientSide) return true;
         if(!(player instanceof ServerPlayer server) || player.isSpectator()) return false;
-        int n=Cargo.vessels(stock);
-        int focus=(Engine.cell(body)%Layout.AREA/Layout.WIDTH)/(Layout.LENGTH/n);
+        int divisions=Cargo.vessels(stock);
+        int index=(Engine.cell(body)%Layout.AREA/Layout.WIDTH)/(Layout.LENGTH/divisions);
+        boolean single=Sections.single(player.level(),body,pos,entity);
+        int n=single?1:divisions, offset=single?index:0;
         var handlers=new IFluidHandler[n];
         var back=body.getValue(Engine.BACK);
         var axis=Engine.origin(body,pos).relative(back.getClockWise(),Layout.CENTER).above(1);
         for(int i=0;i<n;i++) {
-            var location=axis.relative(back,Cargo.tankRow(stock,i*Layout.LENGTH/n));
+            var location=axis.relative(back,Cargo.tankRow(stock,(offset+i)*Layout.LENGTH/divisions));
             if(entity==null) {
                 if(!(level.getBlockEntity(location) instanceof Vessel.Tank tank)) return false;
                 handlers[i]=tank.getTankInventory();
@@ -72,19 +74,20 @@ final class TankMenu extends AbstractContainerMenu {
         Predicate<Player> valid=p->{
             if(p.level()!=level || p.isSpectator()) return false;
             if(entity!=null) return entity.isAlive() && entity.level()==level
-                    && p.distanceToSqr(entity.toGlobalVector(Vec3.atCenterOf(pos),1))<64;
-            if(p.distanceToSqr(Vec3.atCenterOf(pos))>=64) return false;
+                    && p.distanceToSqr(entity.toGlobalVector(Vec3.atCenterOf(pos),1))<TrainConfig.reachSquared();
+            if(p.distanceToSqr(Vec3.atCenterOf(pos))>=TrainConfig.reachSquared()) return false;
             for(int i=0;i<n;i++) {
-                var location=axis.relative(back,Cargo.tankRow(stock,i*Layout.LENGTH/n));
+                var location=axis.relative(back,Cargo.tankRow(stock,(offset+i)*Layout.LENGTH/divisions));
                 if(!(level.getBlockEntity(location) instanceof Vessel.Tank tank) || tank.getTankInventory()!=handlers[i])
                     return false;
             }
             return true;
         };
-        server.openMenu(new SimpleMenuProvider((id,inv,p)->new TankMenu(id,inv,handlers,focus,valid),
+        server.openMenu(new SimpleMenuProvider((id,inv,p)->new TankMenu(id,inv,handlers,index,divisions,valid),
                 Component.translatable("block.tsutrains.tanker")),buf->{
             buf.writeVarInt(n);
-            buf.writeVarInt(focus);
+            buf.writeVarInt(index);buf.writeVarInt(divisions);
+            buf.writeVarIntArray(java.util.Arrays.stream(handlers).mapToInt(h->h.getTankCapacity(0)).toArray());
         });
         return true;
     }
@@ -96,8 +99,22 @@ final class TankMenu extends AbstractContainerMenu {
     private final Predicate<Player> valid;
     private final SimpleContainer vessels=new SimpleContainer(2);
 
-    TankMenu(int id,Inventory inv,IFluidHandler[] handlers,int focus,Predicate<Player> valid) {
+    final String sectionLabel;
+    final int divisions;
+    TankMenu(int id,Inventory inv,IFluidHandler[] handlers,int focus,Predicate<Player> valid){
+        this(id,inv,handlers,focus,handlers.length,valid);
+    }
+    TankMenu(int id,Inventory inv,IFluidHandler[] handlers,int focus,int divisions,Predicate<Player> valid){
+        this(id,inv,handlers,focus,divisions,valid,
+                java.util.Arrays.stream(handlers).mapToInt(h->h==null?TrainConfig.fluid()/divisions:h.getTankCapacity(0)).toArray());
+    }
+    final int[] capacities;
+    private TankMenu(int id,Inventory inv,IFluidHandler[] handlers,int focus,int divisions,Predicate<Player> valid,int[] capacities){
         super(TYPE.get(),id);
+        this.capacities=capacities;
+        this.divisions=divisions;
+        sectionLabel=handlers.length<divisions?Sections.label(focus,divisions):null;
+        if(sectionLabel!=null)focus=0;
         this.player=inv.player;
         this.handlers=handlers;
         this.valid=valid;

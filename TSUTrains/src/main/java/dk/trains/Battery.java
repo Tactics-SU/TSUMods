@@ -51,14 +51,16 @@ public final class Battery extends Block implements EntityBlock {
     static boolean loaded(BlockGetter level,BlockState body,BlockPos pos,Stock stock) {
         for(int i=0;i<stock.cells();i++)
             if(!(level.getBlockEntity(position(body,pos,stock,i)) instanceof Store store)
-                    || store.capacity()!=TOTAL/stock.cells() || store.energy!=0) return true;
+                    || store.getBlockState().getValue(COUNT)!=stock.cells() || store.energy!=0) return true;
         return false;
     }
 
     static boolean inspect(Player player,BlockState state,BlockPos pos,AbstractContraptionEntity entity,Stock stock) {
         if(player.level().isClientSide) return true;
         var text=Component.translatable("message.tsutrains.charge").append("  ");
-        for(int i=0;i<stock.cells();i++) {
+        boolean single=Sections.single(player.level(),state,pos,entity);
+        int first=single?(Engine.cell(state)%Layout.AREA/Layout.WIDTH)/(Layout.LENGTH/stock.cells()):0;
+        for(int i=first;i<(single?first+1:stock.cells());i++) {
             var p=position(state,pos,stock,i);
             int value;
             if(entity==null) {
@@ -68,8 +70,8 @@ public final class Battery extends Block implements EntityBlock {
                 if(!(entity.getContraption().getStorage().getAllItemStorages().get(p) instanceof Load load)) return false;
                 value=load.energy;
             }
-            if(i>0) text.append("  |  ");
-            text.append((i+1)+" · "+value+" FE");
+            if(i>first) text.append("  |  ");
+            text.append((single?Sections.label(i,stock.cells()):Integer.toString(i+1))+" · "+value+" FE");
         }
         player.displayClientMessage(text,true);
         return true;
@@ -92,8 +94,10 @@ public final class Battery extends Block implements EntityBlock {
         if(!Cargo.rows().contains(row)) return null;
         var target=position(panel.state(),ref,e.stock,row/(Layout.LENGTH/e.stock.cells()));
         var manager=train.getStorage();
-        if(!(manager.getAllItemStorages().get(target) instanceof Load load)
-                || load.limit!=TOTAL/e.stock.cells()) return null;
+        var cell=train.getBlocks().get(target);
+        if(cell==null||!cell.state().is(Trains.CELL.get())||cell.state().getValue(COUNT)!=e.stock.cells()
+                || !(manager.getAllItemStorages().get(target) instanceof Load load))return null;
+        load.limit=TrainConfig.energy()/e.stock.cells();
         load.manager=manager;
         // An external cable can retain the station capability across departure. Never let
         // a stale handler feed the previous car once this movement context has disconnected.
@@ -114,8 +118,9 @@ public final class Battery extends Block implements EntityBlock {
 
     static final class Store extends BlockEntity {
         int energy;
-        Store(BlockPos pos,BlockState state) { super(Trains.BATTERY.get(),pos,state); }
-        int capacity() { return TOTAL/getBlockState().getValue(COUNT); }
+        final int installed;
+        Store(BlockPos pos,BlockState state) { super(Trains.BATTERY.get(),pos,state); installed=TrainConfig.energy()/state.getValue(COUNT); }
+        int capacity() { return installed; }
         void set(int value) {
             energy=Math.clamp(value,0,capacity());
             setChanged();
@@ -132,7 +137,7 @@ public final class Battery extends Block implements EntityBlock {
         }
         @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup) {
             super.loadAdditional(tag,lookup);
-            energy=Math.clamp(tag.getInt("Energy"),0,capacity());
+            energy=Math.clamp(tag.getInt("Energy"),0,TrainConfig.MAX_ENERGY);
         }
     }
 
@@ -148,25 +153,25 @@ public final class Battery extends Block implements EntityBlock {
     static final class Load extends MountedItemStorage implements IEnergyStorage,
             com.simibubi.create.api.contraption.storage.SyncedMountedStorage {
         static final MapCodec<Load> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
-                Codec.intRange(1,TOTAL).fieldOf("capacity").forGetter(l->l.limit),
-                Codec.intRange(0,TOTAL).fieldOf("energy").forGetter(l->l.energy)
+                Codec.intRange(1,TrainConfig.MAX_ENERGY).fieldOf("capacity").forGetter(l->l.limit),
+                Codec.intRange(0,TrainConfig.MAX_ENERGY).fieldOf("energy").forGetter(l->l.energy)
         ).apply(i,Load::new));
-        private final int limit;
+        int limit;
         private int energy;
         private boolean dirty;
         private MountedStorageManager manager;
         Load(int capacity,int value) {
             super(TYPE.get());
             limit=capacity;
-            energy=Math.clamp(value,0,limit);
+            energy=Math.clamp(value,0,TrainConfig.MAX_ENERGY);
         }
         @Override public boolean isDirty(){ return dirty; }
         @Override public void markClean(){ dirty=false; }
         @Override public void afterSync(Contraption train,BlockPos pos) {
-            if(train.getBlockEntityClientSide(pos) instanceof Store store) store.energy=energy;
+            if(train.getBlockEntityClientSide(pos) instanceof Store store){store.energy=energy;}
         }
         @Override public void unmount(Level level,BlockState state,BlockPos pos,BlockEntity be) {
-            if(be instanceof Store store) store.set(energy);
+            if(be instanceof Store store){store.energy=energy;store.setChanged();}
         }
         private void change(int delta) {
             energy+=delta;
@@ -174,12 +179,12 @@ public final class Battery extends Block implements EntityBlock {
             if(manager instanceof TrainCargoManager train) ((CargoChange)train).tsu$changeDetected();
         }
         @Override public int receiveEnergy(int requested,boolean simulate) {
-            int amount=Math.clamp(requested,0,limit-energy);
+            int amount=Math.clamp(TrainConfig.transfer(requested),0,Math.max(0,limit-energy));
             if(!simulate && amount>0) change(amount);
             return amount;
         }
         @Override public int extractEnergy(int requested,boolean simulate) {
-            int amount=Math.clamp(requested,0,energy);
+            int amount=Math.clamp(TrainConfig.transfer(requested),0,energy);
             if(!simulate && amount>0) change(-amount);
             return amount;
         }

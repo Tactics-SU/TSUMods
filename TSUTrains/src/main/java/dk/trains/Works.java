@@ -42,11 +42,12 @@ final class Works extends Block implements EntityBlock {
         ()->IMenuTypeExtension.create((id,inv,buf)->new Menu(id,inv,ContainerLevelAccess.NULL)));
     static final DeferredRegister<RecipeSerializer<?>> RECIPES=DeferredRegister.create(Registries.RECIPE_SERIALIZER,"tsutrains");
     static void init(IEventBus bus){
+        if(Menu.hasMe())WorksSupply.init(bus);
         Assembly.TYPES.register(bus);
         RECIPES.register(bus);
     }
     static final Supplier<BlockEntityType<Display>> DISPLAY=Trains.ENTITIES.register("workbench",
-            ()->BlockEntityType.Builder.of(Display::new,BLOCK.get()).build(null));
+            ()->BlockEntityType.Builder.of(Display::create,BLOCK.get()).build(null));
 
     Works(Properties props){
         super(props);
@@ -76,8 +77,11 @@ final class Works extends Block implements EntityBlock {
     }
     @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,ItemStack stack){
         if(level.isClientSide)return;
-        for(int offset=-1;offset<=1;offset+=2)
-            level.setBlock(at(pos,state,offset),state.setValue(PART,CENTER+offset),UPDATE_ALL);
+        for(int offset=-1;offset<=1;offset++){
+            var cell=at(pos,state,offset);
+            if(offset!=0)level.setBlock(cell,state.setValue(PART,CENTER+offset),UPDATE_ALL);
+            if(placer instanceof Player p&&level.getBlockEntity(cell) instanceof Display display)display.owner(p);
+        }
     }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
         super.onRemove(state,level,pos,replacement,moving);
@@ -98,18 +102,29 @@ final class Works extends Block implements EntityBlock {
                 .setValue(PART,2-state.getValue(PART));
     }
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){return SHAPE;}
-    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(PART)==CENTER?new Display(pos,state):null;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(PART)==CENTER||Menu.hasMe()?Display.create(pos,state):null;}
 
-    static final class Display extends BlockEntity {
+    static class Display extends BlockEntity {
+        static Display create(BlockPos pos,BlockState state){
+            return Menu.hasMe()?WorksSupply.create(pos,state):new Display(pos,state);
+        }
+        void owner(Player player){}
+        int connections;
+        boolean connected(Direction side){return (connections&(1<<side.ordinal()))!=0;}
+        @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
+            var tag=saveWithoutMetadata(lookup);
+            tag.putInt("Connections",connections);
+            return tag;
+        }
         ItemStack sample=ItemStack.EMPTY;
         Display(BlockPos pos,BlockState state){super(DISPLAY.get(),pos,state);}
         void show(ItemStack output){
             // Only keep the visual configuration. Never retain cargo or a usable inventory slot.
-            sample=Livery.of(output).apply(stock(output).item.get().getDefaultInstance());
+            var layout=Sections.of(output);
+            sample=CargoEngine.shape(Livery.of(output).apply(layout==null?stock(output).item.get().getDefaultInstance():layout.item()),CargoEngine.straight(output));
             setChanged();
             if(level!=null)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
-        @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){return saveWithoutMetadata(lookup);}
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
         @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
             super.saveAdditional(tag,lookup);
@@ -117,6 +132,7 @@ final class Works extends Block implements EntityBlock {
         }
         @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
             super.loadAdditional(tag,lookup);
+            connections=tag.getInt("Connections");
             var item=ItemStack.parseOptional(lookup,tag.getCompound("Display"));
             sample=stock(item)==null?ItemStack.EMPTY:item;
         }
@@ -130,25 +146,57 @@ final class Works extends Block implements EntityBlock {
 
     static Stock stock(ItemStack stack){return stack.getItem() instanceof Trains.Body b?b.stock:null;}
     static final class Menu extends AbstractContainerMenu {
-        static final int BUILD=100, RESET=101, PRESET=102;
+        static final int MIX=108, CHANGE=109, JOIN=113, SLOPE=117, FLAT=118;
+        static final int BUILD=100, RESET=101, PRESET=102, ME=107;
+        enum Status { NONE, UNAVAILABLE, TERMINAL, POWER, OFFLINE, FULL, PARTIAL, EMPTY, DONE, ENOUGH, SAME }
+        static boolean hasMe(){
+            var mods=net.neoforged.fml.ModList.get();
+            return mods.isLoaded("ae2");
+        }
+        Status status(){return Status.values()[config.get(8)];}
         static final int[][] PALETTES={{14,4,0,7,14},{11,3,0,8,11},{13,4,12,7,13},{15,14,8,7,15},{0,9,11,8,9}};
         final SimpleContainer input=new SimpleContainer(1);
         final Inventory inventory;
         final ContainerLevelAccess access;
-        private final SimpleContainerData config=new SimpleContainerData(6);
+        // Up to four nine-ingredient recipes plus four paint channels.
+        private static final int MAX_PARTS=40;
+        private final SimpleContainerData config=new SimpleContainerData(10+MAX_PARTS);
+        interface Supply {
+            boolean consume();
+            Status request(Assembly.Bill bill);
+        }
+        record Purchase(Assembly.Bill bill,Supply supply){}
+        private long nextCheck;
+        boolean wired(){return config.get(9)!=0;}
+        int wiredCount(int i){return config.get(10+i);}
+        @Override public void broadcastChanges(){
+            var level=inventory.player.level();
+            if(!level.isClientSide&&hasMe()&&level.getGameTime()>=nextCheck){
+                cost();
+                nextCheck=level.getGameTime()+TrainConfig.refresh();
+            }
+            super.broadcastChanges();
+        }
         Menu(int id,Inventory inv,ContainerLevelAccess access){
             super(TYPE.get(),id);
             this.inventory=inv;this.access=access;
             addSlot(new Slot(input,0,9,119){
-                @Override public boolean mayPlace(ItemStack stack){return stock(stack)!=null;}
+                @Override public boolean mayPlace(ItemStack stack){return Sections.usable(stack);}
             });
             for(int r=0;r<3;r++)for(int i=0;i<9;i++)addSlot(new Slot(inv,9+r*9+i,9+i*18,148+r*18));
             for(int i=0;i<9;i++)addSlot(new Slot(inv,i,9+i*18,206));
             addDataSlots(config);
             select(Stock.FRONT_DIESEL,Livery.FACTORY);
             input.addListener(c->{
+                nextCheck=0;
+                config.set(8,0);
                 var s=c.getItem(0);
-                if(stock(s)!=null)select(stock(s),Livery.of(s));
+                if(Sections.usable(s)){
+                    select(stock(s),Livery.of(s));
+                    config.set(7,CargoEngine.straight(s)?1:0);
+                    var layout=Sections.of(s);
+                    config.set(6,layout==null?0:layout.code()+1);
+                }
             });
         }
         @Override public boolean stillValid(Player player){return !player.isSpectator()&&stillValid(access,player,BLOCK.get());}
@@ -175,42 +223,132 @@ final class Works extends Block implements EntityBlock {
             config.set(0,stock.ordinal());
             for(int i=0;i<5;i++)config.set(i+1,paint.color(i).getId());
         }
+        Sections layout(){return config.get(6)==0?null:new Sections(config.get(6)-1);}
+        boolean straight(){return selected().cargo()&&config.get(7)==1;}
+        boolean configurable(){return input.isEmpty()||stock(input.getItem(0)).cargo();}
+        private ItemStack targetBody(){
+            var layout=layout();
+            return CargoEngine.shape(layout==null?selected().item.get().getDefaultInstance():layout.item(),straight());
+        }
         ItemStack result(){
             var in=input.getItem(0);
-            return paint().apply(in.isEmpty()?selected().item.get().getDefaultInstance():in.copyWithCount(1));
+            var target=targetBody();
+            if(in.isEmpty())return paint().apply(target);
+            var out=in.transmuteCopy(target.getItem(),1);
+            out.remove(Sections.TYPE.get());
+            var layout=Sections.of(target);
+            if(layout!=null)out.set(Sections.TYPE.get(),layout.code());
+            return CargoEngine.shape(paint().apply(out),straight());
         }
-        Assembly.Bill cost(){
+        private Assembly recipe(Stock type,boolean flat){
+            if(!type.available())return null;
+            var id=ResourceLocation.fromNamespaceAndPath("tsutrains",(flat?"straight/":"")+type.id);
+            var holder=inventory.player.level().getRecipeManager().byKey(id);
+            if(holder.isEmpty()||!(holder.get().value() instanceof Assembly r)
+                    ||CargoEngine.straight(r.result())!=flat||stock(r.result())!=type||r.areas().size()!=Livery.channels(type))return null;
+            return r;
+        }
+        // Sum quarter shares before rounding so common chassis parts are paid for once.
+        private Assembly combined(Stock type,Sections layout,boolean flat){
+            if(layout==null)return recipe(type,flat);
+            if(!layout.mixed())return recipe(layout.at(0),flat);
+            var counts=new LinkedHashMap<Ingredient,Integer>();
+            long[] area=new long[4];
+            for(int i=0;i<4;i++){
+                var r=recipe(layout.at(i),flat);
+                if(r==null)return null;
+                for(var part:r.parts())counts.merge(part.ingredient(),part.count(),Integer::sum);
+                for(int j=0;j<r.areas().size();j++)area[j]+=r.areas().get(j);
+            }
+            var parts=new ArrayList<SizedIngredient>();
+            counts.forEach((ingredient,count)->parts.add(new SizedIngredient(ingredient,Math.ceilDiv(count,4))));
+            return new Assembly(parts,Arrays.stream(area).mapToObj(v->(int)Math.ceilDiv(v,4)).toList(),layout.item());
+        }
+        Assembly.Bill cost(){return purchase().bill();}
+        private Purchase purchase(){
             var in=input.getItem(0);
             var player=inventory.player;
             var parts=new ArrayList<SizedIngredient>();
-            var id=ResourceLocation.fromNamespaceAndPath("tsutrains",selected().id);
-            var holder=player.level().getRecipeManager().byKey(id);
-            if(holder.isEmpty()||!(holder.get().value() instanceof Assembly recipe)
-                    ||stock(recipe.result())!=selected()||recipe.areas().size()!=Livery.channels(selected()))
-                return new Assembly.Bill(List.of(),new int[36],new int[0],false);
-            if(in.isEmpty())parts.addAll(recipe.parts());
-            var target=paint();
-            var dyes=recipe.dyes(in.isEmpty()?null:Livery.of(in),target);
-            boolean valid=in.isEmpty()||stock(in)==selected()&&in.getCount()==1&&!dyes.isEmpty();
+            var recipe=combined(selected(),layout(),straight());
+            var old=in.isEmpty()?null:combined(stock(in),Sections.of(in),CargoEngine.straight(in));
+            if(recipe==null||!in.isEmpty()&&(old==null||in.getCount()!=1||
+                    stock(in)!=selected()&&!(stock(in).cargo()&&selected().cargo())))
+                return new Purchase(new Assembly.Bill(List.of(),new int[36],new int[0],false),null);
+            if(old==null)parts.addAll(recipe.parts());
+            else{
+                // Credit identical ingredients once. No refunds or cross-material credit.
+                var credit=new HashMap<Ingredient,Integer>();
+                for(var part:old.parts())credit.merge(part.ingredient(),part.count(),Integer::sum);
+                for(var part:recipe.parts()){
+                    int have=credit.getOrDefault(part.ingredient(),0);
+                    if(have<part.count())parts.add(new SizedIngredient(part.ingredient(),part.count()-have));
+                    credit.put(part.ingredient(),Math.max(0,have-part.count()));
+                }
+            }
+            var dyes=recipe.dyes(in.isEmpty()?null:Livery.of(in),paint());
+            var target=targetBody();
+            boolean valid=in.isEmpty()||!dyes.isEmpty()||stock(in)!=stock(target)
+                    ||!Objects.equals(Sections.of(in),Sections.of(target))||CargoEngine.straight(in)!=straight();
             parts.addAll(dyes);
+            int[] supplied=new int[parts.size()];
+            Supply supply=null;
+            if(player.level().isClientSide){
+                for(int i=0;i<supplied.length;i++)supplied[i]=wiredCount(i);
+            }else if(hasMe()&&player instanceof net.minecraft.server.level.ServerPlayer server){
+                supply=access.evaluate((level,pos)->Optional.ofNullable(WorksSupply.plan(server,level.getBlockEntity(pos),parts,supplied))).orElse(Optional.empty()).orElse(null);
+                config.set(9,supply!=null?1:0);
+                for(int i=0;i<MAX_PARTS;i++)config.set(10+i,i<supplied.length?supplied[i]:0);
+            }
             var bill=Assembly.count(parts,new RecipeInput(){
                 public int size(){return 36;}
                 public ItemStack getItem(int i){return inventory.getItem(i);}
-            });
-            return new Assembly.Bill(parts,bill.spent(),bill.have(),
-                    valid&&getCarried().isEmpty()&&(player.isCreative()||bill.ready()));
+            },supplied);
+            return new Purchase(new Assembly.Bill(parts,bill.spent(),bill.have(),
+                    valid&&getCarried().isEmpty()&&(player.isCreative()||bill.ready())),supply);
         }
         @Override public boolean clickMenuButton(Player p,int id){
             if(p!=inventory.player||!stillValid(p))return false;
-            if(id>=0&&id<Stock.values().length&&input.isEmpty())config.set(0,id);
+            if(id==ME){
+                if(!hasMe()||!net.neoforged.fml.ModList.get().isLoaded("ae2wtlib")||!(p instanceof net.minecraft.server.level.ServerPlayer server)||!getCarried().isEmpty())return false;
+                var order=purchase();
+                var bill=order.bill();
+                if(bill.parts().isEmpty())return false;
+                var result=order.supply()==null?
+                        WorksSupply.wireless(server,bill):order.supply().request(bill);
+                config.set(8,result.ordinal());
+                broadcastChanges();
+                return true;
+            }
+            nextCheck=0;
+            config.set(8,0);
+            if(id>=0&&id<Stock.values().length&&Stock.values()[id].available()&&(input.isEmpty()||configurable()&&Stock.values()[id].cargo())){
+                config.set(0,id);
+                config.set(6,0);
+            }else if((id==SLOPE||id==FLAT)&&configurable()&&selected().cargo()){
+                config.set(7,id==FLAT?1:0);
+            }else if(id==MIX&&configurable()){
+                config.set(0,Stock.GOODS_QUAD.ordinal());
+                config.set(6,Sections.initial()+1);
+            }else if(configurable()&&layout()!=null&&id>=CHANGE&&id<JOIN+2){
+                var old=layout();
+                var next=id<JOIN?old.cycle(id-CHANGE):old.toggle(id-JOIN);
+                if(next.equals(old))return false;
+                config.set(6,next.code()+1);
+            }
             else if(id>=16&&id<16+16*Livery.channels(selected()))config.set(1+(id-16)/16,id%16);
             else if(id==RESET)select(selected(),Livery.FACTORY);
             else if(id>=PRESET && id<PRESET+PALETTES.length){
                 for(int i=0;i<5;i++)config.set(1+i,PALETTES[id-PRESET][i]);
             }
             else if(id==BUILD&&!p.level().isClientSide){
-                var bill=cost();
+                var order=purchase();
+                var bill=order.bill();
                 if(!bill.ready())return false;
+                if(!p.isCreative()&&order.supply()!=null&&!order.supply().consume()){
+                    config.set(8,Status.OFFLINE.ordinal());
+                    broadcastChanges();
+                    return false;
+                }
                 var output=result();
                 if(!p.isCreative())for(int i=0;i<36;i++)if(bill.spent()[i]>0)inventory.removeItem(i,bill.spent()[i]);
                 input.clearContent();

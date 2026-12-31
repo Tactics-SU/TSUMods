@@ -1,0 +1,48 @@
+{
+  "type": "tsutrains:assembly",
+  "ingredients": [
+    {
+      "item": "create:metal_girder",
+      "count": 40
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 64
+    },
+    {
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "item": "createaddition:portable_energy_interface",
+      "count": 12
+    },
+    {
+      "item": "createaddition:modular_accumulator",
+      "count": 100
+    },
+    {
+      "item": "create:encased_fan",
+      "count": 16
+    }
+  ],
+  "paint_micros": [
+    64625000,
+    8333968,
+    11500000,
+    85160628
+  ],
+  "result": {
+    "id": "tsutrains:battery",
+    "count": 1,
+    "components": {
+      "tsutrains:straight": true
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
+}

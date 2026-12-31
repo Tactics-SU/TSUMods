@@ -19,17 +19,19 @@ final class BinMenu extends AbstractContainerMenu {
     static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"tsutrains");
     static final java.util.function.Supplier<MenuType<BinMenu>> TYPE=MENUS.register("cargo_bin",
             ()->IMenuTypeExtension.create((id,inv,buf)->new BinMenu(id,inv,new Bin.Load[buf.readVarInt()],
-                    buf.readVarInt(),p->true)));
+                    buf.readVarInt(),buf.readVarInt(),p->true,buf.readVarIntArray(4))));
 
     static boolean open(Player player,BlockState body,BlockPos pos,AbstractContraptionEntity entity,Stock stock) {
         if(player.level().isClientSide) return true;
         if(!(player instanceof ServerPlayer server) || player.isSpectator()) return false;
-        int n=stock.bins();
-        int focus=(Engine.cell(body)%Layout.AREA/Layout.WIDTH)/(Layout.LENGTH/n);
+        int divisions=stock.bins();
+        int index=(Engine.cell(body)%Layout.AREA/Layout.WIDTH)/(Layout.LENGTH/divisions);
+        boolean single=Sections.single(player.level(),body,pos,entity);
+        int n=single?1:divisions, offset=single?index:0;
         var loads=new Bin.Load[n];
         var level=player.level();
         for(int i=0;i<n;i++) {
-            var p=Bin.position(body,pos,stock,i);
+            var p=Bin.position(body,pos,stock,offset+i);
             if(entity==null) {
                 if(!(level.getBlockEntity(p) instanceof Bin.Store store)) return false;
                 loads[i]=store.load;
@@ -42,17 +44,18 @@ final class BinMenu extends AbstractContainerMenu {
         Predicate<Player> valid=p->{
             if(p.level()!=level || p.isSpectator()) return false;
             if(entity!=null) return entity.isAlive() && entity.level()==level
-                    && p.distanceToSqr(entity.toGlobalVector(Vec3.atCenterOf(pos),1))<64;
-            if(p.distanceToSqr(Vec3.atCenterOf(pos))>=64) return false;
+                    && p.distanceToSqr(entity.toGlobalVector(Vec3.atCenterOf(pos),1))<TrainConfig.reachSquared();
+            if(p.distanceToSqr(Vec3.atCenterOf(pos))>=TrainConfig.reachSquared()) return false;
             for(int i=0;i<n;i++)
-                if(!(level.getBlockEntity(Bin.position(body,pos,stock,i)) instanceof Bin.Store store)
+                if(!(level.getBlockEntity(Bin.position(body,pos,stock,offset+i)) instanceof Bin.Store store)
                         || store.load!=loads[i]) return false;
             return true;
         };
-        server.openMenu(new SimpleMenuProvider((id,inv,p) -> new BinMenu(id,inv,loads,focus,valid),
+        server.openMenu(new SimpleMenuProvider((id,inv,p) -> new BinMenu(id,inv,loads,index,divisions,valid),
                 Component.translatable("block.tsutrains.boxcar")),buf->{
             buf.writeVarInt(n);
-            buf.writeVarInt(focus);
+            buf.writeVarInt(index);buf.writeVarInt(divisions);
+            buf.writeVarIntArray(java.util.Arrays.stream(loads).mapToInt(h->h.limit).toArray());
         });
         return true;
     }
@@ -63,8 +66,22 @@ final class BinMenu extends AbstractContainerMenu {
     final SimpleContainerData counts;
     final Predicate<Player> valid;
 
-    BinMenu(int id,Inventory inv,Bin.Load[] loads,int focus,Predicate<Player> valid) {
+    final String sectionLabel;
+    final int divisions;
+    BinMenu(int id,Inventory inv,Bin.Load[] loads,int focus,Predicate<Player> valid){
+        this(id,inv,loads,focus,loads.length,valid);
+    }
+    BinMenu(int id,Inventory inv,Bin.Load[] loads,int focus,int divisions,Predicate<Player> valid){
+        this(id,inv,loads,focus,divisions,valid,
+                java.util.Arrays.stream(loads).mapToInt(h->h==null?TrainConfig.bulk()/divisions:h.limit).toArray());
+    }
+    final int[] capacities;
+    private BinMenu(int id,Inventory inv,Bin.Load[] loads,int focus,int divisions,Predicate<Player> valid,int[] capacities){
         super(TYPE.get(),id);
+        this.capacities=capacities;
+        this.divisions=divisions;
+        sectionLabel=loads.length<divisions?Sections.label(focus,divisions):null;
+        if(sectionLabel!=null)focus=0;
         this.loads=loads;
         this.focus=focus;
         this.valid=valid;

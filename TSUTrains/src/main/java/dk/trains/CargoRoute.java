@@ -9,6 +9,26 @@ import net.minecraft.core.BlockPos;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class CargoRoute {
+    // Create saves carriage storage separately from its blocks. Rebind old limits once
+    // both are present, using the actual section layout even for pre-config trains.
+    public static void refresh(com.simibubi.create.content.contraptions.Contraption train){
+        var manager=train.getStorage();
+        var blocks=train.getBlocks();
+        manager.getAllItemStorages().forEach((pos,storage)->{
+            var cell=blocks.get(pos);
+            if(cell==null)return;
+            if(storage instanceof Bin.Load bin && cell.state().is(Trains.BIN.get()))
+                bin.limit=TrainConfig.bulk()/cell.state().getValue(Bin.COUNT);
+            if(storage instanceof Battery.Load battery && cell.state().is(Trains.CELL.get()))
+                battery.limit=TrainConfig.energy()/cell.state().getValue(Battery.COUNT);
+        });
+        manager.getFluids().storages.forEach((pos,storage)->{
+            var cell=blocks.get(pos);
+            if(storage instanceof TankLimit tank && cell!=null && cell.state().is(Trains.VESSEL.get()))
+                tank.tsu$setCapacity(TrainConfig.fluid()/cell.state().getValue(Vessel.COUNT));
+        });
+    }
+
     public static boolean isBulkStack(TrainCargoManager manager, net.minecraft.world.item.ItemStack stack) {
         for (var storage : manager.getAllItemStorages().values())
             if (storage instanceof Bin.Load bin && bin.getStackInSlot(0)==stack) return true;

@@ -54,16 +54,20 @@ record Assembly(List<SizedIngredient> parts,List<Integer> areas,ItemStack result
         for(int i=0;i<areas.size();i++)if(source==null||source.color(i)!=target.color(i))
             totals.merge(target.color(i),areas.get(i).longValue(),Long::sum);
         return totals.entrySet().stream().map(e->SizedIngredient.of(DyeItem.byColor(e.getKey()),
-                Math.toIntExact(Math.ceilDiv(e.getValue(),1_000_000L)))).toList();
+                Math.toIntExact(Math.ceilDiv(e.getValue(),TrainConfig.paintMicros())))).toList();
     }
 
     record Bill(List<SizedIngredient> parts,int[] spent,int[] have,boolean ready){}
     static Bill count(List<SizedIngredient> parts,RecipeInput inventory){
+        return count(parts,inventory,new int[parts.size()]);
+    }
+    static Bill count(List<SizedIngredient> parts,RecipeInput inventory,int[] supplied){
         int[] used=new int[inventory.size()],have=new int[parts.size()];
         boolean ready=true;
         for(int i=0;i<parts.size();i++){
             var part=parts.get(i);
-            int need=part.count();
+            have[i]=Math.min(part.count(),supplied[i]);
+            int need=part.count()-have[i];
             for(int slot=0;slot<inventory.size();slot++){
                 var stack=inventory.getItem(slot);
                 if(!part.ingredient().test(stack))continue;

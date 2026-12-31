@@ -54,33 +54,40 @@ public class RecipeTests {
     public static void goodsInventory(GameTestHelper h){
         var a=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         var b=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        int quarter=TrainConfig.slots()/4;
         var loads=new Goods.Load[4];
-        for(int i=0;i<4;i++)loads[i]=new Goods.Load(Goods.QUARTER,List.of());
+        for(int i=0;i<4;i++)loads[i]=new Goods.Load(quarter,List.of(),8);
+        var single=new GoodsMenu(3,a.getInventory(),new Goods.Load[]{loads[2]},2,4,p->true);
+        h.assertTrue(single.section()==0&&single.sectionLabel.equals("3")&&single.totalSlots==quarter,"mixed goods label");
+        a.getInventory().setItem(9,new ItemStack(Items.DIAMOND,64));
+        single.quickMoveStack(a,single.totalSlots);
+        h.assertTrue(loads[2].getStackInSlot(0).getCount()==64,"mixed goods shift");
+        loads[2].setStackInSlot(0,ItemStack.EMPTY);
         var left=new GoodsMenu(1,a.getInventory(),loads,2,p->true);
         var right=new GoodsMenu(2,b.getInventory(),loads,2,p->true);
         var click=net.minecraft.world.inventory.ClickType.PICKUP;
         a.getInventory().setItem(9,new ItemStack(Items.DIAMOND,64));
-        left.quickMoveStack(a,Goods.TOTAL);
+        left.quickMoveStack(a,left.totalSlots);
         h.assertTrue(loads[2].getStackInSlot(0).getCount()==64 && loads[1].groups()==0,"shift section");
-        left.clicked(432,0,click,a);
-        right.clicked(432,0,click,b);
+        left.clicked(2*quarter,0,click,a);
+        right.clicked(2*quarter,0,click,b);
         h.assertTrue(left.getCarried().getCount()==64 && right.getCarried().isEmpty(),"concurrent goods");
-        left.clicked(432,0,click,a);
+        left.clicked(2*quarter,0,click,a);
         left.clickMenuButton(a,1);
-        left.clicked(432,0,click,a);
+        left.clicked(2*quarter,0,click,a);
         h.assertTrue(left.getCarried().isEmpty(),"inactive section");
         h.assertTrue(!left.clickMenuButton(a,4),"invalid section");
         left.clickMenuButton(a,2);
-        left.position(647,10,46);
-        left.clicked(647,0,click,a);
-        h.assertTrue(left.getSlot(647).index==647 && left.getSlot(647).isActive(),"last visible slot");
-        for(int i=0;i<Goods.QUARTER;i++){
+        left.position(3*quarter-1,10,46);
+        left.clicked(3*quarter-1,0,click,a);
+        h.assertTrue(left.getSlot(3*quarter-1).index==3*quarter-1 && left.getSlot(3*quarter-1).isActive(),"last visible slot");
+        for(int i=0;i<quarter;i++){
             var stack=new ItemStack(Items.DIAMOND,64);
             if(i!=0)h.assertTrue(loads[2].insertItem(i,stack,false).isEmpty(),"fill goods");
-            h.assertTrue(loads[2].groups()==1+i/27,"group threshold "+i);
+            h.assertTrue(loads[2].groups()==Math.ceilDiv((i+1)*8,quarter),"group threshold "+i);
         }
-        h.assertTrue(loads[2].insertItem(215,new ItemStack(Items.DIAMOND),false).getCount()==1,"full section");
-        for(int i=0;i<Goods.QUARTER;i++)loads[2].extractItem(i,64,false);
+        h.assertTrue(loads[2].insertItem(quarter-1,new ItemStack(Items.DIAMOND),false).getCount()==1,"full section");
+        for(int i=0;i<quarter;i++)loads[2].extractItem(i,64,false);
         h.assertTrue(loads[2].groups()==0,"empty goods");
         h.succeed();
     }
@@ -135,7 +142,7 @@ public class RecipeTests {
             craft(h,CraftingInput.of(3,3,input),key.getPath(),expected);
             base++;
         }
-        h.assertTrue(base==1 && manager.getAllRecipesFor(Assembly.TYPE.get()).size()==Stock.values().length,"station only");
+        h.assertTrue(base==1 && manager.getAllRecipesFor(Assembly.TYPE.get()).size()==java.util.Arrays.stream(Stock.values()).filter(Stock::available).mapToInt(s->s.cargo()?2:1).sum(),"station only");
         var player=new net.neoforged.neoforge.common.util.FakePlayer(h.getLevel(),
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"WorksQA")){
             @Override public boolean hasDisconnected(){return false;}
@@ -195,15 +202,78 @@ public class RecipeTests {
         other.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         other.setPos(player.getX(),player.getY(),player.getZ()+1);
         var second=new Works.Menu(2,other.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(level,pos));
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.MIX),"modular selector");
+        h.assertTrue(!menu.clickMenuButton(player,Works.Menu.JOIN),"cannot join different cargo");
+        h.assertTrue(!menu.straight()&&menu.clickMenuButton(player,Works.Menu.FLAT)&&menu.straight(),"straight selection");
+        h.assertTrue(!second.clickMenuButton(other,Works.Menu.FLAT),"no straight diesel");
+        var mixed=menu.cost();
+        h.assertTrue(mixed.parts().size()<=18,"merged materials "+mixed.parts().size());
+        for(var part:mixed.parts())supply(inv,part.ingredient().getItems()[0],part.count());
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.isEmpty(),"mixed bill");
+        var modular=menu.getCarried();
+        h.assertTrue(CargoEngine.straight(modular)&&Sections.of(modular).code()==Sections.initial(),"default layout");
+        var savedLayout=new Works.Display(pos,state);
+        savedLayout.loadWithComponents(display.getUpdateTag(player.registryAccess()),player.registryAccess());
+        h.assertTrue(ItemStack.matches(modular,savedLayout.sample),"mixed preview persistence");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.input.setItem(0,modular);
+        h.assertTrue(!menu.cost().ready()&&!menu.clickMenuButton(player,Stock.COACH.ordinal()),"no unchanged or passenger conversion");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.CHANGE)&&menu.layout().kind(0)==1,"edit existing layout");
+        menu.input.setItem(0,modular.copy());
+        h.assertTrue(menu.straight()&&menu.clickMenuButton(player,Works.Menu.SLOPE)
+            &&!CargoEngine.straight(menu.result())&&menu.cost().parts().isEmpty(),"change ends without extra materials");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.isEmpty()&&menu.input.isEmpty(),"apply ends");
+        h.assertTrue(Sections.of(menu.getCarried()).code()==Sections.initial(),"preserve layout");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.input.setItem(0,Stock.GOODS.item.get().getDefaultInstance());
+        h.assertTrue(menu.clickMenuButton(player,Stock.GOODS_QUAD.ordinal())&&menu.cost().parts().size()==1
+                &&menu.cost().parts().getFirst().count()==3&&!menu.clickMenuButton(player,Works.Menu.BUILD),"pay only chain difference");
+        inv.add(new ItemStack(Items.CHAIN,3));
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.isEmpty(),"upgrade");
+        menu.input.setItem(0,menu.getCarried());
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clickMenuButton(player,Stock.GOODS.ordinal());
+        h.assertTrue(menu.cost().parts().isEmpty()&&menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.isEmpty(),"no refund");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clickMenuButton(player,Works.Menu.MIX);
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.SLOPE)&&!menu.straight(),"restore slope");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.CHANGE)&&menu.clickMenuButton(player,Works.Menu.JOIN)
+            &&menu.layout().at(0)==Stock.BOX_TWIN&&menu.layout().at(2)==Stock.GOODS_QUAD,"joined half");
+        h.assertTrue(!menu.clickMenuButton(player,Works.Menu.JOIN+2),"no cross join");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.CHANGE+2)
+            &&menu.clickMenuButton(player,Works.Menu.JOIN+1)&&menu.layout().at(3)==(Stock.BATTERY.available()?Stock.BATTERY_TWIN:Stock.TWIN),
+            "two independent halves");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.JOIN)&&!menu.layout().joined(0)&&menu.layout().joined(1),
+            "split first half only");
+        h.assertTrue(menu.clickMenuButton(player,Works.Menu.CHANGE+3)&&!menu.layout().joined(1),
+            "editing a joined pair splits it");
         second.clickMenuButton(other,Stock.TWIN.ordinal());
         var secondCost=second.cost();
         for(var part:secondCost.parts())supply(other.getInventory(),part.ingredient().getItems()[0],part.count());
         h.assertTrue(second.cost().ready()&&!second.clickMenuButton(player,Works.Menu.BUILD),"foreign station menu");
+        if(!Stock.BATTERY.available()){
+            h.assertTrue(!menu.slots.getFirst().mayPlace(new Sections(Sections.DEFAULT).item()),"reject unavailable FE layout");
+            for(int i=0;i<4;i++)for(int n=0;n<4;n++){
+                menu.clickMenuButton(player,Works.Menu.CHANGE+i);
+                h.assertTrue(menu.layout().available(),"skip missing module");
+            }
+        }
+        if(!Works.Menu.hasMe())h.assertTrue(!menu.clickMenuButton(player,Works.Menu.ME),"no wireless without AE");
         for(var stock:Stock.values()){
+            if(!stock.available()){
+                h.assertTrue(!menu.clickMenuButton(player,stock.ordinal())&&manager.byKey(id(stock.id)).isEmpty()
+                        &&manager.byKey(id("straight/"+stock.id)).isEmpty(),"disabled "+stock);
+                continue;
+            }
             inv.clearContent();
             craft(h,CraftingInput.of(2,1,List.of(stock.item.get().getDefaultInstance(),new ItemStack(Items.RED_DYE))),"",null);
             menu.clickMenuButton(player,stock.ordinal());
             menu.clickMenuButton(player,Works.Menu.RESET);
+            if(stock.cargo()){
+                h.assertTrue(menu.clickMenuButton(player,Works.Menu.FLAT)&&CargoEngine.straight(menu.result())
+                    &&!menu.cost().parts().isEmpty(),"straight recipe "+stock);
+                menu.clickMenuButton(player,Works.Menu.SLOPE);
+            }
             var cost=menu.cost();
             h.assertTrue(!cost.ready()&&!cost.parts().isEmpty(),"empty build "+stock);
             var recipe=(Assembly)manager.byKey(id(stock.id)).orElseThrow().value();
@@ -236,9 +306,9 @@ public class RecipeTests {
         menu.clickMenuButton(player,32+DyeColor.RED.getId());
         var stripe=menu.cost();
         var coach=(Assembly)manager.byKey(id(Stock.COACH.id)).orElseThrow().value();
-        h.assertTrue(stripe.parts().size()==1&&stripe.parts().getFirst().count()==Math.ceilDiv(coach.areas().get(1),1_000_000),"only stripe");
+        h.assertTrue(stripe.parts().size()==1&&stripe.parts().getFirst().count()==Math.ceilDiv(coach.areas().get(1),TrainConfig.paintMicros()),"only stripe");
         for(int i=0;i<5;i++)menu.clickMenuButton(player,16+i*16+DyeColor.RED.getId());
-        int need=(int)Math.ceilDiv(coach.areas().stream().mapToLong(Integer::longValue).sum(),1_000_000L);
+        int need=(int)Math.ceilDiv(coach.areas().stream().mapToLong(Integer::longValue).sum(),TrainConfig.paintMicros());
         h.assertTrue(menu.cost().parts().size()==1&&menu.cost().parts().getFirst().count()==need,"round by colour");
         supply(inv,new ItemStack(Items.RED_DYE),need-1);
         h.assertTrue(!menu.clickMenuButton(player,Works.Menu.BUILD)&&inv.countItem(Items.RED_DYE)==need-1,"atomic cost");

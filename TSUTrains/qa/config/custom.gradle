@@ -1,0 +1,12 @@
+allprojects { p ->
+    afterEvaluate {
+        def testDir = p.file("build/config-test-" + System.currentTimeMillis())
+        neoForge.runs.gameTestServer.gameDirectory = testDir
+        neoForge.runs.gameTestServer.systemProperty 'qa.customConfig','true'
+        p.copy {
+            from 'qa/config/custom.toml'
+            into new File(testDir,'config')
+            rename 'custom.toml','tsutrains-server.toml'
+        }
+    }
+}

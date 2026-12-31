@@ -35,6 +35,7 @@ class Engine extends Block {
     }
 
     static int cell(BlockState state) {
+        if(CargoEngine.straight(state))return section(state.getValue(CargoEngine.ROW),0);
         int raw = state.getValue(PART);
         return raw < PAINT_BASE ? raw : section((raw - PAINT_BASE) % Layout.LENGTH, 0);
     }
@@ -148,12 +149,18 @@ class Engine extends Block {
         return y == 1 && stock.cabMount(row, col);
     }
 
-    void column(Map<BlockPos, BlockState> plan, BlockPos pos, Direction back, int row, int col, Livery paint) {
-        var part = defaultBlockState().setValue(Engine.BACK, back);
+    void column(Map<BlockPos, BlockState> plan, BlockPos pos, Direction back, int row, int col, Livery paint, boolean straight) {
+        var part = stock.block.get().defaultBlockState().setValue(Engine.BACK, back);
         for (int y = 0; y <= stock.top; y++) {
-            int id = y == 0 && col == Layout.SPEC.renderColumn() ? section(row, paint.index(row))
-                    : y * Layout.AREA + row * Layout.WIDTH + col;
-            if (shell(row, col, y)) plan.put(pos.above(y), part.setValue(PART, id));
+            if(!shell(row,col,y))continue;
+            boolean anchor=y==0&&col==Layout.SPEC.renderColumn();
+            if(anchor&&straight){
+                plan.put(pos,stock.straight.get().defaultBlockState().setValue(BACK,back)
+                        .setValue(CargoEngine.ROW,row).setValue(CargoEngine.COLOR,paint.index(row)));
+            }else{
+                int id=anchor?section(row,paint.index(row)):y*Layout.AREA+row*Layout.WIDTH+col;
+                plan.put(pos.above(y),part.setValue(PART,id));
+            }
         }
         if (stock.cargo()) Cargo.fit(stock, plan, pos, back, row, col);
         if (stock.door(row, col)) {
@@ -246,7 +253,8 @@ class Engine extends Block {
             // Also support previously placed raised bodies and cab mounts over bogeys.
             if (dir == Direction.DOWN && (Layout.pivot(id) || Layout.pivot(id - Layout.AREA)))
                 return CheckResult.of(AllBlocks.SMALL_BOGEY.has(other) || doubleAxle(other));
-            return CheckResult.of(other.is(state.getBlock()) && other.getValue(Engine.BACK) == state.getValue(Engine.BACK)
+            return CheckResult.of((other.is(state.getBlock()) || other.getBlock() instanceof Engine e
+                    && (e.stock==((Engine)state.getBlock()).stock || Sections.eligible(((Engine)state.getBlock()).stock) && Sections.eligible(e.stock))) && other.getValue(Engine.BACK) == state.getValue(Engine.BACK)
                     && origin(state, pos).equals(origin(other, next)));
         }
         if (dir != Direction.DOWN && other.getBlock() instanceof Engine && (AllBlocks.SMALL_BOGEY.has(state) || doubleAxle(state)))
@@ -269,9 +277,11 @@ class Engine extends Block {
             var plan = new LinkedHashMap<BlockPos, BlockState>();
             var start = origin(state, pos);
             var back = state.getValue(Engine.BACK);
-            Livery paint = Livery.recover(level,start,back,this);
+            var layout=Sections.eligible(stock)?Sections.read(level,start,back,null):null;
+            boolean straight=stock.cargo()&&CargoEngine.straight(level.getBlockState(start.relative(back.getClockWise(),Layout.SPEC.renderColumn())));
+            Livery paint = Livery.recover(level,start,back,layout==null?this:layout.at(0).block.get());
             for (int row = 0; row < Layout.LENGTH; row++) for (int col = 0; col < Layout.WIDTH; col++)
-                column(plan, start.relative(back, row).relative(back.getClockWise(), col), back, row, col, paint);
+                (layout==null?this:layout.at(row/Sections.STEP).block.get()).column(plan, start.relative(back, row).relative(back.getClockWise(), col), back, row, col, paint, straight);
             // Remove only matching legacy PARTs, never a new neighbour above the coach.
             if (stock == Stock.COACH) {
                 for (int i = 0; i < Layout.AREA; i++) {
@@ -289,13 +299,13 @@ class Engine extends Block {
                         && current.getValue(Engine.BACK) == back && origin(current, p).equals(start);
                 boolean samePanel=current.is(this) && this instanceof LitEngine
                         && current.setValue(LitEngine.LIT,false)==expected;
-                if (oldPanel || samePanel || current == expected || !expected.is(this) && (current.is(expected.getBlock())
+                if (oldPanel || samePanel || current == expected || !(expected.getBlock() instanceof Engine) && (current.is(expected.getBlock())
                         || (expected.is(Trains.DRIVER.get()) || expected.is(Trains.PASSENGER_SEAT.get())) && AllBlocks.SEATS.contains(current.getBlock())
                         || expected.is(Trains.CONSOLE.get()) && AllBlocks.TRAIN_CONTROLS.has(current)
                         || AllBlocks.SEATS.contains(expected.getBlock()) && AllBlocks.SEATS.contains(current.getBlock())))
                     level.removeBlock(p, false);
             }
-            if (!player.isCreative()) popResource(level, pos, paint.apply(stock.item.get().getDefaultInstance()));
+            if (!player.isCreative()) popResource(level, pos, CargoEngine.shape(paint.apply(layout==null?stock.item.get().getDefaultInstance():layout.item()),straight));
         }
         return super.playerWillDestroy(level, pos, state, player);
     }

@@ -15,6 +15,7 @@ enum Stock {
     final int top;
     final Layout.Profile profile;
     final Supplier<Engine> block;
+    final Supplier<CargoEngine> straight;
     final Supplier<Item> item;
 
     Stock(String id, int top) {
@@ -24,10 +25,13 @@ enum Stock {
         block = Trains.BLOCKS.registerBlock(id.equals("locomotive") ? "engine" : id,
                 properties -> lowRoofSeries() ? new LitEngine(properties, this) : new Engine(properties, this),
                 BlockBehaviour.Properties.of().strength(2, 1200).noLootTable().noOcclusion());
+        straight = cargo() ? Trains.BLOCKS.registerBlock(id+"_straight",properties -> new CargoEngine(properties,this),
+                BlockBehaviour.Properties.of().strength(2,1200).noLootTable().noOcclusion()) : null;
         item = Trains.ITEMS.register(id, () -> new Trains.Body(this));
     }
 
     int cells() { return Layout.SPEC.vehicles().get(id).cells(); }
+    boolean available() { return !battery() || net.neoforged.fml.ModList.get().isLoaded("createaddition"); }
     boolean battery() { return cells()>0; }
     boolean cargo() { return battery() || tanker() || freight(); }
     int bins() { return Layout.SPEC.vehicles().get(id).bins(); }

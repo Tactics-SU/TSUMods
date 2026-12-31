@@ -8,7 +8,8 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(value=PortableEnergyInterfaceBlockEntity.class,remap=false)
+@org.spongepowered.asm.mixin.Pseudo
+@Mixin(targets="com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceBlockEntity",remap=false)
 abstract class FeStationMixin {
     @WrapOperation(method="startTransferringTo",require=1,at=@At(value="INVOKE",
         target="Lcom/mrh0/createaddition/blocks/portable_energy_interface/PortableEnergyManager;get(Lcom/simibubi/create/content/contraptions/Contraption;)Lnet/neoforged/neoforge/energy/IEnergyStorage;"))

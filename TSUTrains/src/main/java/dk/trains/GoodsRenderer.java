@@ -40,6 +40,8 @@ final class GoodsRenderer implements BlockEntityRenderer<Goods.Store>{
         pose.pushPose();
         pose.translate(.5,.52,.5);
         pose.mulPose(Axis.YP.rotationDegrees(-floor.getValue(Engine.BACK).toYRot()));
+        boolean straight=CargoEngine.straight(store.getLevel().getBlockState(store.getBlockPos().below()
+                .relative(floor.getValue(Engine.BACK).getClockWise(),Layout.SPEC.renderColumn()-Layout.CENTER)));
         int bays=4/store.getBlockState().getValue(Bin.COUNT);
         int start=Engine.cell(floor)%Layout.AREA/Layout.WIDTH/5;
         // Spread the first layer across the section before stacking the second.
@@ -51,9 +53,9 @@ final class GoodsRenderer implements BlockEntityRenderer<Goods.Store>{
             float height=layer==0?1.18f:HEIGHTS[type];
             pose.pushPose();
             boolean tapered=start+bay==0&&end<0 || start+bay==3&&end>0;
-            pose.translate(side*1.005,layer*1.19,bay*5+end*(tapered?1.005:1.26));
+            pose.translate(side*1.005,layer*1.19,bay*5+end*(straight?1.14:tapered?1.005:1.26));
             if(side<0)pose.mulPose(Axis.YP.rotationDegrees(180));
-            pose.scale(1.945f,height,tapered?.954f:1.45f);
+            pose.scale(1.945f,height,straight?1.25f:tapered?.954f:1.45f);
             pose.translate(-.5,0,-.5);
             draw(type,pose,buffers,light,overlay);
             pose.popPose();

@@ -27,13 +27,19 @@
     }
   ],
   "paint_micros": [
-    105002058,
-    11442303,
-    12857909,
-    16303104
+    53429020,
+    6752606,
+    14290222,
+    84338031
   ],
   "result": {
     "id": "tsutrains:battery",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
 }

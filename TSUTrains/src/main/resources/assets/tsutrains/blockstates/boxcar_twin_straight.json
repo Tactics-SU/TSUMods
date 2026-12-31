@@ -1,0 +1,324 @@
+{
+ "variants": {
+  "facing=south,row=0": {
+   "model": "tsutrains:block/straight/boxcar_twin/r0",
+   "y": 0
+  },
+  "facing=west,row=0": {
+   "model": "tsutrains:block/straight/boxcar_twin/r0",
+   "y": 90
+  },
+  "facing=north,row=0": {
+   "model": "tsutrains:block/straight/boxcar_twin/r0",
+   "y": 180
+  },
+  "facing=east,row=0": {
+   "model": "tsutrains:block/straight/boxcar_twin/r0",
+   "y": 270
+  },
+  "facing=south,row=1": {
+   "model": "tsutrains:block/straight/boxcar_twin/r1",
+   "y": 0
+  },
+  "facing=west,row=1": {
+   "model": "tsutrains:block/straight/boxcar_twin/r1",
+   "y": 90
+  },
+  "facing=north,row=1": {
+   "model": "tsutrains:block/straight/boxcar_twin/r1",
+   "y": 180
+  },
+  "facing=east,row=1": {
+   "model": "tsutrains:block/straight/boxcar_twin/r1",
+   "y": 270
+  },
+  "facing=south,row=2": {
+   "model": "tsutrains:block/straight/boxcar_twin/r2",
+   "y": 0
+  },
+  "facing=west,row=2": {
+   "model": "tsutrains:block/straight/boxcar_twin/r2",
+   "y": 90
+  },
+  "facing=north,row=2": {
+   "model": "tsutrains:block/straight/boxcar_twin/r2",
+   "y": 180
+  },
+  "facing=east,row=2": {
+   "model": "tsutrains:block/straight/boxcar_twin/r2",
+   "y": 270
+  },
+  "facing=south,row=3": {
+   "model": "tsutrains:block/straight/boxcar_twin/r3",
+   "y": 0
+  },
+  "facing=west,row=3": {
+   "model": "tsutrains:block/straight/boxcar_twin/r3",
+   "y": 90
+  },
+  "facing=north,row=3": {
+   "model": "tsutrains:block/straight/boxcar_twin/r3",
+   "y": 180
+  },
+  "facing=east,row=3": {
+   "model": "tsutrains:block/straight/boxcar_twin/r3",
+   "y": 270
+  },
+  "facing=south,row=4": {
+   "model": "tsutrains:block/straight/boxcar_twin/r4",
+   "y": 0
+  },
+  "facing=west,row=4": {
+   "model": "tsutrains:block/straight/boxcar_twin/r4",
+   "y": 90
+  },
+  "facing=north,row=4": {
+   "model": "tsutrains:block/straight/boxcar_twin/r4",
+   "y": 180
+  },
+  "facing=east,row=4": {
+   "model": "tsutrains:block/straight/boxcar_twin/r4",
+   "y": 270
+  },
+  "facing=south,row=5": {
+   "model": "tsutrains:block/straight/boxcar_twin/r5",
+   "y": 0
+  },
+  "facing=west,row=5": {
+   "model": "tsutrains:block/straight/boxcar_twin/r5",
+   "y": 90
+  },
+  "facing=north,row=5": {
+   "model": "tsutrains:block/straight/boxcar_twin/r5",
+   "y": 180
+  },
+  "facing=east,row=5": {
+   "model": "tsutrains:block/straight/boxcar_twin/r5",
+   "y": 270
+  },
+  "facing=south,row=6": {
+   "model": "tsutrains:block/straight/boxcar_twin/r6",
+   "y": 0
+  },
+  "facing=west,row=6": {
+   "model": "tsutrains:block/straight/boxcar_twin/r6",
+   "y": 90
+  },
+  "facing=north,row=6": {
+   "model": "tsutrains:block/straight/boxcar_twin/r6",
+   "y": 180
+  },
+  "facing=east,row=6": {
+   "model": "tsutrains:block/straight/boxcar_twin/r6",
+   "y": 270
+  },
+  "facing=south,row=7": {
+   "model": "tsutrains:block/straight/boxcar_twin/r7",
+   "y": 0
+  },
+  "facing=west,row=7": {
+   "model": "tsutrains:block/straight/boxcar_twin/r7",
+   "y": 90
+  },
+  "facing=north,row=7": {
+   "model": "tsutrains:block/straight/boxcar_twin/r7",
+   "y": 180
+  },
+  "facing=east,row=7": {
+   "model": "tsutrains:block/straight/boxcar_twin/r7",
+   "y": 270
+  },
+  "facing=south,row=8": {
+   "model": "tsutrains:block/straight/boxcar_twin/r8",
+   "y": 0
+  },
+  "facing=west,row=8": {
+   "model": "tsutrains:block/straight/boxcar_twin/r8",
+   "y": 90
+  },
+  "facing=north,row=8": {
+   "model": "tsutrains:block/straight/boxcar_twin/r8",
+   "y": 180
+  },
+  "facing=east,row=8": {
+   "model": "tsutrains:block/straight/boxcar_twin/r8",
+   "y": 270
+  },
+  "facing=south,row=9": {
+   "model": "tsutrains:block/straight/boxcar_twin/r9",
+   "y": 0
+  },
+  "facing=west,row=9": {
+   "model": "tsutrains:block/straight/boxcar_twin/r9",
+   "y": 90
+  },
+  "facing=north,row=9": {
+   "model": "tsutrains:block/straight/boxcar_twin/r9",
+   "y": 180
+  },
+  "facing=east,row=9": {
+   "model": "tsutrains:block/straight/boxcar_twin/r9",
+   "y": 270
+  },
+  "facing=south,row=10": {
+   "model": "tsutrains:block/straight/boxcar_twin/r10",
+   "y": 0
+  },
+  "facing=west,row=10": {
+   "model": "tsutrains:block/straight/boxcar_twin/r10",
+   "y": 90
+  },
+  "facing=north,row=10": {
+   "model": "tsutrains:block/straight/boxcar_twin/r10",
+   "y": 180
+  },
+  "facing=east,row=10": {
+   "model": "tsutrains:block/straight/boxcar_twin/r10",
+   "y": 270
+  },
+  "facing=south,row=11": {
+   "model": "tsutrains:block/straight/boxcar_twin/r11",
+   "y": 0
+  },
+  "facing=west,row=11": {
+   "model": "tsutrains:block/straight/boxcar_twin/r11",
+   "y": 90
+  },
+  "facing=north,row=11": {
+   "model": "tsutrains:block/straight/boxcar_twin/r11",
+   "y": 180
+  },
+  "facing=east,row=11": {
+   "model": "tsutrains:block/straight/boxcar_twin/r11",
+   "y": 270
+  },
+  "facing=south,row=12": {
+   "model": "tsutrains:block/straight/boxcar_twin/r12",
+   "y": 0
+  },
+  "facing=west,row=12": {
+   "model": "tsutrains:block/straight/boxcar_twin/r12",
+   "y": 90
+  },
+  "facing=north,row=12": {
+   "model": "tsutrains:block/straight/boxcar_twin/r12",
+   "y": 180
+  },
+  "facing=east,row=12": {
+   "model": "tsutrains:block/straight/boxcar_twin/r12",
+   "y": 270
+  },
+  "facing=south,row=13": {
+   "model": "tsutrains:block/straight/boxcar_twin/r13",
+   "y": 0
+  },
+  "facing=west,row=13": {
+   "model": "tsutrains:block/straight/boxcar_twin/r13",
+   "y": 90
+  },
+  "facing=north,row=13": {
+   "model": "tsutrains:block/straight/boxcar_twin/r13",
+   "y": 180
+  },
+  "facing=east,row=13": {
+   "model": "tsutrains:block/straight/boxcar_twin/r13",
+   "y": 270
+  },
+  "facing=south,row=14": {
+   "model": "tsutrains:block/straight/boxcar_twin/r14",
+   "y": 0
+  },
+  "facing=west,row=14": {
+   "model": "tsutrains:block/straight/boxcar_twin/r14",
+   "y": 90
+  },
+  "facing=north,row=14": {
+   "model": "tsutrains:block/straight/boxcar_twin/r14",
+   "y": 180
+  },
+  "facing=east,row=14": {
+   "model": "tsutrains:block/straight/boxcar_twin/r14",
+   "y": 270
+  },
+  "facing=south,row=15": {
+   "model": "tsutrains:block/straight/boxcar_twin/r15",
+   "y": 0
+  },
+  "facing=west,row=15": {
+   "model": "tsutrains:block/straight/boxcar_twin/r15",
+   "y": 90
+  },
+  "facing=north,row=15": {
+   "model": "tsutrains:block/straight/boxcar_twin/r15",
+   "y": 180
+  },
+  "facing=east,row=15": {
+   "model": "tsutrains:block/straight/boxcar_twin/r15",
+   "y": 270
+  },
+  "facing=south,row=16": {
+   "model": "tsutrains:block/straight/boxcar_twin/r16",
+   "y": 0
+  },
+  "facing=west,row=16": {
+   "model": "tsutrains:block/straight/boxcar_twin/r16",
+   "y": 90
+  },
+  "facing=north,row=16": {
+   "model": "tsutrains:block/straight/boxcar_twin/r16",
+   "y": 180
+  },
+  "facing=east,row=16": {
+   "model": "tsutrains:block/straight/boxcar_twin/r16",
+   "y": 270
+  },
+  "facing=south,row=17": {
+   "model": "tsutrains:block/straight/boxcar_twin/r17",
+   "y": 0
+  },
+  "facing=west,row=17": {
+   "model": "tsutrains:block/straight/boxcar_twin/r17",
+   "y": 90
+  },
+  "facing=north,row=17": {
+   "model": "tsutrains:block/straight/boxcar_twin/r17",
+   "y": 180
+  },
+  "facing=east,row=17": {
+   "model": "tsutrains:block/straight/boxcar_twin/r17",
+   "y": 270
+  },
+  "facing=south,row=18": {
+   "model": "tsutrains:block/straight/boxcar_twin/r18",
+   "y": 0
+  },
+  "facing=west,row=18": {
+   "model": "tsutrains:block/straight/boxcar_twin/r18",
+   "y": 90
+  },
+  "facing=north,row=18": {
+   "model": "tsutrains:block/straight/boxcar_twin/r18",
+   "y": 180
+  },
+  "facing=east,row=18": {
+   "model": "tsutrains:block/straight/boxcar_twin/r18",
+   "y": 270
+  },
+  "facing=south,row=19": {
+   "model": "tsutrains:block/straight/boxcar_twin/r19",
+   "y": 0
+  },
+  "facing=west,row=19": {
+   "model": "tsutrains:block/straight/boxcar_twin/r19",
+   "y": 90
+  },
+  "facing=north,row=19": {
+   "model": "tsutrains:block/straight/boxcar_twin/r19",
+   "y": 180
+  },
+  "facing=east,row=19": {
+   "model": "tsutrains:block/straight/boxcar_twin/r19",
+   "y": 270
+  }
+ }
+}

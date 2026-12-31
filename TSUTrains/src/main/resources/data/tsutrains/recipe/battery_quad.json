@@ -31,13 +31,19 @@
     }
   ],
   "paint_micros": [
-    121823100,
-    11254803,
-    12274575,
-    8588325
+    60199854,
+    6190106,
+    12790222,
+    82174472
   ],
   "result": {
     "id": "tsutrains:battery_quad",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
 }

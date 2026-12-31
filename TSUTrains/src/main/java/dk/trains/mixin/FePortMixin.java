@@ -8,7 +8,8 @@ import dk.trains.CargoRoute;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(value=PortableEnergyInterfaceMovement.class,remap=false)
+@org.spongepowered.asm.mixin.Pseudo
+@Mixin(targets="com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceMovement",remap=false)
 abstract class FePortMixin {
     @org.spongepowered.asm.mixin.injection.Inject(method="tick",at=@At("HEAD"),require=1)
     private void retract(MovementContext ctx, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {

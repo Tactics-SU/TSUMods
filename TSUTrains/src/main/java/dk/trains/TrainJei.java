@@ -37,11 +37,13 @@ public final class TrainJei implements IModPlugin {
     @Override public void registerRecipes(IRecipeRegistration registration){
         var level=Objects.requireNonNull(Minecraft.getInstance().level);
         var manager=level.getRecipeManager();
-        var recipes=Arrays.stream(Stock.values()).map(stock->manager.byKey(
-                ResourceLocation.fromNamespaceAndPath("tsutrains",stock.id))
+        var recipes=Arrays.stream(Stock.values()).filter(Stock::available).flatMap(stock->
+                (stock.cargo()?java.util.stream.Stream.of("","straight/"):java.util.stream.Stream.of(""))
+                .map(prefix->manager.byKey(
+                ResourceLocation.fromNamespaceAndPath("tsutrains",prefix+stock.id))
                 .filter(h->h.value() instanceof Assembly r && Works.stock(r.result())==stock
                         && r.areas().size()==Livery.channels(stock))
-                .map(h->(Assembly)h.value()).orElse(null)).filter(Objects::nonNull).toList();
+                .map(h->(Assembly)h.value()).orElse(null))).filter(Objects::nonNull).toList();
         registration.addRecipes(TYPE,recipes);
     }
 
@@ -52,7 +54,7 @@ public final class TrainJei implements IModPlugin {
         @Override public int getWidth(){return 168;}
         @Override public int getHeight(){return 121;}
         @Override public ResourceLocation getRegistryName(Assembly recipe){
-            return ResourceLocation.fromNamespaceAndPath("tsutrains",Works.stock(recipe.result()).id);
+            return ResourceLocation.fromNamespaceAndPath("tsutrains",(CargoEngine.straight(recipe.result())?"straight/":"")+Works.stock(recipe.result()).id);
         }
         private static Component text(String key){return Component.translatable("tsutrains.jei."+key);}
         @Override public void setRecipe(IRecipeLayoutBuilder builder,Assembly recipe,IFocusGroup focuses){
@@ -82,7 +84,7 @@ public final class TrainJei implements IModPlugin {
             g.pose().scale(scale,scale,1);
             g.drawString(font,name,0,0,0xffffc366,false);
             g.pose().popPose();
-            WorksScreen.preview(g,Works.stock(recipe.result()),Livery.FACTORY,false,14,13,104,35);
+            WorksScreen.preview(g,Works.stock(recipe.result()),Livery.FACTORY,false,CargoEngine.straight(recipe.result()),14,13,104,35);
             g.drawString(font,text("parts"),3,53,0xff343b40,false);
             g.drawString(font,text("factory"),3,89,0xff343b40,false);
         }

@@ -14,6 +14,12 @@ import org.spongepowered.asm.mixin.injection.At;
 // and when discovering a conductor seat. Keep its orientation checks intact.
 @Mixin(value = CarriageContraption.class, remap = false)
 abstract class CarriageMixin {
+    @org.spongepowered.asm.mixin.injection.Inject(method="swapStorageAfterAssembly",at=@At("RETURN"),require=1)
+    private void tsu$refreshCapacity(com.simibubi.create.content.trains.entity.CarriageContraptionEntity entity,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
+        dk.trains.CargoRoute.refresh((CarriageContraption)(Object)this);
+    }
+
     @WrapOperation(method = {"capture", "inControl"}, require = 2,
             at = @At(value = "INVOKE", target = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean tsu$recogniseConsole(BlockEntry<?> entry, BlockState state, Operation<Boolean> original) {

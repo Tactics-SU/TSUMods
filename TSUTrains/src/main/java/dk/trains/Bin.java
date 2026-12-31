@@ -41,7 +41,7 @@ final class Bin extends Block implements EntityBlock {
     static boolean loaded(BlockGetter level,BlockState body,BlockPos pos,Stock stock) {
         for(int i=0;i<stock.bins();i++)
             if(!(level.getBlockEntity(position(body,pos,stock,i)) instanceof Store store)
-                    || store.load.limit!=TOTAL/stock.bins() || !store.load.stack.isEmpty())
+                    || store.getBlockState().getValue(COUNT)!=stock.bins() || !store.load.stack.isEmpty())
                 return true;
         return false;
     }
@@ -50,7 +50,7 @@ final class Bin extends Block implements EntityBlock {
         final Load load;
         Store(BlockPos pos,BlockState state) {
             super(Trains.STORE.get(),pos,state);
-            load=new Load(TOTAL/state.getValue(COUNT),ItemStack.EMPTY,0);
+            load=new Load(TrainConfig.bulk()/state.getValue(COUNT),ItemStack.EMPTY,0);
             load.changed=()->{
                 setChanged();
                 if(level!=null && !level.isClientSide)
@@ -93,11 +93,11 @@ final class Bin extends Block implements EntityBlock {
             if(train.getBlockEntityClientSide(pos) instanceof Store store) store.load.stack=stack.copy();
         }
         static final MapCodec<Load> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
-                Codec.intRange(1,TOTAL).fieldOf("limit").forGetter(l->l.limit),
+                Codec.intRange(1,TrainConfig.MAX_BULK).fieldOf("limit").forGetter(l->l.limit),
                 ItemStack.OPTIONAL_CODEC.fieldOf("sample").forGetter(l->l.stack.copyWithCount(1)),
-                Codec.intRange(0,TOTAL).fieldOf("quantity").forGetter(l->l.stack.getCount())
+                Codec.intRange(0,TrainConfig.MAX_BULK).fieldOf("quantity").forGetter(l->l.stack.getCount())
         ).apply(i,Load::new));
-        final int limit;
+        int limit;
         private ItemStack stack;
         private Runnable changed=()->{};
         Load(int limit,ItemStack sample,int quantity) {
@@ -110,7 +110,7 @@ final class Bin extends Block implements EntityBlock {
             return this;
         }
         @Override public void unmount(Level level,BlockState state,BlockPos pos,BlockEntity be) {
-            if(be instanceof Store store) store.load.setStackInSlot(0,stack);
+            if(be instanceof Store store){store.load.restore(stack);}
         }
         @Override public int getSlots() { return 1; }
         @Override public int getSlotLimit(int slot) { return limit; }
@@ -119,7 +119,11 @@ final class Bin extends Block implements EntityBlock {
             return slot==0 && !in.isEmpty() && (stack.isEmpty() || ItemStack.isSameItemSameComponents(stack,in));
         }
         @Override public void setStackInSlot(int slot,ItemStack value) {
-            if(slot!=0 || value.getCount()>limit) throw new IllegalArgumentException("Invalid bulk stack");
+            if(slot!=0 || value.getCount()>limit && (value.getCount()>stack.getCount()
+                    || !ItemStack.isSameItemSameComponents(stack,value))) throw new IllegalArgumentException("Invalid bulk stack");
+            restore(value);
+        }
+        private void restore(ItemStack value) {
             stack=value.copy();
             dirty=true;
             changed.run();

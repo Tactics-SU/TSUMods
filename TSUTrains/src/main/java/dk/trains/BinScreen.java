@@ -34,7 +34,7 @@ final class BinScreen extends AbstractContainerScreen<BinMenu> {
             boolean selected=i==menu.focus;
             g.fill(cx-28,y+31,cx+28,y+89,selected?0xff42777c:0xff405059);
             g.fill(cx-28,y+31,cx+28,y+33,selected?0xffffad48:0xff748c92);
-            int filled=menu.amount(i)*46/(Bin.TOTAL/menu.loads.length);
+            int filled=Math.min(46,menu.amount(i)*46/menu.capacities[i]);
             g.fill(cx-23,y+81,cx+23,y+84,0xff182126);
             g.fill(cx-23,y+81,cx-23+filled,y+84,0xffffad48);
         }
@@ -48,9 +48,9 @@ final class BinScreen extends AbstractContainerScreen<BinMenu> {
         g.drawString(font,playerInventoryTitle,38,98,0xffd0dedf);
         for(int i=0;i<menu.visible;i++) {
             int cx=menu.getSlot(i).x+8;
-            g.drawString(font,""+(i+1),cx-23,37,0xfff8d08b);
+            g.drawString(font,menu.sectionLabel==null?""+(i+1):menu.sectionLabel,cx-23,37,0xfff8d08b);
             g.drawCenteredString(font,Integer.toString(menu.amount(i)),cx,60,0xffffffff);
-            g.drawCenteredString(font,"/ "+(Bin.TOTAL/menu.loads.length),cx,71,0xffc7dadf);
+            g.drawCenteredString(font,"/ "+menu.capacities[i],cx,71,0xffc7dadf);
         }
     }
 }

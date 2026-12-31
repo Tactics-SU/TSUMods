@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.152'
 }
 group = 'dk.trains'
-version = '0.7.0'
+version = '0.8.0'
 base.archivesName = 'tsutrains'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
@@ -23,9 +23,25 @@ neoForge {
 def createJar = file(providers.gradleProperty('createJar').getOrElse('libs/create-1.21.1-6.0.10.jar'))
 def jeiJar = file(providers.gradleProperty('jeiJar').getOrElse('libs/jei-1.21.1-neoforge-19.53.0.425.jar'))
 dependencies {
+    def aeLibs = fileTree('libs/ae') { include '*.jar' }
+    compileOnly aeLibs
+    compileOnly files(zipTree('libs/ae/ae2wtlib-19.6.1.jar').matching {
+        include 'META-INF/jarjar/*.jar'
+    })
+    if (providers.gradleProperty('me').isPresent()) {
+        runtimeOnly aeLibs
+        if (providers.gradleProperty('gameTests').isPresent()) sourceSets.main.java.srcDir 'src/me/java'
+    }
     compileOnly files(jeiJar)
-    if (providers.gradleProperty('withJei').isPresent()) runtimeOnly files(jeiJar)
-    implementation files(providers.gradleProperty('additionJar').getOrElse('libs/createaddition-1.7.2.jar'))
+    if (providers.gradleProperty('wired').isPresent()) {
+        runtimeOnly fileTree('libs/ae') { include 'appliedenergistics2-*.jar','guideme-*.jar' }
+    }
+    if (providers.gradleProperty('withJei').isPresent()) {
+        runtimeOnly files(jeiJar)
+    }
+    def addition = files(providers.gradleProperty('additionJar').getOrElse('libs/createaddition-1.7.2.jar'))
+    compileOnly addition
+    if (!providers.gradleProperty('baseOnly').isPresent()) runtimeOnly addition
     implementation files(createJar)
     compileOnly files(zipTree(createJar).matching { include 'META-INF/jarjar/*.jar' })
 }

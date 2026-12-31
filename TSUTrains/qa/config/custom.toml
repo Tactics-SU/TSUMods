@@ -1,0 +1,14 @@
+[capacity]
+fluidMb = 2048000
+bulkItems = 131072
+goodsSlots = 640
+energyFe = 200000000
+
+[cargo]
+menuDistance = 12
+fePerOperation = 4096
+
+[workbench]
+areaPerDye = 2.0
+meRefreshTicks = 5
+meIdleAe = 1.0
