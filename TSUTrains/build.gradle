@@ -70,3 +70,4 @@ tasks.withType(net.neoforged.nfrtgradle.CreateMinecraftArtifacts).configureEach 
 jar { from('LICENSE') }
 
 apply from: 'gradle/quality/quality.gradle'
+apply from: 'gradle/qa.gradle'

@@ -27,7 +27,18 @@ public final class Layout {
             List<Integer> seatRows,
             List<Integer> seatPairs,
             List<Integer> seatColumns,
-            Integer partition) {}
+            Integer partition) {
+        public Profile {
+            doors = List.copyOf(doors);
+            seatRows = immutableOptional(seatRows);
+            seatPairs = immutableOptional(seatPairs);
+            seatColumns = immutableOptional(seatColumns);
+        }
+    }
+
+    private static List<Integer> immutableOptional(List<Integer> values) {
+        return values == null ? null : List.copyOf(values);
+    }
 
     record Vehicle(
             String profile,
@@ -44,7 +55,13 @@ public final class Layout {
             int endMargin,
             List<Integer> rows,
             List<Integer> roofColumns,
-            List<Integer> sideLayersFromTrackBase) {}
+            List<Integer> sideLayersFromTrackBase) {
+        Zone {
+            rows = immutableOptional(rows);
+            roofColumns = List.copyOf(roofColumns);
+            sideLayersFromTrackBase = List.copyOf(sideLayersFromTrackBase);
+        }
+    }
 
     enum Face {
         ROOF,
@@ -58,7 +75,7 @@ public final class Layout {
     public record Glass(int first, int last, float halfWidth, int quarterSteps) {}
 
     public record Spec(
-            List<float[]> tankProfile,
+            List<List<Float>> tankProfile,
             Glass sightGlass,
             int length,
             int width,
@@ -69,9 +86,20 @@ public final class Layout {
             List<String> paintOrder,
             DoorZone doorZone,
             Map<String, Zone> connectorZones,
-            LinkedHashMap<String, int[]> bogeys,
+            Map<String, List<Integer>> bogeys,
             Map<String, Profile> profiles,
-            Map<String, Vehicle> vehicles) {}
+            Map<String, Vehicle> vehicles) {
+        public Spec {
+            tankProfile = tankProfile.stream().map(List::copyOf).toList();
+            paintOrder = List.copyOf(paintOrder);
+            connectorZones = Map.copyOf(connectorZones);
+            var spans = new LinkedHashMap<String, List<Integer>>();
+            bogeys.forEach((key, value) -> spans.put(key, List.copyOf(value)));
+            bogeys = java.util.Collections.unmodifiableMap(spans);
+            profiles = Map.copyOf(profiles);
+            vehicles = Map.copyOf(vehicles);
+        }
+    }
 
     public static final Spec SPEC = load();
     public static final int WIDTH = SPEC.width(), LENGTH = SPEC.length(), CENTER = WIDTH / 2;
@@ -135,12 +163,12 @@ public final class Layout {
                 throw new IllegalStateException("Unknown connector zone " + vehicle.zone());
             }
         }
-        for (int[] pair : SPEC.bogeys().values()) {
-            if (pair.length != 2
-                    || pair[0] < 0
-                    || pair[1] >= LENGTH
-                    || pair[1] <= pair[0]
-                    || FRONTS.put(pair[1] - pair[0], pair[0]) != null) {
+        for (var pair : SPEC.bogeys().values()) {
+            if (pair.size() != 2
+                    || pair.get(0) < 0
+                    || pair.get(1) >= LENGTH
+                    || pair.get(1) <= pair.get(0)
+                    || FRONTS.put(pair.get(1) - pair.get(0), pair.get(0)) != null) {
                 throw new IllegalStateException("Invalid or ambiguous bogey spacing");
             }
             for (int row : pair) {

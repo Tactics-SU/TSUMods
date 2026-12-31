@@ -88,7 +88,7 @@ public final class TankMenu extends AbstractContainerMenu implements SectionView
                                                     && menu.containerId == msg.menu()
                                                     && msg.index() >= 0
                                                     && msg.index() < menu.contents.length) {
-                                                menu.contents[msg.index()] = msg.fluid();
+                                                menu.updateFluid(msg.index(), msg.fluid());
                                             }
                                         }));
     }
@@ -171,14 +171,14 @@ public final class TankMenu extends AbstractContainerMenu implements SectionView
         return true;
     }
 
-    final FluidStack[] contents;
-    final DataSlot selected = DataSlot.standalone();
+    private final FluidStack[] contents;
+    private final DataSlot selected = DataSlot.standalone();
     private final IFluidHandler[] handlers;
     private final Player player;
     private final Predicate<Player> valid;
     private final SimpleContainer vessels = new SimpleContainer(2);
 
-    final String sectionLabel;
+    private final String sectionLabel;
     final int divisions;
 
     TankMenu(int id, Inventory inv, IFluidHandler[] handlers, int focus, Predicate<Player> valid) {
@@ -420,5 +420,9 @@ public final class TankMenu extends AbstractContainerMenu implements SectionView
     @Override
     public FluidStack fluid(int index) {
         return contents[index];
+    }
+
+    void updateFluid(int index, FluidStack fluid) {
+        contents[index] = fluid.copy();
     }
 }

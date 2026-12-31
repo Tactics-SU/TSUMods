@@ -37,7 +37,7 @@ final class BinDisplay {
                 instanceof Bin.Store store)) {
             return;
         }
-        var stack = store.load.getStackInSlot(0);
+        var stack = store.displayedStack();
         var mc = Minecraft.getInstance();
         boolean count = Cargo.showsCount(engine.stock, cell / Layout.WIDTH, cell % Layout.WIDTH);
         float w = count ? .63f : .25f;

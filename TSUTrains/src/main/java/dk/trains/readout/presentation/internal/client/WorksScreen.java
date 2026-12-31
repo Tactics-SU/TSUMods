@@ -1,40 +1,27 @@
-package dk.trains.wagon.infrastructure.client;
+package dk.trains.readout.presentation.internal.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import dk.trains.readout.presentation.internal.client.CargoUi;
-import dk.trains.wagon.infrastructure.CargoEngine;
-import dk.trains.wagon.infrastructure.Livery;
-import dk.trains.wagon.infrastructure.Stock;
-import dk.trains.wagon.infrastructure.Works;
+import dk.trains.readout.presentation.internal.WorkbenchView;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.DyeColor;
-import net.neoforged.fml.ModList;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
-    static final Stock[][] GROUPS = {
-        {Stock.FRONT_DIESEL, Stock.DIESEL},
-        {Stock.COACH},
-        {Stock.TRAM},
-        {Stock.BOXCAR, Stock.BOX_TWIN, Stock.BOX_QUAD},
-        {Stock.TANKER, Stock.TWIN, Stock.QUAD},
-        {Stock.BATTERY, Stock.BATTERY_TWIN, Stock.BATTERY_QUAD},
-        {Stock.GOODS, Stock.GOODS_TWIN, Stock.GOODS_QUAD}
-    };
+public final class WorksScreen<M extends AbstractContainerMenu & WorkbenchView>
+        extends AbstractContainerScreen<M> {
     static final int GOLD = CargoUi.GOLD, INK = CargoUi.INK, GRAY = 0xff32424b, TEXT = CargoUi.TEXT;
-    final List<RunnableHit> hits = new ArrayList<>();
+    private final List<RunnableHit> hits = new ArrayList<>();
 
     record RunnableHit(int x, int y, int w, int h, Runnable run) {
         boolean has(double a, double b) {
@@ -42,11 +29,12 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
         }
     }
 
-    int zone;
-    public boolean inside;
-    Component hint;
+    private int zone;
+    private boolean inside;
 
-    public WorksScreen(Works.Menu menu, Inventory inv, Component title) {
+    private Component hint;
+
+    public WorksScreen(M menu, Inventory inv, Component title) {
         super(menu, inv, title);
         imageWidth = 316;
         imageHeight = 232;
@@ -57,8 +45,8 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
     }
 
     private void send(int id) {
-        if (id != Works.Menu.ME
-                && id != Works.Menu.BUILD
+        if (id != WorkbenchView.ME
+                && id != WorkbenchView.BUILD
                 && !menu.clickMenuButton(minecraft.player, id)) {
             return;
         }
@@ -68,10 +56,10 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
     private void pick(int x, int y) {
         String path =
                 "textures/gui/workbench/"
-                        + menu.selected().id
+                        + menu.selected().id()
                         + (menu.straight() ? "_straight" : "")
                         + (inside ? "_inside" : "");
-        for (int i = 0; i < Livery.channels(menu.selected()); i++) {
+        for (int i = 0; i < menu.selected().channels(); i++) {
             var resource = ResourceLocation.fromNamespaceAndPath("tsutrains", path + i + ".png");
             try (var stream = minecraft.getResourceManager().open(resource);
                     var image = NativeImage.read(stream)) {
@@ -159,23 +147,24 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         hits.clear();
         int a = mx - leftPos, b = my - topPos;
-        Stock stock = menu.selected();
-        boolean fresh = menu.input.isEmpty();
+        WorkbenchView.Vehicle stock = menu.selected();
+        boolean fresh = menu.fresh();
         boolean editable = menu.configurable();
-        if (zone >= Livery.channels(stock)) {
+        if (zone >= stock.channels()) {
             zone = 0;
         }
         var paint = menu.paint();
         g.drawString(font, title, 8, 4, GOLD, false);
         g.drawString(font, t("paint"), 181, 4, TEXT, false);
         var layout = menu.layout();
-        for (int i = 0; i <= GROUPS.length; i++) {
-            boolean mixed = i == GROUPS.length;
+        var groups = menu.groups();
+        for (int i = 0; i <= groups.size(); i++) {
+            boolean mixed = i == groups.size();
             if (mixed != (layout != null)) {
                 continue;
             }
-            Stock[] group = mixed ? new Stock[] {Stock.GOODS_QUAD} : GROUPS[i];
-            if (!Arrays.asList(group).contains(stock)) {
+            var group = mixed ? List.of(stock) : groups.get(i);
+            if (!group.contains(stock)) {
                 continue;
             }
             g.fill(7, 19, 171, 39, INK);
@@ -191,8 +180,9 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                                 first
                                         + Math.floorMod(
                                                 candidate - first + direction,
-                                                GROUPS.length + 1 - first);
-                    } while (candidate < GROUPS.length && !GROUPS[candidate][0].available());
+                                                groups.size() + 1 - first);
+                    } while (candidate < groups.size()
+                            && !groups.get(candidate).getFirst().available());
                     int next = candidate;
                     var hit =
                             new RunnableHit(
@@ -202,9 +192,11 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                                     20,
                                     () ->
                                             send(
-                                                    next == GROUPS.length
-                                                            ? Works.Menu.MIX
-                                                            : GROUPS[next][0].ordinal()));
+                                                    next == groups.size()
+                                                            ? WorkbenchView.MIX
+                                                            : groups.get(next)
+                                                                    .getFirst()
+                                                                    .ordinal()));
                     hits.add(hit);
                     boolean hover = hit.has(a, b);
                     if (hover) {
@@ -220,14 +212,10 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             if (mixed) {
                 for (int k = 0; k < 4; k++) {
                     int x = 7 + 41 * k, index = k;
-                    var type = layout.at(k);
+
                     g.fill(x, 42, x + 40, 97, INK);
                     g.drawCenteredString(font, Integer.toString(k + 1), x + 20, 46, GOLD);
-                    g.renderItem(
-                            CargoEngine.shape(
-                                    type.item.get().getDefaultInstance(), menu.straight()),
-                            x + 12,
-                            57);
+                    g.renderItem(menu.sectionIcon(k), x + 12, 57);
                     button(
                             g,
                             x,
@@ -237,14 +225,14 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                             t("module." + layout.kind(k)),
                             false,
                             editable,
-                            () -> send(Works.Menu.CHANGE + index));
+                            () -> send(WorkbenchView.CHANGE + index));
                     if (a >= x && a < x + 40 && b >= 42 && b < 97) {
                         hint = t(editable ? "cycle" : "module." + layout.kind(k));
                     }
                     if (editable) {
                         hits.add(
                                 new RunnableHit(
-                                        x, 42, 40, 35, () -> send(Works.Menu.CHANGE + index)));
+                                        x, 42, 40, 35, () -> send(WorkbenchView.CHANGE + index)));
                     }
                 }
                 for (int k = 0; k < 2; k++) {
@@ -259,19 +247,19 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                             t(layout.joined(k) ? "split" : "join"),
                             layout.joined(k),
                             editable && same,
-                            () -> send(Works.Menu.JOIN + half));
+                            () -> send(WorkbenchView.JOIN + half));
                     if (!same && a >= 7 + 82 * k && a < 88 + 82 * k && b >= 100 && b < 114) {
                         hint = t("same");
                     }
                 }
-            } else if (group.length == 1) {
+            } else if (group.size() == 1) {
                 var seats = t("seats." + i);
                 g.drawString(font, seats, 89 - font.width(seats) / 2, 103, TEXT, false);
             } else {
-                int w = 165 / group.length;
-                for (int k = 0; k < group.length; k++) {
-                    Stock s = group[k];
-                    var label = group.length == 2 ? t("cab." + k) : t("sections." + k);
+                int w = 165 / group.size();
+                for (int k = 0; k < group.size(); k++) {
+                    var s = group.get(k);
+                    var label = group.size() == 2 ? t("cab." + k) : t("sections." + k);
                     button(
                             g,
                             7 + w * k,
@@ -286,23 +274,17 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             }
             break;
         }
-        if (Livery.channels(stock) < 5) {
+        if (stock.channels() < 5) {
             inside = false;
         }
         if (layout == null) {
             preview(g, stock, paint, inside, menu.straight(), 7, 42, 164, 55);
         }
         if (editable && layout != null && !layout.mixed() && layout.joined(0)) {
-            var whole =
-                    switch (layout.kind(0)) {
-                        case 0 -> Stock.TANKER;
-                        case 1 -> Stock.BOXCAR;
-                        case 2 -> Stock.GOODS;
-                        default -> Stock.BATTERY;
-                    };
-            button(g, 110, 119, 61, 15, t("whole"), false, true, () -> send(whole.ordinal()));
+            int whole = menu.wholeButton(layout.kind(0));
+            button(g, 110, 119, 61, 15, t("whole"), false, true, () -> send(whole));
         }
-        if (Livery.channels(stock) == 5) {
+        if (stock.channels() == 5) {
             button(
                     g,
                     118,
@@ -318,7 +300,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
         if (a >= (fresh ? 8 : 28) && a < 108 && b >= 118 && b < 136) {
             hint = t(fresh ? "insert" : editable ? "change.hint" : "paint.hint");
         }
-        for (int i = 0; i < Livery.channels(stock); i++) {
+        for (int i = 0; i < stock.channels(); i++) {
             int y = 19 + i * 15, j = i;
             button(
                     g,
@@ -333,7 +315,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                         zone = j;
                         inside = j == 4;
                     });
-            g.fill(295, y + 2, 306, y + 12, PaintModels.rgb(i, paint.color(i)));
+            g.fill(295, y + 2, 306, y + 12, TrainColors.rgb(i, paint.color(i)));
         }
         if (stock.cargo()) {
             button(
@@ -345,7 +327,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                     t("ends.slope"),
                     !menu.straight(),
                     editable,
-                    () -> send(Works.Menu.SLOPE));
+                    () -> send(WorkbenchView.SLOPE));
             button(
                     g,
                     245,
@@ -355,7 +337,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                     t("ends.flat"),
                     menu.straight(),
                     editable,
-                    () -> send(Works.Menu.FLAT));
+                    () -> send(WorkbenchView.FLAT));
             if (a >= 180 && a < 308 && b >= 79 && b < 93) {
                 hint = t(a < 244 ? "ends.slope.hint" : "ends.flat.hint");
             }
@@ -366,25 +348,20 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             if (paint.color(zone) == dye) {
                 g.fill(x - 1, y - 1, x + 15, y + 15, 0xffffffff);
             }
-            g.fill(x, y, x + 14, y + 14, PaintModels.rgb(zone, dye));
+            g.fill(x, y, x + 14, y + 14, TrainColors.rgb(zone, dye));
             var hit = new RunnableHit(x, y, 14, 14, () -> send(16 + zone * 16 + dye.getId()));
             hits.add(hit);
             if (hit.has(a, b)) {
                 hint = Component.translatable("color.minecraft." + dye.getName());
             }
         }
-        button(g, 258, 1, 50, 14, t("reset"), false, true, () -> send(Works.Menu.RESET));
-        for (int i = 0; i < Works.Menu.PALETTES.length; i++) {
+        button(g, 258, 1, 50, 14, t("reset"), false, true, () -> send(WorkbenchView.RESET));
+        for (int i = 0; i < menu.paletteCount(); i++) {
             int x = 180 + 26 * i, preset = i;
             for (int j = 0; j < 3; j++) {
-                g.fill(
-                        x + 8 * j,
-                        133,
-                        x + 8 * j + 8,
-                        145,
-                        PaintModels.rgb(j, DyeColor.byId(Works.Menu.PALETTES[i][j])));
+                g.fill(x + 8 * j, 133, x + 8 * j + 8, 145, TrainColors.rgb(j, menu.preset(i, j)));
             }
-            var hit = new RunnableHit(x, 132, 24, 14, () -> send(Works.Menu.PRESET + preset));
+            var hit = new RunnableHit(x, 132, 24, 14, () -> send(WorkbenchView.PRESET + preset));
             hits.add(hit);
             if (hit.has(a, b)) {
                 hint = t("preset");
@@ -393,11 +370,11 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
         var bill = menu.preview();
         var status = menu.status();
         var message =
-                status == Works.Menu.Status.NONE
+                status == WorkbenchView.Status.NONE
                         ? t(menu.wired() ? "parts.wired" : "parts")
                         : t("me." + status.name().toLowerCase(Locale.ROOT));
         g.drawString(
-                font, message, 180, 152, status == Works.Menu.Status.NONE ? TEXT : GOLD, false);
+                font, message, 180, 152, status == WorkbenchView.Status.NONE ? TEXT : GOLD, false);
         g.drawString(font, t("inventory"), 9, 137, 0xffb7c8ce, false);
         if (menu.wired() && a >= 180 && a < 308 && b >= 149 && b < 163) {
             hint = t("wired.hint");
@@ -452,7 +429,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             }
         }
         g.pose().popPose();
-        boolean wireless = Works.Menu.hasMe() && ModList.get().isLoaded("ae2wtlib");
+        boolean wireless = menu.wireless();
         button(
                 g,
                 180,
@@ -462,7 +439,7 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
                 t(fresh ? "build" : editable ? "apply" : "repaint"),
                 bill.ready(),
                 bill.ready(),
-                () -> send(Works.Menu.BUILD));
+                () -> send(WorkbenchView.BUILD));
         if (!bill.ready() && a >= 180 && a < (wireless ? 276 : 308) && b >= 205 && b < 223) {
             hint =
                     t(
@@ -476,16 +453,16 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             return;
         }
         boolean request = !bill.parts().isEmpty() && menu.getCarried().isEmpty();
-        button(g, 280, 205, 28, 18, t("me"), false, request, () -> send(Works.Menu.ME));
+        button(g, 280, 205, 28, 18, t("me"), false, request, () -> send(WorkbenchView.ME));
         if (a >= 280 && a < 308 && b >= 205 && b < 223) {
-            hint = t(status == Works.Menu.Status.TERMINAL ? "me.enable" : "me.hint");
+            hint = t(status == WorkbenchView.Status.TERMINAL ? "me.enable" : "me.hint");
         }
     }
 
-    static void preview(
+    public static void preview(
             GuiGraphics g,
-            Stock stock,
-            Livery paint,
+            WorkbenchView.Vehicle stock,
+            WorkbenchView.Paint paint,
             boolean inside,
             boolean straight,
             int x,
@@ -494,12 +471,12 @@ public final class WorksScreen extends AbstractContainerScreen<Works.Menu> {
             int height) {
         String path =
                 "textures/gui/workbench/"
-                        + stock.id
+                        + stock.id()
                         + (straight ? "_straight" : "")
                         + (inside ? "_inside" : "");
         RenderSystem.enableBlend();
         for (int layer = 0; layer < 6; layer++) {
-            int color = layer == 5 ? 0xffffffff : PaintModels.rgb(layer, paint.color(layer));
+            int color = layer == 5 ? 0xffffffff : TrainColors.rgb(layer, paint.color(layer));
             g.setColor(
                     ((color >> 16) & 255) / 255f,
                     ((color >> 8) & 255) / 255f,

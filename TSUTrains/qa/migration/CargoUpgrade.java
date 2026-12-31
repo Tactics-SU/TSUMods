@@ -62,7 +62,7 @@ public class CargoUpgrade {
                     "overload");
             h.assertTrue(
                     bulk.load.getStackInSlot(0).getCount() == 51200
-                            && cell.energy == 25600000
+                            && cell.storedEnergy() == 25600000
                             && tank.getTankInventory().getFluidAmount() == 256000,
                     "cargo amounts");
             System.out.println("MIGRATION restored all four cargo types");

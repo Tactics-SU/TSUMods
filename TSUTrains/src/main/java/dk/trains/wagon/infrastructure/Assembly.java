@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import dk.trains.readout.presentation.internal.WorkbenchView;
 import dk.trains.wagon.application.Materials;
 import dk.trains.wagon.domain.AssemblyCredit;
 
@@ -34,6 +35,17 @@ import java.util.function.Supplier;
 /** Station-only recipes. A requirement can span several stacks of the same item or tag. */
 public record Assembly(List<SizedIngredient> parts, List<Integer> areas, ItemStack result)
         implements Recipe<RecipeInput> {
+    public Assembly {
+        parts = List.copyOf(parts);
+        areas = List.copyOf(areas);
+        result = result.copy();
+    }
+
+    @Override
+    public ItemStack result() {
+        return result.copy();
+    }
+
     static final DeferredRegister<RecipeType<?>> TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, "tsutrains");
     static final Supplier<RecipeType<Assembly>> TYPE =
@@ -105,7 +117,7 @@ public record Assembly(List<SizedIngredient> parts, List<Integer> areas, ItemSta
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider lookup) {
-        return result;
+        return result.copy();
     }
 
     @Override
@@ -138,7 +150,8 @@ public record Assembly(List<SizedIngredient> parts, List<Integer> areas, ItemSta
     }
 
     public record Bill(
-            List<SizedIngredient> parts, List<Integer> spent, List<Integer> have, boolean ready) {
+            List<SizedIngredient> parts, List<Integer> spent, List<Integer> have, boolean ready)
+            implements WorkbenchView.Estimate {
         public Bill {
             parts = List.copyOf(parts);
             spent = List.copyOf(spent);

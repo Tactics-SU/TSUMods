@@ -79,7 +79,11 @@ public final class Bin extends Block implements EntityBlock {
     }
 
     public static final class Store extends BlockEntity {
-        public final Load load;
+        final Load load;
+
+        public ItemStack displayedStack() {
+            return load.getStackInSlot(0).copy();
+        }
 
         Store(BlockPos pos, BlockState state) {
             super(Trains.STORE.get(), pos, state);

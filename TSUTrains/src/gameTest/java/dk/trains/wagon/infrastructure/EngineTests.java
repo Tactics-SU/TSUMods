@@ -384,7 +384,7 @@ public class EngineTests {
                 if (Stock.BATTERY.available()) {
                     var battery = (Battery.Store) level.getBlockEntity(cell);
                     h.assertTrue(
-                            battery.energy == 79
+                            battery.storedEnergy() == 79
                                     && battery.capacity()
                                             == TrainConfig.energy() / (layout.joined(1) ? 2 : 4),
                             "charge");
@@ -802,7 +802,8 @@ public class EngineTests {
                                                             (Battery.Store) level.getBlockEntity(p);
                                                     h.assertTrue(
                                                             store != null
-                                                                    && store.energy == expected[i],
+                                                                    && store.storedEnergy()
+                                                                            == expected[i],
                                                             "FE remount " + i);
                                                     store.set(0);
                                                 }
@@ -1288,7 +1289,7 @@ public class EngineTests {
                                                                                     i));
                                                     var hold = loads[i] = store.load;
                                                     h.assertTrue(
-                                                            store.visible == 2
+                                                            store.visibleGroups() == 2
                                                                     && hold.getStackInSlot(0)
                                                                                     .getCount()
                                                                             == i + 1

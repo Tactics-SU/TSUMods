@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 public final class GoodsRenderer implements BlockEntityRenderer<Goods.Store> {
-    static final PartialModel[] MODELS =
+    private static final PartialModel[] MODELS =
             IntStream.range(0, 5)
                     .mapToObj(
                             i ->
@@ -87,7 +87,7 @@ public final class GoodsRenderer implements BlockEntityRenderer<Goods.Store> {
             MultiBufferSource buffers,
             int light,
             int overlay) {
-        if (store.visible == 0) {
+        if (store.visibleGroups() == 0) {
             return;
         }
         var floor = store.getLevel().getBlockState(store.getBlockPos().below());
@@ -110,7 +110,7 @@ public final class GoodsRenderer implements BlockEntityRenderer<Goods.Store> {
         int bays = 4 / store.getBlockState().getValue(Bin.COUNT);
         int start = Engine.cell(floor) % Layout.AREA / Layout.WIDTH / 5;
         // Spread the first layer across the section before stacking the second.
-        for (int i = 0; i < store.visible; i++) {
+        for (int i = 0; i < store.visibleGroups(); i++) {
             int bay = i % bays, group = i / bays, layer = group / 4;
             int side = (group % 2 == 0 ? 1 : -1);
             int end = (group % 4 == 0 || group % 4 == 3 ? -1 : 1);

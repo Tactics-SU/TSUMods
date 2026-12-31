@@ -120,7 +120,7 @@ public final class BinMenu extends AbstractContainerMenu implements SectionView 
     final SimpleContainerData counts;
     final Predicate<Player> valid;
 
-    final String sectionLabel;
+    private final String sectionLabel;
     final int divisions;
 
     BinMenu(int id, Inventory inv, Bin.Load[] loads, int focus, Predicate<Player> valid) {

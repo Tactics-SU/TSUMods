@@ -1,17 +1,18 @@
-package dk.trains.wagon.infrastructure.client;
+package dk.trains.readout.presentation.internal.client;
 
-import dk.trains.readout.presentation.internal.client.CargoUi;
-import dk.trains.wagon.infrastructure.GoodsMenu;
+import dk.trains.readout.presentation.internal.GoodsView;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 
 import java.util.Locale;
 
-public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
+public final class GoodsScreen<M extends AbstractContainerMenu & GoodsView>
+        extends AbstractContainerScreen<M> {
     public enum Size {
         S(12, 5),
         M(18, 7),
@@ -37,8 +38,8 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
             TEXT = 0xffedf2f2,
             MUTED = 0xffaac2c6,
             BUTTON = 0xff3b5059;
-    Size size;
-    int choices;
+    private Size size;
+    private int choices;
 
     private int switchX() {
         return imageWidth - 6 - 21 * choices;
@@ -48,19 +49,19 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
         return choices > 1 && x >= switchX() && x < imageWidth - 6 && y >= 2 && y < 18;
     }
 
-    EditBox search;
+    private EditBox search;
     private final int[] filtered;
     private final int[] matches = new int[4];
     private final int[] occupied = new int[4];
     private int count, section = -1, revision = -1;
-    int row;
+    private int row;
     private int grab = -1;
     private boolean pressedControl;
     private String query = "";
 
-    public GoodsScreen(GoodsMenu menu, Inventory inv, Component title) {
+    public GoodsScreen(M menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        filtered = new int[menu.sectionSize];
+        filtered = new int[menu.sectionSize()];
     }
 
     @Override
@@ -82,7 +83,7 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
         grab = -1;
         hoveredSlot = null;
         String old = search == null ? "" : search.getValue();
-        int left = 8 + menu.loads.length * 24;
+        int left = 8 + menu.sectionCount() * 24;
         search =
                 addRenderableWidget(
                         new EditBox(
@@ -106,7 +107,7 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
         int x = imageWidth / 2 - 80;
         for (int i = 0; i < 36; i++) {
             menu.position(
-                    menu.totalSlots + i,
+                    menu.totalSlots() + i,
                     x + i % 9 * 18,
                     imageHeight - 84 + i / 9 * 18 + (i >= 27 ? 4 : 0));
         }
@@ -119,15 +120,15 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
             section = menu.section();
             row = 0;
         }
-        revision = menu.revision;
+        revision = menu.revision();
         count = 0;
-        for (int s = 0; s < menu.loads.length; s++) {
+        for (int s = 0; s < menu.sectionCount(); s++) {
             occupied[s] = matches[s] = 0;
-            for (int j = 0; j < menu.sectionSize; j++) {
-                if (j >= menu.loads[s].limit && menu.loads[s].getStackInSlot(j).isEmpty()) {
+            for (int j = 0; j < menu.sectionSize(); j++) {
+                if (menu.isPadding(s, j)) {
                     continue;
                 }
-                int id = s * menu.sectionSize + j;
+                int id = s * menu.sectionSize() + j;
                 var stack = menu.getSlot(id).getItem();
                 if (!stack.isEmpty()) {
                     occupied[s]++;
@@ -156,8 +157,8 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
     private void positionSlots() {
         hoveredSlot = null;
         row = Math.clamp(row, 0, maxRow());
-        for (int i = 0; i < menu.totalSlots; i++) {
-            ((GoodsMenu.CargoSlot) menu.getSlot(i)).visible = false;
+        for (int i = 0; i < menu.totalSlots(); i++) {
+            menu.hideCargoSlot(i);
         }
         int offset = row * size.columns;
         for (int i = 0; i < size.columns * size.rows && offset + i < count; i++) {
@@ -169,8 +170,8 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
     }
 
     private void nextMatch() {
-        for (int step = 1; step < menu.loads.length; step++) {
-            int next = (section + step) % menu.loads.length;
+        for (int step = 1; step < menu.sectionCount(); step++) {
+            int next = (section + step) % menu.sectionCount();
             if (matches[next] > 0) {
                 send(next);
                 return;
@@ -270,13 +271,13 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
                 return true;
             }
             if (b >= 22 && b < 41) {
-                if (a >= 7 && a < 7 + menu.loads.length * 24) {
+                if (a >= 7 && a < 7 + menu.sectionCount() * 24) {
                     send((a - 7) / 24);
                     pressedControl = true;
                     return true;
                 }
                 if (a >= imageWidth - 57 && a < imageWidth - 7) {
-                    send(GoodsMenu.SORT);
+                    send(GoodsView.SORT);
                     pressedControl = true;
                     return true;
                 }
@@ -309,7 +310,7 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
 
     @Override
     public void render(GuiGraphics g, int x, int y, float partial) {
-        if (!isQuickCrafting && (section != menu.section() || revision != menu.revision)) {
+        if (!isQuickCrafting && (section != menu.section() || revision != menu.revision())) {
             refresh();
         }
         super.render(g, x, y, partial);
@@ -319,13 +320,13 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
             var choice = Size.values()[(a - switchX()) / 21];
             String dimensions = choice.columns + " × " + choice.rows;
             g.renderTooltip(font, Component.literal(dimensions), x, y);
-        } else if (a >= 7 && a < 7 + menu.loads.length * 24 && b >= 22 && b < 41) {
+        } else if (a >= 7 && a < 7 + menu.sectionCount() * 24 && b >= 22 && b < 41) {
             int s = (a - 7) / 24;
             g.renderTooltip(
                     font,
                     Component.translatable("tsutrains.goods.section")
                             .append(" " + (s + 1) + " · ")
-                            .append(CargoUi.amount(occupied[s], menu.loads[s].limit)),
+                            .append(CargoUi.amount(occupied[s], menu.limit(s))),
                     x,
                     y);
         }
@@ -336,14 +337,14 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
         g.drawString(font, title, 8, 6, TEXT, false);
         String stats =
                 query.isEmpty()
-                        ? occupied[section] + " / " + menu.loads[section].limit
+                        ? occupied[section] + " / " + menu.limit(section)
                         : matches[section] + " / " + occupied[section];
         g.drawString(
                 font,
                 stats,
                 (choices > 1 ? switchX() - 8 : imageWidth - 8) - font.width(stats),
                 6,
-                occupied[section] > menu.loads[section].limit ? CargoUi.OVER : TEXT,
+                occupied[section] > menu.limit(section) ? CargoUi.OVER : TEXT,
                 false);
         for (int i = 0; choices > 1 && i < choices; i++) {
             var choice = Size.values()[i];
@@ -352,17 +353,17 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
             g.fill(x, 3, x + 19, 17, active ? GOLD : 0xff20454c);
             g.drawCenteredString(font, choice.name(), x + 10, 6, active ? INK : TEXT);
         }
-        for (int i = 0; i < menu.loads.length; i++) {
+        for (int i = 0; i < menu.sectionCount(); i++) {
             int x = 7 + i * 24;
             g.fill(x, 22, x + 22, 41, i == section ? TEAL : BUTTON);
             g.drawCenteredString(
                     font,
-                    menu.sectionLabel == null ? "" + (i + 1) : menu.sectionLabel,
+                    menu.label(i),
                     x + 11,
                     27,
                     query.isEmpty() || matches[i] > 0 ? TEXT : MUTED);
             g.fill(x, 39, x + 22, 41, INK);
-            g.fill(x, 39, x + 22 * menu.loads[i].groups() / menu.loads[i].maxGroups, 41, GOLD);
+            g.fill(x, 39, x + 22 * menu.groups(i) / menu.maxGroups(i), 41, GOLD);
         }
         g.fill(imageWidth - 57, 22, imageWidth - 7, 41, BUTTON);
         g.drawCenteredString(
@@ -404,5 +405,21 @@ public final class GoodsScreen extends AbstractContainerScreen<GoodsMenu> {
                 g.fill(sx, sy, sx + 16, sy + 16, INK);
             }
         }
+    }
+
+    Size gridSize() {
+        return size;
+    }
+
+    int gridChoices() {
+        return choices;
+    }
+
+    int firstRow() {
+        return row;
+    }
+
+    void setSearch(String value) {
+        search.setValue(value);
     }
 }

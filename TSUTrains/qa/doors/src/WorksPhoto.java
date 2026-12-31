@@ -1,6 +1,6 @@
 package dk.trains.wagon.infrastructure;
 
-import dk.trains.wagon.infrastructure.client.WorksScreen;
+import dk.trains.readout.presentation.internal.client.WorksScreen;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -19,7 +19,7 @@ final class WorksPhoto extends Loop06 {
     static final Set<String> seen = new HashSet<>();
 
     static void client(Minecraft mc, int n) {
-        if (tram && mc.screen instanceof WorksScreen screen) {
+        if (tram && mc.screen instanceof WorksScreen<?> screen) {
             int x = (screen.width - 316) / 2, y = (screen.height - 232) / 2;
             if (n >= 150 && seen.add("left")) {
                 screen.mouseClicked(x + 15, y + 29, 0);
@@ -60,11 +60,11 @@ final class WorksPhoto extends Loop06 {
         if (extraGap > 0
                 && modular
                 && n >= 186
-                && mc.screen instanceof WorksScreen screen
+                && mc.screen instanceof WorksScreen<?> screen
                 && seen.add("flat")) {
             screen.mouseClicked((screen.width - 316) / 2 + 265, (screen.height - 232) / 2 + 85, 0);
         }
-        if (extraGap > 0 && modular && n >= 210 && mc.screen instanceof WorksScreen screen) {
+        if (extraGap > 0 && modular && n >= 210 && mc.screen instanceof WorksScreen<?> screen) {
             if (!screen.getMenu().getCarried().isEmpty() && seen.add("insert")) {
                 mc.gameMode.handleInventoryMouseClick(
                         screen.getMenu().containerId, 0, 0, ClickType.PICKUP, mc.player);
@@ -117,10 +117,10 @@ final class WorksPhoto extends Loop06 {
                     mc.getMainRenderTarget(),
                     System.out::println);
         }
-        if (n >= 186 && mc.screen instanceof WorksScreen screen && seen.add("section")) {
-            screen.inside = true;
+        if (n >= 186 && mc.screen instanceof WorksScreen<?> screen && seen.add("section")) {
+            screen.mouseClicked(screen.getGuiLeft() + 130, screen.getGuiTop() + 125, 0);
         }
-        if (n >= 201 && mc.screen instanceof WorksScreen screen && seen.add("craft")) {
+        if (n >= 201 && mc.screen instanceof WorksScreen<?> screen && seen.add("craft")) {
             screen.mouseClicked((screen.width - 316) / 2 + 210, (screen.height - 232) / 2 + 212, 0);
         }
     }

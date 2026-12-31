@@ -97,18 +97,18 @@ public class RecipeTests {
                 new GoodsMenu(3, a.getInventory(), new Goods.Load[] {loads[2]}, 2, 4, p -> true);
         h.assertTrue(
                 single.section() == 0
-                        && single.sectionLabel.equals("3")
-                        && single.totalSlots == quarter,
+                        && single.label(0).equals("3")
+                        && single.totalSlots() == quarter,
                 "mixed goods label");
         a.getInventory().setItem(9, new ItemStack(Items.DIAMOND, 64));
-        single.quickMoveStack(a, single.totalSlots);
+        single.quickMoveStack(a, single.totalSlots());
         h.assertTrue(loads[2].getStackInSlot(0).getCount() == 64, "mixed goods shift");
         loads[2].setStackInSlot(0, ItemStack.EMPTY);
         var left = new GoodsMenu(1, a.getInventory(), loads, 2, p -> true);
         var right = new GoodsMenu(2, b.getInventory(), loads, 2, p -> true);
         var click = ClickType.PICKUP;
         a.getInventory().setItem(9, new ItemStack(Items.DIAMOND, 64));
-        left.quickMoveStack(a, left.totalSlots);
+        left.quickMoveStack(a, left.totalSlots());
         h.assertTrue(
                 loads[2].getStackInSlot(0).getCount() == 64 && loads[1].groups() == 0,
                 "shift section");
@@ -296,7 +296,7 @@ public class RecipeTests {
                 .setPlacedBy(level, pos, state, player, Works.ITEM.get().getDefaultInstance());
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5);
         var display = (Works.Display) level.getBlockEntity(pos);
-        h.assertTrue(display != null && display.sample.isEmpty(), "new station");
+        h.assertTrue(display != null && display.sample().isEmpty(), "new station");
         var menu = new Works.Menu(1, inv, ContainerLevelAccess.create(level, pos));
         var other =
                 new FakePlayer(level, new GameProfile(UUID.randomUUID(), "WorksQA2")) {
@@ -330,16 +330,17 @@ public class RecipeTests {
         var savedLayout = new Works.Display(pos, state);
         savedLayout.loadWithComponents(
                 display.getUpdateTag(player.registryAccess()), player.registryAccess());
-        h.assertTrue(ItemStack.matches(modular, savedLayout.sample), "mixed preview persistence");
+        savedLayout.sample().setCount(0);
+        h.assertTrue(ItemStack.matches(modular, savedLayout.sample()), "mixed preview persistence");
         menu.setCarried(ItemStack.EMPTY);
-        menu.input.setItem(0, modular);
+        menu.getSlot(0).set(modular);
         h.assertTrue(
                 !menu.cost().ready() && !menu.clickMenuButton(player, Stock.COACH.ordinal()),
                 "no unchanged or passenger conversion");
         h.assertTrue(
                 menu.clickMenuButton(player, Works.Menu.CHANGE) && menu.layout().kind(0) == 1,
                 "edit existing layout");
-        menu.input.setItem(0, modular.copy());
+        menu.getSlot(0).set(modular.copy());
         h.assertTrue(
                 menu.straight()
                         && menu.clickMenuButton(player, Works.Menu.SLOPE)
@@ -347,14 +348,12 @@ public class RecipeTests {
                         && menu.cost().parts().isEmpty(),
                 "change ends without extra materials");
         h.assertTrue(
-                menu.clickMenuButton(player, Works.Menu.BUILD)
-                        && inv.isEmpty()
-                        && menu.input.isEmpty(),
+                menu.clickMenuButton(player, Works.Menu.BUILD) && inv.isEmpty() && menu.fresh(),
                 "apply ends");
         h.assertTrue(
                 Sections.of(menu.getCarried()).code() == Sections.initial(), "preserve layout");
         menu.setCarried(ItemStack.EMPTY);
-        menu.input.setItem(0, Stock.GOODS.item.get().getDefaultInstance());
+        menu.getSlot(0).set(Stock.GOODS.item.get().getDefaultInstance());
         h.assertTrue(
                 menu.clickMenuButton(player, Stock.GOODS_QUAD.ordinal())
                         && menu.cost().parts().size() == 1
@@ -363,7 +362,7 @@ public class RecipeTests {
                 "pay only chain difference");
         inv.add(new ItemStack(Items.CHAIN, 3));
         h.assertTrue(menu.clickMenuButton(player, Works.Menu.BUILD) && inv.isEmpty(), "upgrade");
-        menu.input.setItem(0, menu.getCarried());
+        menu.getSlot(0).set(menu.getCarried());
         menu.setCarried(ItemStack.EMPTY);
         menu.clickMenuButton(player, Stock.GOODS.ordinal());
         h.assertTrue(
@@ -463,14 +462,15 @@ public class RecipeTests {
                         "intermediate");
                 supply(inv, stack, part.count());
             }
-            var previous = display.sample.copy();
+            var previous = display.sample();
             var last = inv.removeItem(0, 1);
             int before = inv.countItem(last.getItem());
             h.assertTrue(
                     !menu.clickMenuButton(player, Works.Menu.BUILD)
                             && inv.countItem(last.getItem()) == before,
                     "short bill");
-            h.assertTrue(ItemStack.matches(previous, display.sample), "failed build changed model");
+            h.assertTrue(
+                    ItemStack.matches(previous, display.sample()), "failed build changed model");
             inv.add(last);
             h.assertTrue(
                     menu.clickMenuButton(player, Works.Menu.BUILD)
@@ -479,7 +479,8 @@ public class RecipeTests {
                             && !menu.clickMenuButton(player, Works.Menu.BUILD),
                     "build " + stock);
             h.assertTrue(
-                    ItemStack.matches(display.sample, menu.getCarried()), "wrong display " + stock);
+                    ItemStack.matches(display.sample(), menu.getCarried()),
+                    "wrong display " + stock);
             menu.setCarried(ItemStack.EMPTY);
         }
         h.assertTrue(
@@ -489,12 +490,12 @@ public class RecipeTests {
                         && other.getInventory().isEmpty()
                         && menu.getCarried().isEmpty()
                         && inv.isEmpty()
-                        && ItemStack.matches(display.sample, second.getCarried()),
+                        && ItemStack.matches(display.sample(), second.getCarried()),
                 "independent station bills and shared display");
         second.setCarried(ItemStack.EMPTY);
         var original = Stock.COACH.item.get().getDefaultInstance();
         original.set(DataComponents.CUSTOM_NAME, Component.literal("QA"));
-        menu.input.setItem(0, original);
+        menu.getSlot(0).set(original);
         h.assertTrue(
                 !menu.clickMenuButton(player, Stock.TRAM.ordinal())
                         && !menu.clickMenuButton(player, 127),
@@ -502,6 +503,8 @@ public class RecipeTests {
         menu.clickMenuButton(player, 32 + DyeColor.RED.getId());
         var stripe = menu.cost();
         var coach = (Assembly) manager.byKey(id(Stock.COACH.id)).orElseThrow().value();
+        coach.result().setCount(0);
+        h.assertTrue(coach.result().is(Stock.COACH.item.get()), "recipe snapshot leaked");
         h.assertTrue(
                 stripe.parts().size() == 1
                         && stripe.parts().getFirst().count()
@@ -525,9 +528,7 @@ public class RecipeTests {
                 "atomic cost");
         inv.add(new ItemStack(Items.RED_DYE));
         h.assertTrue(
-                menu.clickMenuButton(player, Works.Menu.BUILD)
-                        && inv.isEmpty()
-                        && menu.input.isEmpty(),
+                menu.clickMenuButton(player, Works.Menu.BUILD) && inv.isEmpty() && menu.fresh(),
                 "repaint");
         var output = menu.getCarried();
         h.assertTrue(
@@ -538,9 +539,9 @@ public class RecipeTests {
         restored.loadWithComponents(
                 display.getUpdateTag(player.registryAccess()), player.registryAccess());
         h.assertTrue(
-                restored.sample.is(Stock.COACH.item.get())
-                        && Livery.of(restored.sample).equals(menu.paint())
-                        && !restored.sample.has(DataComponents.CUSTOM_NAME),
+                restored.sample().is(Stock.COACH.item.get())
+                        && Livery.of(restored.sample()).equals(menu.paint())
+                        && !restored.sample().has(DataComponents.CUSTOM_NAME),
                 "display persistence");
         var saved = output.save(player.registryAccess());
         h.assertTrue(
@@ -549,7 +550,7 @@ public class RecipeTests {
                         ItemStack.parseOptional(player.registryAccess(), (CompoundTag) saved)),
                 "livery persistence");
         menu.setCarried(ItemStack.EMPTY);
-        menu.input.setItem(0, output);
+        menu.getSlot(0).set(output);
         menu.removed(player);
         h.assertTrue(inv.countItem(Stock.COACH.item.get()) == 1, "returned on close");
         level.destroyBlock(pos.east(), false);

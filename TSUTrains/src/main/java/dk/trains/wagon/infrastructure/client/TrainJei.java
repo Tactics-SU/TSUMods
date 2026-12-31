@@ -1,5 +1,6 @@
 package dk.trains.wagon.infrastructure.client;
 
+import dk.trains.readout.presentation.internal.client.WorksScreen;
 import dk.trains.wagon.infrastructure.Assembly;
 import dk.trains.wagon.infrastructure.CargoEngine;
 import dk.trains.wagon.infrastructure.Livery;

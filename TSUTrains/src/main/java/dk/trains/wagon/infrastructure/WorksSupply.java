@@ -113,8 +113,7 @@ final class WorksSupply {
                 }
                 mask |= 1 << side.ordinal();
             }
-            if (mask != connections) {
-                connections = mask;
+            if (updateConnections(mask)) {
                 level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
             }
         }

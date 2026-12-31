@@ -1,19 +1,22 @@
 allprojects { p ->
- afterEvaluate {
-    def fixture=new File(p.property('fixtureDir'),'CargoUpgrade.java')
-    if (p.hasProperty('writeLegacy')) {
-        def legacy = p.layout.buildDirectory.dir('legacy-fixture')
-        def prepare = tasks.register('prepareLegacyFixture', Sync) {
-            from fixture
-            into legacy
-            filter { line -> line.replace('package dk.trains.wagon.infrastructure;', 'package dk.trains;') }
+    afterEvaluate {
+        def fixture=new File(p.property('fixtureDir'),'CargoUpgrade.java')
+        if (p.hasProperty('writeLegacy')) {
+            def legacy = p.layout.buildDirectory.dir('legacy-fixture')
+            def prepare = tasks.register('prepareLegacyFixture', Sync) {
+                from fixture
+                into legacy
+                filter { line ->
+                    line.replace('package dk.trains.wagon.infrastructure;', 'package dk.trains;')
+                        .replace('cell.storedEnergy()', 'cell.energy')
+                }
+            }
+            sourceSets.main.java.srcDir prepare
+        } else {
+            sourceSets.main.java.srcDir fixture.parentFile
         }
-        sourceSets.main.java.srcDir prepare
-    } else {
-        sourceSets.main.java.srcDir fixture.parentFile
+        neoForge.runs.gameTestServer.systemProperty 'qa.snapshot',p.property('snapshot')
+        neoForge.runs.gameTestServer.systemProperty 'qa.writeLegacy',p.hasProperty('writeLegacy').toString()
+        jar.enabled=false
     }
-    neoForge.runs.gameTestServer.systemProperty 'qa.snapshot',p.property('snapshot')
-    neoForge.runs.gameTestServer.systemProperty 'qa.writeLegacy',p.hasProperty('writeLegacy').toString()
-    jar.enabled=false
- }
 }

@@ -1,4 +1,4 @@
-package dk.trains.wagon.infrastructure.client;
+package dk.trains.readout.presentation.internal.client;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;

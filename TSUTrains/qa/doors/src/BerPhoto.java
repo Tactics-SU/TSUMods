@@ -107,7 +107,9 @@ public class BerPhoto {
                         try {
                             var l = server.overworld();
                             var pl = server.getPlayerList().getPlayer(id);
-                            pl.setGameMode(GameType.SPECTATOR);
+                            if (!Boolean.getBoolean("qa.ui")) {
+                                pl.setGameMode(GameType.SPECTATOR);
+                            }
                             pl.teleportTo(0.5, -50, 0.5);
                             l.setDayTime(4000);
                             l.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);

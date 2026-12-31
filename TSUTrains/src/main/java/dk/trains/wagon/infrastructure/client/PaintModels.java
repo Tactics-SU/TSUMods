@@ -2,6 +2,7 @@ package dk.trains.wagon.infrastructure.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import dk.trains.readout.presentation.internal.client.TrainColors;
 import dk.trains.wagon.infrastructure.CargoEngine;
 import dk.trains.wagon.infrastructure.Engine;
 import dk.trains.wagon.infrastructure.IntegratedDoor;
@@ -21,7 +22,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -32,7 +32,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
@@ -45,19 +44,6 @@ import java.util.Map;
 import java.util.Set;
 
 public final class PaintModels extends BakedModelWrapper<BakedModel> {
-    private static final int[] RGB = {
-        0xeeeeea, 0xf57b19, 0xbf4dc0, 0x44b3eb, 0xffcf33, 0x87ca2e, 0xff91b2, 0x525762, 0xabb1b3,
-        0x13818d, 0x7735b0, 0x3945ae, 0x865631, 0x53752e, 0xc83532, 0x22242b
-    };
-
-    static int rgb(int zone, DyeColor color) {
-        int rgb =
-                zone == 2 && color == DyeColor.WHITE
-                        ? 0xefd6c4
-                        : zone == 3 && color == DyeColor.LIGHT_GRAY ? 0x979fa6 : RGB[color.getId()];
-        return 0xff000000 | rgb;
-    }
-
     public static void init(IEventBus bus) {
         WorksRenderer.init();
         bus.addListener(
@@ -65,12 +51,13 @@ public final class PaintModels extends BakedModelWrapper<BakedModel> {
                         e.registerBlockEntityRenderer(
                                 Works.DISPLAY.get(), ctx -> new WorksRenderer()));
         bus.addListener(
-                (RegisterMenuScreensEvent e) -> e.register(Works.TYPE.get(), WorksScreen::new));
-        bus.addListener(
                 (RegisterColorHandlersEvent.Item e) -> {
                     for (var stock : Stock.values()) {
                         e.register(
-                                (s, i) -> i >= 0 && i < 5 ? rgb(i, Livery.of(s).color(i)) : -1,
+                                (s, i) ->
+                                        i >= 0 && i < 5
+                                                ? TrainColors.rgb(i, Livery.of(s).color(i))
+                                                : -1,
                                 stock.item.get());
                     }
                 });
@@ -136,11 +123,11 @@ public final class PaintModels extends BakedModelWrapper<BakedModel> {
             return -1;
         }
         if (world == null || pos == null) {
-            return rgb(i, Livery.FACTORY.color(i));
+            return TrainColors.rgb(i, Livery.FACTORY.color(i));
         }
         if (s.getBlock() instanceof IntegratedDoor) {
             if (i == 0) {
-                return rgb(i, s.getValue(IntegratedDoor.PAINT));
+                return TrainColors.rgb(i, s.getValue(IntegratedDoor.PAINT));
             }
             pos = pos.below(s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? 1 : 2);
             s = world.getBlockState(pos);
@@ -151,12 +138,12 @@ public final class PaintModels extends BakedModelWrapper<BakedModel> {
         }
         if (s.getBlock() instanceof Engine engine) {
             int row = Engine.cell(s) % Layout.AREA / Layout.WIDTH;
-            return rgb(
+            return TrainColors.rgb(
                     i,
                     Livery.read(
                             world, Engine.origin(s, pos), s.getValue(Engine.BACK), engine, row, i));
         }
-        return rgb(i, Livery.FACTORY.color(i));
+        return TrainColors.rgb(i, Livery.FACTORY.color(i));
     }
 
     private final boolean seat, roof, item;

@@ -212,7 +212,7 @@ public class WorksMeTests {
                                         && cabinet.connected(Direction.SOUTH)
                                         && cabinet.connected(Direction.WEST) == (i == -1)
                                         && cabinet.connected(Direction.EAST) == (i == 1),
-                                "socket mask " + i + " " + cabinet.connections);
+                                "socket mask " + i + " " + cabinet.connectionMask());
                         if (i != 0) {
                             h.assertTrue(
                                     port.getIdlePowerUsage() == 0
@@ -304,7 +304,7 @@ public class WorksMeTests {
                             inv.countItem(Items.CHEST) == 0
                                     && a.extract(chest, 100, Actionable.SIMULATE, source) == 0,
                             "exact charge");
-                    menu.input.setItem(0, menu.getCarried());
+                    menu.getSlot(0).set(menu.getCarried());
                     menu.setCarried(ItemStack.EMPTY);
                     menu.clickMenuButton(player, 16 + DyeColor.RED.getId());
                     var dye = AEItemKey.of(Items.RED_DYE);

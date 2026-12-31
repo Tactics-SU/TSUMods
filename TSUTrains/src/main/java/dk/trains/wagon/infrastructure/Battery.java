@@ -207,7 +207,12 @@ public final class Battery extends Block implements EntityBlock {
     }
 
     public static final class Store extends BlockEntity {
-        public int energy;
+        private int energy;
+
+        public int storedEnergy() {
+            return energy;
+        }
+
         final int installed;
 
         Store(BlockPos pos, BlockState state) {

@@ -3,6 +3,8 @@ package dk.trains.wagon.infrastructure;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import dk.trains.readout.presentation.internal.WorkbenchView;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
@@ -16,7 +18,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public record Livery(
-        DyeColor body, DyeColor stripe, DyeColor background, DyeColor roof, DyeColor upholstery) {
+        DyeColor body, DyeColor stripe, DyeColor background, DyeColor roof, DyeColor upholstery)
+        implements WorkbenchView.Paint {
     public static final Livery FACTORY =
             new Livery(
                     DyeColor.CYAN,

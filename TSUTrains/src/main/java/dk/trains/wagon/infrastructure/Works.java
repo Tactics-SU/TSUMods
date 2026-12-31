@@ -1,5 +1,7 @@
 package dk.trains.wagon.infrastructure;
 
+import dk.trains.readout.presentation.internal.WorkbenchView;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -209,7 +211,19 @@ public final class Works extends Block implements EntityBlock {
 
         void owner(Player player) {}
 
-        public int connections;
+        private int connections;
+
+        protected final boolean updateConnections(int mask) {
+            if (mask == connections) {
+                return false;
+            }
+            connections = mask;
+            return true;
+        }
+
+        public int connectionMask() {
+            return connections;
+        }
 
         public boolean connected(Direction side) {
             return (connections & (1 << side.ordinal())) != 0;
@@ -222,7 +236,11 @@ public final class Works extends Block implements EntityBlock {
             return tag;
         }
 
-        public ItemStack sample = ItemStack.EMPTY;
+        private ItemStack sample = ItemStack.EMPTY;
+
+        public ItemStack sample() {
+            return sample.copy();
+        }
 
         Display(BlockPos pos, BlockState state) {
             super(DISPLAY.get(), pos, state);
@@ -288,24 +306,7 @@ public final class Works extends Block implements EntityBlock {
         return stack.getItem() instanceof WagonItem b ? b.stock : null;
     }
 
-    public static final class Menu extends AbstractContainerMenu {
-        public static final int MIX = 108, CHANGE = 109, JOIN = 113, SLOPE = 117, FLAT = 118;
-        public static final int BUILD = 100, RESET = 101, PRESET = 102, ME = 107;
-
-        public enum Status {
-            NONE,
-            UNAVAILABLE,
-            TERMINAL,
-            POWER,
-            OFFLINE,
-            FULL,
-            PARTIAL,
-            EMPTY,
-            DONE,
-            ENOUGH,
-            SAME
-        }
-
+    public static final class Menu extends AbstractContainerMenu implements WorkbenchView {
         public static boolean hasMe() {
             var mods = ModList.get();
             return mods.isLoaded("ae2");
@@ -315,14 +316,66 @@ public final class Works extends Block implements EntityBlock {
             return Status.values()[config.get(8)];
         }
 
-        public static final int[][] PALETTES = {
+        private static final int[][] PALETTES = {
             {14, 4, 0, 7, 14},
             {11, 3, 0, 8, 11},
             {13, 4, 12, 7, 13},
             {15, 14, 8, 7, 15},
             {0, 9, 11, 8, 9}
         };
-        public final SimpleContainer input = new SimpleContainer(1);
+        private final SimpleContainer input = new SimpleContainer(1);
+
+        @Override
+        public boolean fresh() {
+            return input.isEmpty();
+        }
+
+        @Override
+        public boolean wireless() {
+            return hasMe() && ModList.get().isLoaded("ae2wtlib");
+        }
+
+        @Override
+        public int paletteCount() {
+            return PALETTES.length;
+        }
+
+        @Override
+        public DyeColor preset(int index, int channel) {
+            return DyeColor.byId(PALETTES[index][channel]);
+        }
+
+        @Override
+        public List<List<Stock>> groups() {
+            return GROUPS;
+        }
+
+        private static final List<List<Stock>> GROUPS =
+                List.of(
+                        List.of(Stock.FRONT_DIESEL, Stock.DIESEL),
+                        List.of(Stock.COACH),
+                        List.of(Stock.TRAM),
+                        List.of(Stock.BOXCAR, Stock.BOX_TWIN, Stock.BOX_QUAD),
+                        List.of(Stock.TANKER, Stock.TWIN, Stock.QUAD),
+                        List.of(Stock.BATTERY, Stock.BATTERY_TWIN, Stock.BATTERY_QUAD),
+                        List.of(Stock.GOODS, Stock.GOODS_TWIN, Stock.GOODS_QUAD));
+
+        @Override
+        public ItemStack sectionIcon(int section) {
+            return CargoEngine.shape(
+                    layout().at(section).item.get().getDefaultInstance(), straight());
+        }
+
+        @Override
+        public int wholeButton(int kind) {
+            return switch (kind) {
+                case 0 -> Stock.TANKER.ordinal();
+                case 1 -> Stock.BOXCAR.ordinal();
+                case 2 -> Stock.GOODS.ordinal();
+                default -> Stock.BATTERY.ordinal();
+            };
+        }
+
         final Inventory inventory;
         final ContainerLevelAccess access;
         // Up to four nine-ingredient recipes plus four paint channels.

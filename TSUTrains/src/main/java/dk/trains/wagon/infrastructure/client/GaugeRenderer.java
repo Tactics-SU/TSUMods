@@ -74,7 +74,8 @@ public final class GaugeRenderer implements BlockEntityRenderer<Gauge.Meter> {
             for (int i = 0; i < 10; i++) {
                 float y = -.92f + i * .187f;
                 BinDisplay.panel(pose, out, sprite, -.22f, y, .22f, y + .154f, .414f, 0xff293844);
-                float fraction = Math.clamp((float) store.energy * 10 / store.capacity() - i, 0, 1);
+                float fraction =
+                        Math.clamp((float) store.storedEnergy() * 10 / store.capacity() - i, 0, 1);
                 if (fraction > 0) {
                     BinDisplay.panel(
                             pose,
@@ -180,18 +181,18 @@ public final class GaugeRenderer implements BlockEntityRenderer<Gauge.Meter> {
         float[][] points = new float[last + n + 1][3];
         for (int i = n; i <= last; i++) {
             var p = profile.get(glass.first() + i - n);
-            points[i] = new float[] {p[0], p[1], 1};
+            points[i] = new float[] {p.get(0), p.get(1), 1};
         }
         for (int d : new int[] {-1, 1}) {
             int i = d < 0 ? glass.first() : glass.last();
             var a = profile.get(i);
             var b = profile.get(i + d);
-            float dx = b[0] - a[0], dy = b[1] - a[1];
+            float dx = b.get(0) - a.get(0), dy = b.get(1) - a.get(1);
             for (int k = 1; k <= n; k++) {
                 double angle = k * Math.PI / (2 * n);
                 float t = (float) (glass.halfWidth() * Math.sin(angle) / Math.hypot(dx, dy));
                 points[(d < 0 ? n : last) + d * k] =
-                        new float[] {a[0] + t * dx, a[1] + t * dy, (float) Math.cos(angle)};
+                        new float[] {a.get(0) + t * dx, a.get(1) + t * dy, (float) Math.cos(angle)};
             }
         }
         return points;

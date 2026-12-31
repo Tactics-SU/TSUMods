@@ -71,7 +71,11 @@ public final class Goods extends Block implements EntityBlock {
 
     public static final class Store extends BlockEntity {
         final Load load;
-        public int visible;
+        private int visible;
+
+        public int visibleGroups() {
+            return visible;
+        }
 
         Store(BlockPos pos, BlockState state) {
             super(Trains.GOODS.get(), pos, state);
@@ -178,7 +182,7 @@ public final class Goods extends Block implements EntityBlock {
         private int lastSentGroups;
         private Occupancy usage;
         private boolean restoring;
-        public final int maxGroups, limit;
+        final int maxGroups, limit;
 
         Load(int size, List<Entry> items) {
             this(size, items, 0);

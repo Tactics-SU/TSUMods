@@ -1,12 +1,14 @@
 package dk.trains.wagon.infrastructure;
 
+import dk.trains.readout.presentation.internal.WorkbenchView;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.fml.ModList;
 
 import java.util.function.Supplier;
 
-public enum Stock {
+public enum Stock implements WorkbenchView.Vehicle {
     DIESEL("locomotive", 4),
     FRONT_DIESEL("diesel_front", 4),
     BOXCAR("boxcar", 4),
@@ -125,5 +127,15 @@ public enum Stock {
         return powered()
                 && col == Layout.CENTER
                 && (row == profile.controls() || row == profile.driver());
+    }
+
+    @Override
+    public String id() {
+        return id;
+    }
+
+    @Override
+    public int channels() {
+        return Livery.channels(this);
     }
 }

@@ -2,6 +2,8 @@ package dk.trains.wagon.infrastructure;
 
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 
+import dk.trains.readout.presentation.internal.GoodsView;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -27,8 +29,8 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-public final class GoodsMenu extends AbstractContainerMenu {
-    public static final int SORT = 32;
+public final class GoodsMenu extends AbstractContainerMenu implements GoodsView {
+
     public static final Supplier<MenuType<GoodsMenu>> TYPE =
             BinMenu.MENUS.register(
                     "goods",
@@ -128,12 +130,12 @@ public final class GoodsMenu extends AbstractContainerMenu {
         return Arrays.stream(loads).mapToInt(Goods.Load::getSlots).max().orElseThrow();
     }
 
-    public final Goods.Load[] loads;
+    private final Goods.Load[] loads;
     final Predicate<Player> valid;
-    public final int sectionSize, totalSlots;
+    private final int sectionSize, totalSlots;
     private final DataSlot selected = DataSlot.standalone();
-    public int revision;
-    public final String sectionLabel;
+    private int revision;
+    private final String sectionLabel;
 
     GoodsMenu(int id, Inventory inv, Goods.Load[] loads, int focus, Predicate<Player> valid) {
         this(id, inv, loads, focus, loads.length, valid);
@@ -199,9 +201,9 @@ public final class GoodsMenu extends AbstractContainerMenu {
     // Network indices always address the original storage, regardless of filter and scroll.
     private final ItemStackHandler padding = new ItemStackHandler(1);
 
-    public final class CargoSlot extends SlotItemHandler {
+    private final class CargoSlot extends SlotItemHandler {
         final int compartment;
-        public boolean visible = true;
+        private boolean visible = true;
 
         CargoSlot(int id, int x, int y) {
             super(
@@ -347,5 +349,56 @@ public final class GoodsMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, stack);
         return before;
+    }
+
+    @Override
+    public int sectionCount() {
+        return loads.length;
+    }
+
+    @Override
+    public int sectionSize() {
+        return sectionSize;
+    }
+
+    @Override
+    public int totalSlots() {
+        return totalSlots;
+    }
+
+    @Override
+    public int revision() {
+        return revision;
+    }
+
+    @Override
+    public int limit(int section) {
+        return loads[section].limit;
+    }
+
+    @Override
+    public int groups(int section) {
+        return loads[section].groups();
+    }
+
+    @Override
+    public int maxGroups(int section) {
+        return loads[section].maxGroups;
+    }
+
+    @Override
+    public String label(int section) {
+        return sectionLabel == null ? Integer.toString(section + 1) : sectionLabel;
+    }
+
+    @Override
+    public boolean isPadding(int section, int slot) {
+        var load = loads[section];
+        return slot >= load.limit && load.getStackInSlot(slot).isEmpty();
+    }
+
+    @Override
+    public void hideCargoSlot(int id) {
+        ((CargoSlot) getSlot(id)).visible = false;
     }
 }

@@ -92,9 +92,10 @@ public class ConfigTests {
         saved.putInt("Energy", 250000000);
         battery.loadWithComponents(saved, lookup);
         h.assertTrue(
-                battery.capacity() == TrainConfig.energy() / 4 && battery.energy == 250000000,
+                battery.capacity() == TrainConfig.energy() / 4
+                        && battery.storedEnergy() == 250000000,
                 "no lost energy");
-        var cell = new Battery.Load(battery.capacity(), battery.energy);
+        var cell = new Battery.Load(battery.capacity(), battery.storedEnergy());
         h.assertTrue(
                 cell.receiveEnergy(100, false) == 0
                         && cell.extractEnergy(100, false) == 100
@@ -108,7 +109,7 @@ public class ConfigTests {
         saved.putInt("Energy", 123);
         battery.loadWithComponents(saved, lookup);
         h.assertTrue(
-                battery.capacity() == TrainConfig.energy() / 4 && battery.energy == 123,
+                battery.capacity() == TrainConfig.energy() / 4 && battery.storedEnergy() == 123,
                 "legacy battery");
         var goods =
                 new Goods.Store(pos, Trains.HOLD.get().defaultBlockState().setValue(Bin.COUNT, 4));
@@ -136,11 +137,11 @@ public class ConfigTests {
                         p -> true);
         player.getInventory().setItem(9, gem.copy());
         h.assertTrue(
-                menu.quickMoveStack(player, menu.totalSlots).isEmpty()
+                menu.quickMoveStack(player, menu.totalSlots()).isEmpty()
                         && hold.getStackInSlot(0).getCount() == 1,
                 "blocked shift-click");
         h.assertTrue(
-                !menu.quickMoveStack(player, menu.sectionSize).isEmpty(), "withdraw over limit");
+                !menu.quickMoveStack(player, menu.sectionSize()).isEmpty(), "withdraw over limit");
         h.assertTrue(
                 !hold.insertItem(0, gem, false).isEmpty()
                         && !hold.insertItem(1, gem, false).isEmpty(),

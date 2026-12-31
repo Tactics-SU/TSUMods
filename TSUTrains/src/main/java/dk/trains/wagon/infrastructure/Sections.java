@@ -3,6 +3,7 @@ package dk.trains.wagon.infrastructure;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 
+import dk.trains.readout.presentation.internal.WorkbenchView;
 import dk.trains.wagon.domain.SectionPlan;
 
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.Supplier;
 
 /** Four two-bit cargo types followed by one join bit per standard half. */
-public record Sections(SectionPlan plan) {
+public record Sections(SectionPlan plan) implements WorkbenchView.LayoutView {
     Sections(int code) {
         this(new SectionPlan(code));
     }
@@ -193,7 +194,7 @@ public record Sections(SectionPlan plan) {
                         default ->
                                 be instanceof Battery.Store c
                                         && c.getBlockState().getValue(Battery.COUNT) == n
-                                        && c.energy == 0;
+                                        && c.storedEnergy() == 0;
                     };
             if (!empty) {
                 return true;

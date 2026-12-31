@@ -1,10 +1,10 @@
 allprojects { p ->
- afterEvaluate {
-    sourceSets.main.java.srcDir 'qa/performance'
-    jar.enabled=false
-    def dir=p.file("build/bench-"+System.currentTimeMillis())
-    neoForge.runs.gameTestServer.gameDirectory=dir
-    new File(dir,"config").mkdirs()
-    new File(dir,"config/tsutrains-server.toml").text="[capacity]\ngoodsSlots=4096\n"
- }
+    afterEvaluate {
+        sourceSets.main.java.srcDir 'qa/performance'
+        jar.enabled=false
+        def dir=p.file("build/bench-"+System.currentTimeMillis())
+        neoForge.runs.gameTestServer.gameDirectory=dir
+        new File(dir,"config").mkdirs()
+        new File(dir,"config/tsutrains-server.toml").text="[capacity]\ngoodsSlots=4096\n"
+    }
 }

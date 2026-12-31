@@ -1,0 +1,31 @@
+def qaRoot = layout.buildDirectory.dir('qa-style')
+def prepareQaStyle = tasks.register('prepareQaStyle', Sync) {
+    // Reuse the shared Java checker without changing its source selection or baseline.
+    into qaRoot
+    from('qa') {
+        include '**/*.java'
+        into 'src/qa/java'
+    }
+    from('gradle/quality/style-baseline.txt') {
+        into 'gradle/quality'
+    }
+}
+
+def qaStyle = tasks.register('checkQaStyle', JavaExec) {
+    group = 'verification'
+    description = 'Check Java fixtures in qa, including client-only test stands.'
+    dependsOn prepareQaStyle
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(tasks.named('compileQualityRules', JavaCompile).flatMap { it.destinationDirectory })
+    mainClass = 'StyleCheck'
+    workingDir = qaRoot.get().asFile
+    inputs.files(prepareQaStyle)
+    def report = layout.buildDirectory.file('reports/qa-style/style.txt')
+    outputs.file(report)
+    outputs.file(layout.buildDirectory.file('reports/qa-style/active-baseline.txt'))
+    args report.get().asFile
+}
+
+tasks.named('check') {
+    dependsOn qaStyle
+}

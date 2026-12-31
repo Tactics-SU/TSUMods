@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 
+import dk.trains.readout.presentation.internal.client.TrainColors;
 import dk.trains.wagon.infrastructure.Livery;
 import dk.trains.wagon.infrastructure.Works;
 
@@ -51,7 +52,7 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
         var vertices = buffers.getBuffer(RenderType.cutout());
         for (var quad : model.getQuads(null, null, random)) {
             int zone = quad.getTintIndex();
-            int rgb = zone < 0 ? 0xffffff : PaintModels.rgb(zone, paint.color(zone));
+            int rgb = zone < 0 ? 0xffffff : TrainColors.rgb(zone, paint.color(zone));
             vertices.putBulkData(
                     pose.last(),
                     quad,
@@ -82,7 +83,7 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
             MultiBufferSource buffers,
             int light,
             int overlay) {
-        if (display.connections != 0) {
+        if (display.connectionMask() != 0) {
             for (var side : Direction.values()) {
                 if (!display.connected(side)) {
                     continue;
@@ -99,7 +100,8 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
                 pose.popPose();
             }
         }
-        if (display.sample.isEmpty()) {
+        var sample = display.sample();
+        if (sample.isEmpty()) {
             return;
         }
         var mc = Minecraft.getInstance();
@@ -108,8 +110,8 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
         pose.mulPose(
                 Axis.YP.rotationDegrees(
                         90 - display.getBlockState().getValue(Works.FRONT).toYRot()));
-        var paint = Livery.of(display.sample);
-        var rows = Works.stock(display.sample).profile.doors();
+        var paint = Livery.of(sample);
+        var rows = Works.stock(sample).profile.doors();
         float scale = 2.625f, unit = scale * .052f; // Matches the OBJ icon exporter.
         for (int side : new int[] {-1, 1}) {
             pose.pushPose();
@@ -138,7 +140,7 @@ final class WorksRenderer implements BlockEntityRenderer<Works.Display> {
         pose.scale(scale, scale, scale);
         mc.getItemRenderer()
                 .renderStatic(
-                        display.sample,
+                        sample,
                         ItemDisplayContext.NONE,
                         light,
                         overlay,

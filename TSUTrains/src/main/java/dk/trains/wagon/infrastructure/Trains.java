@@ -14,8 +14,8 @@ import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
 
+import dk.trains.readout.presentation.internal.client.ClientConfig;
 import dk.trains.wagon.infrastructure.client.CargoScreens;
-import dk.trains.wagon.infrastructure.client.ClientConfig;
 import dk.trains.wagon.infrastructure.client.ConsoleMovement;
 import dk.trains.wagon.infrastructure.client.ConsoleRenderer;
 import dk.trains.wagon.infrastructure.client.GaugeRenderer;
