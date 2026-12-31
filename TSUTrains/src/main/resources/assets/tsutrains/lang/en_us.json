@@ -58,8 +58,8 @@
   "tsutrains.zone.3": "Roof",
   "tsutrains.zone.4": "Upholstery",
   "tsutrains.paint": "Paint",
-  "tsutrains.new": "Wagon",
-  "tsutrains.modify": "Wagon",
+  "tsutrains.new": "New wagon",
+  "tsutrains.modify": "Modify",
   "tsutrains.insert": "Insert a wagon to paint it or configure cargo sections. Leave empty to build.",
   "tsutrains.cab.0": "Front",
   "tsutrains.cab.1": "Rear",
@@ -128,5 +128,9 @@
   "tsutrains.goods.search": "Search",
   "tsutrains.goods.section": "Section",
   "tsutrains.type.6": "Goods wagon",
-  "tsutrains.goods.empty": "No matches"
+  "tsutrains.goods.empty": "No matches",
+  "tsutrains.overlimit": "Unload only",
+  "tsutrains.blocked.cursor": "Clear the cursor first",
+  "tsutrains.blocked.unchanged": "Choose a different paint or layout",
+  "tsutrains.blocked.parts": "Missing materials. Hover over the red slots to see quantities."
 }

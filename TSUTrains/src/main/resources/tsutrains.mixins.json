@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dk.trains.mixin",
+  "package": "dk.trains.wagon.infrastructure.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["CarriageMixin", "MountedTankMixin", "CargoPortMixin", "CargoChange", "BulkThresholdMixin", "FluidStationMixin", "ItemStationMixin"],
   "client": ["PortRendererMixin", "TrainLightMixin"]

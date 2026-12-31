@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.152'
 }
 group = 'dk.trains'
-version = '0.8.0'
+version = '0.8.1'
 base.archivesName = 'tsutrains'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
@@ -52,6 +52,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
 }
 def artifactVersion = project.version
 processResources {
+    exclude 'assets/tsutrains/models/block/engine/**'
     inputs.property 'modVersion', artifactVersion
     filesMatching('META-INF/neoforge.mods.toml') { expand(modVersion: artifactVersion) }
 }
@@ -67,3 +68,5 @@ tasks.withType(net.neoforged.nfrtgradle.CreateMinecraftArtifacts).configureEach 
 
 
 jar { from('LICENSE') }
+
+apply from: 'gradle/quality/quality.gradle'

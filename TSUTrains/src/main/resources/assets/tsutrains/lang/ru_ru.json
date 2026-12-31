@@ -58,8 +58,8 @@
   "tsutrains.zone.3": "Крыша",
   "tsutrains.zone.4": "Обивка",
   "tsutrains.paint": "Окраска",
-  "tsutrains.new": "Вагон",
-  "tsutrains.modify": "Вагон",
+  "tsutrains.new": "Новый вагон",
+  "tsutrains.modify": "Изменить",
   "tsutrains.insert": "Положите вагон для окраски или настройки секций. Для сборки оставьте слот пустым.",
   "tsutrains.cab.0": "Спереди",
   "tsutrains.cab.1": "Сзади",
@@ -128,5 +128,9 @@
   "tsutrains.goods.search": "Поиск",
   "tsutrains.goods.section": "Секция",
   "tsutrains.type.6": "Товарный вагон",
-  "tsutrains.goods.empty": "Ничего не найдено"
+  "tsutrains.goods.empty": "Ничего не найдено",
+  "tsutrains.overlimit": "Только выгрузка",
+  "tsutrains.blocked.cursor": "Освободите курсор",
+  "tsutrains.blocked.unchanged": "Выберите другую окраску или конфигурацию",
+  "tsutrains.blocked.parts": "Не хватает материалов. Наведите на красные ячейки, чтобы увидеть количество."
 }

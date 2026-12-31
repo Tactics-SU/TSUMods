@@ -1,0 +1,43 @@
+allprojects { p ->
+ afterEvaluate {
+  sourceSets.main.java.srcDir 'qa/doors/src'
+  jar.enabled=false
+  neoForge.runs.client.jvmArguments.addAll('-XX:ActiveProcessorCount=4','-Xmx6G')
+  neoForge.runs.client.programArguments.addAll('--width','1600','--height','900')
+  if (!p.hasProperty('yard') || !(p.property('yard') ==~ /[A-Za-z0-9_-]+/)) {
+    throw new GradleException('Specify a fresh -Pyard name')
+  }
+  if(p.hasProperty('yard')){
+    def dir=p.file('build/yard-'+p.property('yard'))
+    dir.mkdirs()
+    neoForge.runs.client.gameDirectory=dir
+    neoForge.runs.client.systemProperty 'qa.yard','true'
+    if(p.hasProperty('portal')){
+        neoForge.runs.client.systemProperty 'qa.portal','true'
+        def marker = new File(dir, 'portal.ok')
+        tasks.named('runClient') {
+            doFirst {
+                if (new File(dir, 'saves').exists() || marker.exists()) {
+                    throw new GradleException('Choose a fresh -Pyard name for the portal test')
+                }
+            }
+            doLast {
+                if (!marker.isFile()) {
+                    throw new GradleException('Portal round trip did not finish')
+                }
+            }
+        }
+    }
+    if(p.hasProperty('longTrain')){
+        neoForge.runs.client.systemProperty 'qa.longTrain','true'
+        new File(dir,"config").mkdirs()
+        new File(dir,'config/create-server.toml').text="[trains]\nmaxAssemblyLength=512\nmaxBogeyCount=80\n"
+    }
+    if(p.hasProperty('ui')){
+        new File(dir,"config").mkdirs()
+        new File(dir,'config/tsutrains-server.toml').text="[capacity]\ngoodsSlots=4096\n"
+    }
+    new File(dir,'options.txt').text='onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:9\nsimulationDistance:9\nenableVsync:false\nmaxFps:260\nlang:ru_ru\n'
+  }
+ }
+}
