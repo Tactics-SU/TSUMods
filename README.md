@@ -24,6 +24,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUEngineering](TSUEngineering/README.md) | Modular machines, mechanical and electric drives, data cables | [Build](TSUEngineering/BUILD.md) · [API](TSUEngineering/src/Engineering.java) · [MITNC-1.0](TSUEngineering/LICENSE) |
 | [TSUResearch](TSUResearch/README.md) | Team research, specialized laboratories and recipe progression | [Build](TSUResearch/BUILD.md) · [Research cycles](TSUResearch/docs/CYCLE-070.md) · [MITNC-1.0](TSUResearch/LICENSE) |
 | [TSUGeology](TSUGeology/README.md) | Finite deposits, geophysics, core drilling, excavation and a standalone simulator | [Mod and simulator](TSUGeology/BUILD.md) |
+| [TSUGeologyColonies](TSUGeologyColonies/README.md) | Plan MineColonies tunnels from geological surveys and drill cores | [Build](TSUGeologyColonies/BUILD.md) · [Survey API](TSUGeologyColonies/EXCAVATION-API-v1.md) · [MITNC-1.0](TSUGeologyColonies/LICENSE) |
 | [TSUBiters](TSUBiters/README.md) | Biters, spitters, nests and operator-controlled waves | [Build](TSUBiters/README.md#build) · [Русский](TSUBiters/README.md#русский) |
 | [TSUFrontierCore](TSUFrontierCore/README.md) | One-shot GS-1 assault controller for disposable server worlds | [Build](TSUFrontierCore/BUILD.md) · [Runtime requirements](TSUFrontierCore/README.md#requirements) · [MITNC-1.0](TSUFrontierCore/LICENSE) |
 

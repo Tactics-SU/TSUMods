@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "su.tactics.geocolonies.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["MinerMixin", "ModuleMixin", "LevelAccess"],
+  "injectors": {"defaultRequire": 1}
+}

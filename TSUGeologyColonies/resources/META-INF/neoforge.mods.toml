@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="tsugeologycolonies"
+version="0.2.1"
+displayName="TSU Geology Colonies"
+description="Survey-driven mine projects for MineColonies"
+[[mixins]]
+config="tsugeologycolonies.mixins.json"
+[[dependencies.tsugeologycolonies]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tsugeologycolonies]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tsugeologycolonies]]
+modId="tsugeology"
+type="required"
+versionRange="[0.20.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tsugeologycolonies]]
+modId="minecolonies"
+type="required"
+versionRange="[1.1.1420-1.21.1,)"
+ordering="AFTER"
+side="BOTH"
