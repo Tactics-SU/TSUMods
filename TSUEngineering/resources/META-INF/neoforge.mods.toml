@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="tsuengineering"
+version="0.8.0"
+displayName="TSU Engineering"
+description="Modular machines with mechanical and electric drives"
+[modproperties.tsuengineering]
+tsucreative=["engineering:casing","engineering:item_port","engineering:shaft_drive","engineering:electric_drive","engineering:energy_input",
+             "engineering:data_port","engineering:data_cable","engineering:cable_clip","engineering:junction"]
+
+[[dependencies.tsuengineering]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tsuengineering]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tsuengineering]]
+modId="create"
+type="required"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tsuengineering]]
+modId="tsuwrench"
+type="optional"
+versionRange="[0.5.0-external-local,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tsuengineering]]
+modId="tsumultiblocks"
+type="required"
+versionRange="[0.7.0,)"
+ordering="AFTER"
+side="BOTH"

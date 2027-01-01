@@ -15,6 +15,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUTrains](TSUTrains/README.md) | Create rolling stock with modular freight cars, configurable capacities, overload indicators and optional ME supply | [Build](TSUTrains/README.md#сборка) |
 | [TSUClaimsMap](TSUClaimsMap/README.md) | Show FTB Chunks claims and public display names on squaremap | [Server build](TSUClaimsMap/README.md#build--сборка) |
 | [TSUPollution](TSUPollution/README.md) | Model emissions, ventilation, smog and land degradation | [Build](TSUPollution/README.md#build--сборка) · [API example](TSUPollution/observe/addon/Example.java) |
+| [TSUEngineering](TSUEngineering/README.md) | Modular machines, mechanical and electric drives, data cables | [Build](TSUEngineering/BUILD.md) · [API](TSUEngineering/src/Engineering.java) · [MITNC-1.0](TSUEngineering/LICENSE) |
 | [TSUGeology](TSUGeology/README.md) | Mineral deposits, sampling and a standalone simulator | [Mod and simulator](TSUGeology/README.md#build--сборка) |
 | [TSUBiters](TSUBiters/README.md) | Biters, spitters, nests and operator-controlled waves | [Build](TSUBiters/README.md#build) · [Русский](TSUBiters/README.md#русский) |
 
