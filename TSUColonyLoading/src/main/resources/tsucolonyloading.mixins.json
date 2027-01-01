@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "su.tactics.colonyloading.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ColonyMixin", "ClaimMixin"],
+  "client": ["TownHallMixin"],
+  "injectors": {"defaultRequire": 1}
+}

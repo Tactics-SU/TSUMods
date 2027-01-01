@@ -1,0 +1,21 @@
+<window size="524 243">
+    <layout source="minecolonies:gui/townhall/windowtownhall.xml"/>
+    <image id="tsucl0" pos="3 43" size="100 16" source="minecolonies:textures/gui/bookmark_medium_ribbon_06.png"/>
+    <button id="tsucl" pos="3 43" size="100 16" source="minecolonies:textures/gui/bookmark_medium_ribbon_06.png"/>
+    <button id="tsucl1" pos="58 43" size="198 17" source="minecolonies:textures/gui/bookmark_ribbon_06.png" label="$(tsucl.title)" textcolor="White"/>
+    <text pos="102 68" size="146 12" color="black" label="$(tsucl.enabled)"/>
+    <button id="tsucl_toggle" pos="102 81" size="142 18" label="..."/>
+    <text pos="102 107" size="146 12" color="black" label="$(tsucl.minimum)"/>
+    <button id="tsucl_rank" pos="102 120" size="142 18" label="..."/>
+    <text id="tsucl_status" pos="102 150" size="148 13" color="black" label="..."/>
+    <text id="tsucl_reason" pos="102 165" size="148 26" color="black"/>
+    <text id="tsucl_online" pos="102 199" size="148 14" color="black"/>
+    <text id="tsucl_count" pos="279 45" size="148 13" color="black"/>
+    <text pos="279 64" size="148 24" color="black" label="$(tsucl.coverage)"/>
+    <text id="tsucl_coverage" pos="279 89" size="148 13" color="black"/>
+    <text pos="279 111" size="148 12" color="black" label="$(tsucl.local)"/>
+    <text id="tsucl_local" pos="279 126" size="148 13" color="black"/>
+    <text pos="279 147" size="148 12" color="black" label="$(tsucl.global)"/>
+    <text id="tsucl_global" pos="279 162" size="148 13" color="black"/>
+    <text id="tsucl_level" pos="279 193" size="148 24" color="black"/>
+</window>
