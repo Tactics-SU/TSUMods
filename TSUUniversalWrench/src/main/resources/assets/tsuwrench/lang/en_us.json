@@ -1,0 +1,4 @@
+{
+  "item.tsuwrench.wrench": "TSU Universal Wrench",
+  "message.tsuwrench.hatch_busy": "This hatch is still referenced by a multiblock. Rebuild the structure without the hatch or stop and remove its controller first."
+}

@@ -1,8 +1,22 @@
-# TSU Universal Wrench · Pickup API v1
+# TSU Universal Wrench 0.5.4
 
-This snapshot provides the **compile-only SDK**, not the runtime mod. The historical SDK version is independent of the runtime version. Do not put this JAR in `mods`, embed it, or ship its classes with your mod.
+Minecraft 1.21.1, NeoForge `[21.1.249,21.2)`, Java 25, **both sides**. Use only the runtime JAR in `mods`. Optional integrations include NuclearCraft, Modern Industrialization and Extended Industrialization. Picking up a machine depends on its state, permissions and loot behavior, not just its mod version.
 
-Здесь пока только SDK для компиляции. Это не игровой мод. Реализацию во время игры предоставляет Wrench. Не устанавливай SDK в `mods` и не включай его в свой JAR.
+Для клиента и сервера нужен один и тот же `tsuwrench-0.5.4.jar`. Не ставь SDK в игру. Для проверки в тестовом мире при включённом `enableOwnWrench` положи железные слитки в верхние углы и центр, палку в нижнюю центральную ячейку. Результат — один ключ. Shift + ПКМ по совместимому блоку пытается снять его с проверкой прав. Не проверяй перенос содержимого впервые на ценной машине.
+
+## Build runtime
+
+Use Linux or WSL, Python 3.11+, JDK 25 on PATH and a full TSUMods checkout with LF line endings. Install Minecraft 1.21.1 and NeoForge **21.1.262** in [Prism Launcher](https://prismlauncher.org/) first. Get the exact [three build inputs](dependencies.sha256) from [Mekanism](https://modrinth.com/mod/mekanism), [Modern Industrialization](https://modrinth.com/mod/modern-industrialization) and [NuclearCraft: Neoteric](https://www.curseforge.com/minecraft/mc-mods/nuclearcraft-neoteric/files). Put them in a separate directory. These pins are for compilation, not loading.
+
+```sh
+python3 -B build.py "/path/to/PrismLauncher/libraries" "/path/to/inputs"
+```
+
+Expected with Temurin 25.0.5.1+2 and Python 3.13: `build/tsuwrench-0.5.4.jar`, SHA-256 `070fd9e8540960f1e548556841456b4de1ccb788647b2e445e5fbd8e28acc6d2`. The offline build checks dependency hashes, JSON, class versions, archive integrity and the runtime implementation. It does not exercise in-game interactions.
+
+## Developer SDK
+
+The **compile-only SDK** below has its own historical version. Do not embed it or ship its classes with your mod.
 
 ## Build SDK
 

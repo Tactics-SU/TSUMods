@@ -8,7 +8,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
 | [TSUMultiblocks](TSUMultiblocks/README.md) | Structure validation, assembly guides and exact EMI layouts | [Build](TSUMultiblocks/BUILD.md) · [API](TSUMultiblocks/API.md) · [Русский](TSUMultiblocks/README.ru.md) · [MITNC-1.0](TSUMultiblocks/LICENSE) |
 | [TSUCreative](TSUCreative/README.md) | Shared Tactics SU creative tab for participating mods | [Build](TSUCreative/README.md#build--сборка) · [JarJar](TSUCreative/jarjar.py) · [MITNC-1.0](TSUCreative/LICENSE) |
-| [TSUUniversalWrench](TSUUniversalWrench/README.md) | Pickup API v1 · compile-only SDK, not the runtime | [Build SDK](TSUUniversalWrench/README.md#build-sdk) · [SDK license](TSUUniversalWrench/sdk/LICENSE) |
+| [TSUUniversalWrench](TSUUniversalWrench/README.md) | Wrench for supported machines and Pickup API v1 | [Build runtime](TSUUniversalWrench/README.md#build-runtime) · [Build SDK](TSUUniversalWrench/README.md#build-sdk) · [SDK license](TSUUniversalWrench/sdk/LICENSE) |
 | [TSUDrones](TSUDrones/README.md) | Personal construction drones and team orders for exact block layouts | [Build](TSUDrones/BUILD.md) · [Server API](TSUDrones/API.md) · [MITNC-1.0](TSUDrones/LICENSE) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |

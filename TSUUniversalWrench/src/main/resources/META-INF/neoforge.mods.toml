@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+
+[[mods]]
+modId="tsuwrench"
+version="0.5.4"
+displayName="TSU Universal Wrench"
+description="TSU wrench with optional NC/MI/EI adapters, external tag, stateful API v1 and registered plain drops."
+
+[[mixins]]
+config="tsuwrench.mixins.json"
+
+[[dependencies.tsuwrench]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tsuwrench]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "su.tactics.tsuwrench.mixin",
+  "plugin": "su.tactics.tsuwrench.mixin.WrenchMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["RightClickMixin", "FallbackDropMixin", "PlayerBreakMixin", "PackedPlacementGuard", "StandingAndWallBlockItemAccessor", "CompositeLootConditionAccessor", "LootModifierManagerAccess", "ProcessorDropsMixin",
+    "MiWrenchListenerMixin", "MiMachineDropsMixin", "MiMachinePlacementMixin", "MiPlaceTransactionMixin", "MiPackedBlockItemMixin", "MiHatchReferencesMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

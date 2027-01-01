@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{ "type": "tsuwrench:own_wrench_enabled" }],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["I I", " I ", " S "],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "id": "tsuwrench:wrench", "count": 1 }
+}
