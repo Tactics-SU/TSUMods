@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "su.tactics.tsufixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "su.tactics.tsufixes.mixin.FixesMixinPlugin",
+  "mixins": [
+    "creatingspace.OxygenBacktankMixin",
+    "creatingspace.OverworldSleepMixin"
+  ],
+  "client": [
+    "exmi.AbstractPNCEmiRecipeMixin",
+    "exmi.RefineryEmiRecipeMixin",
+    "copycats.CopycatsEmiMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

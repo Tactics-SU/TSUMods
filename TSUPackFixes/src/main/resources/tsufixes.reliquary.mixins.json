@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
+  "package": "su.tactics.tsufixes.mixin.reliquary",
+  "mixins": ["MedallionMixin"],
+  "injectors": {"defaultRequire": 1}
+}

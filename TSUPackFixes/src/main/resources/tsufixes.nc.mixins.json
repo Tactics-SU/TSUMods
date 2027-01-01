@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "su.tactics.tsufixes.mixin.nc",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ProcessorDefinitionMixin",
+    "ProcessorStorageMixin",
+    "BoraxCycleMixin",
+    "ProcessorMenuMixin"
+  ],
+  "client": ["ProcessorScreenMixin"],
+  "injectors": {"defaultRequire": 1}
+}
