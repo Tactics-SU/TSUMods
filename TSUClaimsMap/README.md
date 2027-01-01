@@ -1,4 +1,4 @@
-# TSU Claims Map 0.2.1
+# TSU Claims Map 0.2.2
 
 Server-only NeoForge mod for Minecraft 1.21.1. Renders shared FTB Chunks claim boundaries as one squaremap layer per world. Adjacent claims of the same owner merge; diagonal claims and holes remain separate. Clicking shows the escaped team or player display name.
 
@@ -8,7 +8,7 @@ Server-only NeoForge mod for Minecraft 1.21.1. Renders shared FTB Chunks claim b
 
 ## Dependencies / Зависимости
 
-Java 25, Minecraft 1.21.1, NeoForge [21.1.249,21.2). Use [FTB Chunks](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge) 2101.1.24, [FTB Teams](https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge) 2101.1.11 and [squaremap](https://modrinth.com/plugin/squaremap) 1.3.2. The marker cache mixin targets this exact squaremap version. Build inputs also include [FTB Library](https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge) 2101.1.40 and [Architectury](https://modrinth.com/mod/architectury-api) 13.0.11. Install runtime dependencies as required by those projects.
+Java 25, Minecraft 1.21.1, NeoForge [21.1.249,21.2). Use [FTB Chunks](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge) 2101.1.24 or newer, [FTB Teams](https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge) 2101.1.11 or newer and [squaremap](https://modrinth.com/plugin/squaremap) 1.3.2. The marker cache mixin targets this exact squaremap version. Build inputs also include [FTB Library](https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge) 2101.1.40 and [Architectury](https://modrinth.com/mod/architectury-api) 13.0.11. Install runtime dependencies as required by those projects.
 
 ## Build / Сборка
 
@@ -22,4 +22,4 @@ javac -version
 python3 -B build.py /path/to/PrismLauncher/libraries /path/to/dependencies
 ```
 
-Output / Результат: `build/tsuclaimsmap-0.2.1.jar`. Runs DeveloperCheck (geometry, scheduling, snapshots and squaremap serialization), not a live web or server test. [MITNC-1.0](LICENSE).
+Output / Результат: `build/tsuclaimsmap-0.2.2.jar`. Runs DeveloperCheck (geometry, scheduling, snapshots and squaremap serialization), not a live web or server test. [MITNC-1.0](LICENSE).
