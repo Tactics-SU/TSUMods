@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="tsucreative"
+version="0.1.0"
+displayName="Tactics SU Creative"
+authors="TSU (Tactics Su Universe)"
+[[dependencies.tsucreative]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[dependencies.tsucreative]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+side="BOTH"
