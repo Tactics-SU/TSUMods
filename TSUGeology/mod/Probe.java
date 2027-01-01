@@ -7,32 +7,32 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
-/** A private Overworld sample. The upper 17 layers are the original hammer reading. */
+/** A private Overworld sample. The upper 21 layers are the original hammer reading. */
 record Probe(boolean enabled,int x,int y,int z,List<String> ores,byte[] cells,byte[] model) implements CustomPacketPayload {
-    static final int SIDE=17, AREA=289, DOWN=32, SIZE=AREA*(DOWN+9);
+    static final int R=10, SIDE=2*R+1, AREA=SIDE*SIDE, VOLUME=AREA*SIDE, DOWN=32, SIZE=AREA*(DOWN+R+1);
     static final int UNKNOWN=0,AIR=1,STONE=2,SOIL=3,FLUID=4,OTHER=5,ORE=6;
     static final Type<Probe> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("tsugeology","probe"));
     static final StreamCodec<ByteBuf,Probe> CODEC=StreamCodec.ofMember(Probe::write,Probe::read);
     public Type<Probe> type(){return TYPE;}
     static Probe toggle(boolean on){return new Probe(on,0,0,0,List.of(),new byte[0],new byte[0]);}
-    static int index(int dx,int dy,int dz){return (dy+DOWN)*AREA+(dz+8)*SIDE+dx+8;}
+    static int index(int dx,int dy,int dz){return (dy+DOWN)*AREA+(dz+R)*SIDE+dx+R;}
     int cell(int dx,int dy,int dz){return cells[index(dx,dy,dz)]&255;}
     boolean planned(int dx,int dy,int dz){return model[index(dx,dy,dz)]!=0;}
     String column(){
         for(int depth=0;depth<=DOWN;depth++){
             int c=cell(0,-depth,0);
             if(c==UNKNOWN)return "Столбец удара: неполные данные";
-            if(c>=ORE)return "Столбец удара: "+ores.get(c-ORE)+" ↓"+depth+" (Y="+(y-depth)+")"+(depth>8?" · ниже пробы":" · в пробе");
+            if(c>=ORE)return "Столбец удара: "+ores.get(c-ORE)+" ↓"+depth+" (Y="+(y-depth)+")"+(depth>R?" · ниже пробы":" · в пробе");
         }
         return "Столбец удара: до −32 нет руды";
     }
     String summary(){
         int[] counts=new int[ores.size()];int missing=0,rock=0;
-        for(int i=SIZE-4913;i<SIZE;i++){
+        for(int i=SIZE-VOLUME;i<SIZE;i++){
             int c=cells[i]&255;
             if(c==UNKNOWN)missing++;else if(c==STONE)rock++;else if(c>=ORE)counts[c-ORE]++;
         }
-        var text=new StringBuilder("Проба "+(4913-missing)+"/4913 · порода "+rock);
+        var text=new StringBuilder("Проба "+(VOLUME-missing)+"/"+VOLUME+" · порода "+rock);
         for(int i=0;i<counts.length;i++)text.append("  ").append(ores.get(i)).append(":").append(counts[i]);
         return text.toString();
     }

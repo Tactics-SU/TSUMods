@@ -1,0 +1,12 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "pattern":["CLC","IGI"," R "],
+  "key":{
+    "C":{"item":"minecraft:copper_ingot"},
+    "L":{"item":"minecraft:lightning_rod"},
+    "I":{"item":"minecraft:iron_ingot"},
+    "G":{"item":"minecraft:glass_pane"},
+    "R":{"item":"minecraft:redstone_block"}
+  },
+  "result":{"id":"tsugeology:gp1"}
+}

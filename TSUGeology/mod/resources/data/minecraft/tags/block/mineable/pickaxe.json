@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "tsugeology:gs_frame",
+    "tsugeology:gs_shaker",
+    "tsugeology:gs_console",
+    "tsugeology:gs_mag",
+    "tsugeology:gs_em",
+    "tsugeology:gs_gr",
+    "tsugeology:gs_mast",
+    "tsugeology:rb_well",
+    "tsugeology:rb_foot",
+    "tsugeology:rb_console",
+    "tsugeology:rb_receiver",
+    "tsugeology:rb_mast",
+    "tsugeology:rb_drive",
+    "tsugeology:rkk",
+    "tsugeology:ek1",
+    "tsugeology:rk1"
+  ]
+}

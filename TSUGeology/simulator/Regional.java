@@ -218,7 +218,9 @@ public final class Regional extends JPanel {
         return p.area().site().type().name()+"  /  "+p.area().type().name()+"  /  "+p.family().name()+"    "+String.join(" · ",p.family().ores().ids());
     }
     static JPanel local(Deposit p,long seed) {
-        Scene s=new Scene(p,seed);
+        return local(p,new Scene(p,seed),false);
+    }
+    static JPanel local(Deposit p,Scene s,boolean field) {
         JPanel pane=new JPanel(new BorderLayout());
         JLabel status=new JLabel(" Центр: X "+p.x()+"   Z "+p.z()+"     /     ПКМ — разрез, колесо — масштаб, ЛКМ — сдвиг");
         Atlas atlas=new Atlas(status);atlas.scene=s;atlas.updateMap();atlas.updateSection();
@@ -232,7 +234,7 @@ public final class Regional extends JPanel {
         var info=new JPanel();info.setBackground(Atlas.BG);info.setLayout(new BoxLayout(info,BoxLayout.Y_AXIS));
         info.setBorder(BorderFactory.createEmptyBorder(20,15,10,20));
         int total=Arrays.stream(s.counts).sum();
-        for(String label:List.of(p.family().name(),"X "+p.x()+"   Z "+p.z(),(Math.max(p.family().width(),p.family().length())>192?"В окне 192²: ":"Всего: ")+total,"На поверхности: "+s.exposed," ")) {
+        for(String label:List.of(p.family().name(),"X "+p.x()+"   Z "+p.z(),(field||Math.max(p.family().width(),p.family().length())>192?"В окне 192²: ":"Всего: ")+total,"На поверхности: "+s.exposed," ")) {
             var l=new JLabel(label);l.setForeground(Atlas.INK);info.add(l);info.add(Box.createVerticalStrut(6));
         }
         for(int i=0;i<s.ores.length;i++) {

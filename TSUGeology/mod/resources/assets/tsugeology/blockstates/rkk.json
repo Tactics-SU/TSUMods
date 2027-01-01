@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "tsugeology:block/rkk",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "tsugeology:block/rkk",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tsugeology:block/rkk",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "tsugeology:block/rkk",
+      "y": 270
+    }
+  }
+}

@@ -17,20 +17,22 @@ import static org.lwjgl.glfw.GLFW.*;
 @EventBusSubscriber(modid="tsugeology",value=Dist.CLIENT)
 public final class MapOverlay {
     private static boolean visible,held,unsupported;
+    static boolean fieldLayer=true;
     private static final MapCache cache=new MapCache();
     private static Field x,z,scale,dim;
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn e){
-        cache.reset();held=false;visible=false;Layers.reset();
+        reset();
         var connection=e.getConnection();
-        TSUGeology.receiver=(sheet,ctx)->{if(ctx.connection()==connection)cache.accept(sheet);};
+        TSUGeology.receiver=(sheet,ctx)->{if(ctx.connection()==connection&&ProbeOverlay.debug)cache.accept(sheet);};
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){
         TSUGeology.receiver=(sheet,ctx)->{};cache.reset();held=false;
     }
+    static void reset(){cache.reset();held=false;visible=false;Layers.reset();}
     public static List<DepositMark> snapshot(){return cache.sheet==null?List.of():cache.sheet.marks();}
     private static boolean map(ScreenEvent event){return event.getScreen().getClass().getName().equals("xaero.map.gui.GuiMap");}
     @SubscribeEvent public static void key(ScreenEvent.KeyPressed.Pre e){
-        if(!map(e)||e.getKeyCode()!=GLFW_KEY_G)return;
+        if(!ProbeOverlay.debug||!map(e)||e.getKeyCode()!=GLFW_KEY_G)return;
         int mods=e.getModifiers();
         if(mods!=0&&mods!=GLFW_MOD_SHIFT&&mods!=GLFW_MOD_CONTROL)return;
         if(!held){
@@ -63,6 +65,9 @@ public final class MapOverlay {
         }
         if(!(s>0 && Math.abs(cx)<=30000000 && Math.abs(cz)<=30000000))return;
         int w=screen.width,h=screen.height;
+        if(!visible&&fieldLayer&&mc.player!=null&&mc.player.level().dimension()==Level.OVERWORLD)
+            FieldLayer.draw(g,mc,cx,cz,s,w,h,e.getMouseX(),e.getMouseY());
+        if(!ProbeOverlay.debug)return;
         if(!visible){g.drawString(mc.font,"G: Ресурсы",w-10-mc.font.width("G: Ресурсы"),30,0xffdddddd);return;}
         var view=new MapSheet.View((int)Math.floor(cx),(int)Math.floor(cz),radius(w,s),radius(h,s));
         var request=Layers.mode==7?null:cache.request(view,System.nanoTime());

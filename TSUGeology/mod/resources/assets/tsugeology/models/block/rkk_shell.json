@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "tsugeology:block/gs1"
+  },
+  "elements": []
+}

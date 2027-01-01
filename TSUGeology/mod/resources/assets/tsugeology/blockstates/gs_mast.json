@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "tsugeology:block/gs_mast"
+    },
+    "lit=true": {
+      "model": "tsugeology:block/gs_mast_post"
+    }
+  }
+}

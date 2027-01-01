@@ -41,6 +41,22 @@ final class Scene {
     byte at(int x,int y,int z) { return blocks[index(x,z)*HEIGHT+y-LOW]; }
     Scene(Profile p) { this(p,null,p.seed()); }
     Scene(tsu.geology.Region.Deposit d,long worldSeed) { this(d.family().profile(d.seed()),d,worldSeed); }
+    /** Field sections include neighbouring bodies and quarry cuts, just like the receiver. */
+    Scene(Prospecting world,tsu.geology.Region.Deposit d) {
+        profile=d.family().profile(d.seed());centerX=d.x();centerZ=d.z();
+        var ids=java.util.List.of("Fe","Cu","Coal");
+        ores=ids.toArray(String[]::new);counts=new int[ores.length];
+        for(int z=-HALF;z<HALF;z++)for(int x=-HALF;x<HALF;x++){
+            int k=index(x,z),wx=centerX+x,wz=centerZ+z;
+            var c=terrain(wx,wz,world.seed);
+            ground[k]=new Ground(world.surface(wx,wz),c.floor(),c.tunnel(),c.radius2());
+            for(int y=LOW;y<=HIGH;y++)blocks[k*HEIGHT+y-LOW]=ground[k].material(y);
+        }
+        for(var b:world.nearby(centerX,centerZ,HALF)){
+            int x=b.x()-centerX,z=b.z()-centerZ;
+            if(x>=-HALF&&x<HALF&&z>=-HALF&&z<HALF)place(x,b.y(),z,ids.indexOf(b.ore()));
+        }
+    }
     private Scene(Profile p,tsu.geology.Region.Deposit d,long worldSeed) {
         profile=p;
         centerX=d==null?0:d.x();centerZ=d==null?0:d.z();

@@ -19,7 +19,7 @@ final class Sections extends Screen {
         switch(key){
             case GLFW_KEY_V -> axis=(axis+1)%3;
             case GLFW_KEY_P -> outline=!outline;
-            case GLFW_KEY_UP -> dy=Math.min(8,dy+1);
+            case GLFW_KEY_UP -> dy=Math.min(R,dy+1);
             case GLFW_KEY_DOWN -> dy=Math.max(-DOWN,dy-1);
             case GLFW_KEY_F8 -> {return true;}
             default -> {return super.keyPressed(key,scan,mods);}
@@ -32,11 +32,11 @@ final class Sections extends Screen {
     }
     public void render(GuiGraphics g,int mx,int my,float tick){
         g.fill(0,0,width,height,0xf00c1620);
-        int rows=axis==2?17:41,unit=Math.max(2,Math.min((height-34)/rows,(width-186)/17));
-        int left=(width-17*unit-156)/2,top=(height-rows*unit)/2,x=left+17*unit+12;
+        int rows=axis==2?SIDE:DOWN+R+1,unit=Math.max(2,Math.min((height-34)/rows,(width-186)/SIDE));
+        int left=(width-SIDE*unit-156)/2,top=(height-rows*unit)/2,x=left+SIDE*unit+12;
         var ink=new Ink(g);String hit="",coords="";
-        for(int j=0;j<rows;j++)for(int i=0;i<17;i++){
-            int dx=axis==1?0:i-8,dz=axis==0?0:axis==1?i-8:j-8,h=axis==2?dy:8-j;
+        for(int j=0;j<rows;j++)for(int i=0;i<SIDE;i++){
+            int dx=axis==1?0:i-R,dz=axis==0?0:axis==1?i-R:j-R,h=axis==2?dy:R-j;
             int c=probe.cell(dx,h,dz),u=left+i*unit,v=top+j*unit;
             ink.rect(u,v,u+unit,v+unit,color(c));
             if(outline&&probe.planned(dx,h,dz)){
@@ -50,7 +50,7 @@ final class Sections extends Screen {
             }
         }
         ink.end();
-        if(axis!=2||dy>=-8)g.renderOutline(left-1,top-1,17*unit+2,17*unit+2,0xffffffff);
+        if(axis!=2||dy>=-R)g.renderOutline(left-1,top-1,SIDE*unit+2,SIDE*unit+2,0xffffffff);
         g.drawString(font,axis==2?"XZ · Y="+(probe.y()+dy):axis==0?"XY · запад → восток":"ZY · север → юг",left,top-12,0xff88ffdd);
         if(axis!=2)g.drawString(font,"Y="+(probe.y()-DOWN),left,top+rows*unit+3,0xffdddddd);
         String[] lines={"СНИМОК · "+(axis==2?"XZ":axis==0?"XY":"ZY"),"V: смена среза","↑ ↓: Y для XZ","P: тело "+(outline?"вкл.":"выкл."),"Esc: закрыть","","Белая рамка: проба","Зелёный: удар","Жёлтый: модель","Фиолетовый: нет данных","Fe / Cu / Coal","",coords,hit};

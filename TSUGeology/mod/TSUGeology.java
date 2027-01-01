@@ -46,14 +46,19 @@ public final class TSUGeology {
 
     static volatile net.neoforged.neoforge.network.handling.IPayloadHandler<Probe> onProbe=(p,c)->{};
     private final Survey survey=new Survey();
+    private final FieldSearch field=new FieldSearch();
+    static java.util.function.Supplier<Item> gp;
     private void network(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event){
-        var r=event.registrar("2").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
+        var r=event.registrar("15").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
+        StationNet.network(r);QuarryMenu.network(r);
+        r.playToClient(Signal.TYPE,Signal.CODEC,(s,c)->FieldSearch.receiver.handle(s,c));
+        r.playToServer(Signal.Control.TYPE,Signal.Control.CODEC,(s,c)->field.control(c.player(),s.action()));
         r.playToClient(Probe.TYPE,Probe.CODEC,(p,c)->onProbe.handle(p,c));
         r.playToClient(MapSheet.TYPE,MapSheet.CODEC,(sheet,ctx)->receiver.handle(sheet,ctx));
         r.playToServer(MapSheet.View.TYPE,MapSheet.View.CODEC,(view,ctx)->{
             var player=ctx.player();long now=System.nanoTime();
             Long last=requests.get(player);
-            if(mapCopy==null || last!=null && now-last<200_000_000L)return;
+            if(!survey.allowed(player)||mapCopy==null || last!=null && now-last<200_000_000L)return;
             requests.put(player,now);
             ctx.reply(MapSheet.sample(mapCopy.get(),view));
         });
@@ -70,6 +75,10 @@ public final class TSUGeology {
     private static final Set<Block> BACKGROUND=Set.of(Blocks.IRON_ORE,Blocks.DEEPSLATE_IRON_ORE,Blocks.COPPER_ORE,
             Blocks.DEEPSLATE_COPPER_ORE,Blocks.COAL_ORE,Blocks.DEEPSLATE_COAL_ORE);
     public TSUGeology(IEventBus bus) {
+        try{var debug=props("debug");FieldTrace.configure(debug);QuarryTrace.configure(debug);}
+        catch(IOException|IllegalArgumentException ex){
+            org.slf4j.LoggerFactory.getLogger(ID).warn("Cannot read debug.properties; diagnostics disabled",ex);
+        }
         bus.addListener(this::network);
         var items=DeferredRegister.createItems(ID);
         hammer=items.register("hammer",()->new Item(new Item.Properties().stacksTo(1)){
@@ -78,7 +87,7 @@ public final class TSUGeology {
                 if(player!=null && ctx.getLevel() instanceof ServerLevel level) {
                     var found=new TreeMap<String,Integer>();int missed=0;
                     var sample=survey.begin(player,ctx.getClickedPos(),ores,plan);
-                    for(BlockPos b:BlockPos.betweenClosed(ctx.getClickedPos().offset(-8,-8,-8),ctx.getClickedPos().offset(8,8,8))) {
+                    for(BlockPos b:BlockPos.betweenClosed(ctx.getClickedPos().offset(-Probe.R,-Probe.R,-Probe.R),ctx.getClickedPos().offset(Probe.R,Probe.R,Probe.R))) {
                         if(!level.hasChunkAt(b)){missed++;continue;}
                         var state=level.getBlockState(b);
                         if(sample!=null)sample.record(b,state);
@@ -87,18 +96,38 @@ public final class TSUGeology {
                     }
                     StringJoiner text=new StringJoiner(", ");
                     found.forEach((id,n)->text.add(id+": "+(n<5?"следы":n<40?"мало":n<200?"заметно":"много")));
-                    player.displayClientMessage(Component.literal("Проба ±8: "+(found.isEmpty()?"нет признаков":text)+(missed>0?" (неполная)":"")),false);
+                    player.displayClientMessage(Component.literal("Проба ±"+Probe.R+": "+(found.isEmpty()?"нет признаков":text)+(missed>0?" (неполная)":"")),false);
                     player.getCooldowns().addCooldown(this,12);
                 }
                 return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
             }
         });
+        gp=items.register("gp1",()->new GpItem());
+        var guide=items.register("field_guide",()->new Item(new Item.Properties().stacksTo(1)){
+            @Override public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level l,net.minecraft.world.entity.player.Player p,net.minecraft.world.InteractionHand hand){
+                if(l.isClientSide)FieldGuide.open.run();
+                return net.minecraft.world.InteractionResultHolder.sidedSuccess(p.getItemInHand(hand),l.isClientSide);
+            }
+        });
+        GS.register(bus,items);Rig.register(bus,items,ores);Quarry.register(bus,items);
+        bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event)->
+            event.enqueueWork(()->{StationLayout.install(hammer.get());RigLayout.install(hammer.get());}));
+        bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e)->{
+            if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities"))){
+                e.accept(guide.get());e.accept(hammer.get());e.accept(gp.get());
+                GS.parts.forEach(part->e.accept(part.get()));
+                Rig.parts.forEach(part->e.accept(part.get()));e.accept(Rig.rod.get());e.accept(Rig.empty.get());e.accept(Rig.bit.get());e.accept(Quarry.base.get());e.accept(Quarry.excavator.get());e.accept(Quarry.rotary.get());
+                for(var head:WorkHead.values())e.accept(head.item.get());
+            }
+        });
         items.register(bus);
+        bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerItem(
+            net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM,(stack,ctx)->new GpItem.Battery(stack),gp.get()));
         NeoForge.EVENT_BUS.addListener(this::started);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->survey.tick());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->{survey.tick(e.getServer());field.tick(e.getServer());});
         NeoForge.EVENT_BUS.addListener(this::load);
         NeoForge.EVENT_BUS.addListener(this::commands);
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{plan=null;mapCopy=null;survey.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{plan=null;mapCopy=null;GS.plan=null;GS.profile=null;StationNet.polls.clear();StationNet.last.clear();survey.clear();field.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
     }
     static class Anchor extends SavedData {
         final int x,z;
@@ -147,7 +176,8 @@ public final class TSUGeology {
                 return Math.abs(gen.getBaseHeight(x+9,z,Heightmap.Types.OCEAN_FLOOR_WG,level,random)-height)<=2;
             });
             // Separate short-lived Region cache: distant map requests cannot grow the generator cache.
-            mapCopy=()->plan.mapCopy(cfg);
+            GS.profile=props("exploration");field.configure(ores,GS.profile);
+            GS.plan=mapCopy=()->plan.mapCopy(cfg);
         } catch(IOException ex){throw new UncheckedIOException(ex);}
         LevelChunk pending;while((pending=early.poll())!=null)generate(level,pending);
         System.out.println("[TSUGeology] "+report());

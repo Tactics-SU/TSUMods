@@ -48,7 +48,7 @@ public class RegionChecks {
         panel.setSize(1190,810);layout(panel);
         var image=new BufferedImage(1190,810,BufferedImage.TYPE_INT_RGB);
         var g=image.createGraphics();panel.printAll(g);g.dispose();
-        try {ImageIO.write(image,"png",new File("build/"+name+".png"));}
+        try {ImageIO.write(image,"png",new File("docs/"+name+".png"));}
         catch(IOException e){throw new AssertionError(e);}
     }
     public static void main(String[] args) throws Exception {

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "tsugeology:block/rb_mast",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "tsugeology:block/rb_mast",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tsugeology:block/rb_mast",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "tsugeology:block/rb_mast",
+      "y": 270
+    }
+  }
+}

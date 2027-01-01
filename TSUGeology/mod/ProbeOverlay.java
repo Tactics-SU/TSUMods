@@ -17,7 +17,7 @@ public final class ProbeOverlay {
     static boolean debug;
     static final Deque<Probe> history=new ArrayDeque<>();
     static String summary="";
-    static void reset(){debug=false;history.clear();summary="";}
+    static void reset(){debug=false;MapOverlay.reset();history.clear();summary="";}
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn e){
         reset();var connection=e.getConnection();
         TSUGeology.onProbe=(p,ctx)->{
@@ -28,6 +28,7 @@ public final class ProbeOverlay {
             if(history.size()==32)history.removeLast();history.addFirst(p);summary=p.summary();
         };
     }
+    @SubscribeEvent public static void clone(ClientPlayerNetworkEvent.Clone e){reset();}
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){TSUGeology.onProbe=(p,c)->{};reset();}
     private static Probe current(){
         var mc=Minecraft.getInstance();var player=mc.player;
@@ -52,21 +53,21 @@ public final class ProbeOverlay {
         var p=current();if(p==null||transform==null)return;
         var g=event.getGuiGraphics();var mc=Minecraft.getInstance();var font=mc.font;
         var batch=new Ink(g);var point=new Vector4f();
-        for(int dz=-8;dz<=8;dz++)for(int dx=-8;dx<=8;dx++)for(int dy=-DOWN;dy<=8;dy++){
+        for(int dz=-R;dz<=R;dz++)for(int dx=-R;dx<=R;dx++)for(int dy=-DOWN;dy<=R;dy++){
             int c=p.cell(dx,dy,dz);
             boolean unknown=c==UNKNOWN&&dy==0;
             if(c<ORE&&!unknown)continue;
             transform.transform(point.set(dx,dy,dz,1));
             if(point.w<=.1||Math.abs(point.x)>point.w||Math.abs(point.y)>point.w)continue;
             float u=(1+point.x/point.w)*g.guiWidth()/2,v=(1-point.y/point.w)*g.guiHeight()/2;
-            batch.rect(u-1,v-1,u+1,v+1,unknown?0xffba80ff:dy< -8?0xbaff5353:0xdc55ff93);
+            batch.rect(u-1,v-1,u+1,v+1,unknown?0xffba80ff:dy< -R?0xbaff5353:0xdc55ff93);
         }
-        box(batch,8.5f,0xc0ffffff);box(batch,.5f,0xffffda44);batch.end();
+        box(batch,R+.5f,0xc0ffffff);box(batch,.5f,0xffffda44);batch.end();
         int y=g.guiHeight()-94;
         g.fill(4,y-3,g.guiWidth()-4,y+43,0xc0101923);
         g.drawString(font,font.plainSubstrByWidth(summary,g.guiWidth()-16),8,y,0xffffff);
-        g.drawString(font,"Удар "+p.x()+" / "+p.y()+" / "+p.z()+"   Y "+(p.y()-8)+"…"+(p.y()+8)+"  ·  F8: срезы",8,y+11,0xffdb65);
-        g.drawString(font,"§aПроба ±8   §cНиже до −32   §dНет данных   §fГраница",8,y+22,0xffffff);
+        g.drawString(font,"Удар "+p.x()+" / "+p.y()+" / "+p.z()+"   Y "+(p.y()-R)+"…"+(p.y()+R)+"  ·  F8: срезы",8,y+11,0xffdb65);
+        g.drawString(font,"§aПроба ±10   §cНиже до −32   §dНет данных   §fГраница",8,y+22,0xffffff);
         g.drawString(font,p.column(),8,y+33,0xffffff);
     }
     private static void box(Ink ink,float r,int color){

@@ -18,7 +18,8 @@ import static tsu.geology.mod.Probe.*;
 final class Survey {
     private final Set<ServerPlayer> active=Collections.newSetFromMap(new WeakHashMap<>());
     private final ArrayDeque<Job> jobs=new ArrayDeque<>();
-    void clear(){active.clear();jobs.clear();}
+    private final Set<ServerPlayer> initialized=Collections.newSetFromMap(new WeakHashMap<>());
+    void clear(){active.clear();initialized.clear();jobs.clear();}
     int toggle(ServerPlayer p){
         boolean on=active.add(p);if(!on)active.remove(p);
         jobs.removeIf(j->j.player==p);
@@ -27,12 +28,30 @@ final class Survey {
         return 1;
     }
     Job begin(Player player,BlockPos pos,Map<String,Block[]> ores,WorldPlan plan){
-        if(!(player instanceof ServerPlayer p)||!active.contains(p)||p.level().dimension()!=Level.OVERWORLD||plan==null)return null;
+        if(!(player instanceof ServerPlayer p)||!allowed(p)||plan==null)return null;
         if(ores.size()>250||ores.keySet().stream().anyMatch(s->s.length()>64))return null;
         jobs.removeIf(j->j.player==p);
         var j=new Job(p,pos,ores,plan);jobs.add(j);return j;
     }
-    void tick(){
+    boolean allowed(Player player){return player instanceof ServerPlayer p&&active.contains(p)&&p.hasPermissions(2)&&p.level().dimension()==Level.OVERWORLD;}
+    // Optional server JVM property for local operator QA; never grants permission.
+    private static final String QA_PLAYER=System.getProperty("tsugeology.qaPlayer", "");
+    static boolean autoDebug(String name,boolean operator,boolean overworld){
+        return operator && overworld && !QA_PLAYER.isBlank() && QA_PLAYER.equalsIgnoreCase(name);
+    }
+    void tick(net.minecraft.server.MinecraftServer server){
+        for(var p:server.getPlayerList().getPlayers()){
+            if(p.isRemoved()||!autoDebug(p.getGameProfile().getName(),p.hasPermissions(2),p.level().dimension()==Level.OVERWORLD)){
+                initialized.remove(p);continue;
+            }
+            if(p.tickCount>=10&&initialized.add(p)&&active.add(p))
+                PacketDistributor.sendToPlayer(p,Probe.toggle(true));
+        }
+        active.removeIf(p->{
+            if(p.isRemoved())return true;
+            if(allowed(p))return false;
+            PacketDistributor.sendToPlayer(p,Probe.toggle(false));return true;
+        });
         int turns=Math.min(4,jobs.size());
         for(int i=0;i<turns;i++){
             var j=jobs.remove();var p=j.player;
@@ -47,7 +66,7 @@ final class Survey {
         Job(ServerPlayer p,BlockPos b,Map<String,Block[]> ores,WorldPlan plan){
             player=p;probe=new Probe(true,b.getX(),b.getY(),b.getZ(),List.copyOf(ores.keySet()),new byte[SIZE],new byte[SIZE]);
             int code=ORE;for(var pair:ores.values()){for(var block:pair)palette.put(block,code);code++;}
-            int pad=WorldPlan.MAX_SIDE/2+8;
+            int pad=WorldPlan.MAX_SIDE/2+R;
             deposits=plan.query(probe.x()-pad,probe.z()-pad,probe.x()+pad+1,probe.z()+pad+1);
         }
         void record(BlockPos b,BlockState s){
@@ -59,9 +78,9 @@ final class Survey {
         boolean advance(int budget){
             var level=player.serverLevel();var at=new BlockPos.MutableBlockPos();
             for(;cursor<AREA&&budget-->0;cursor++){
-                int dx=cursor%17-8,dz=cursor/17-8,x=probe.x()+dx,z=probe.z()+dz;
+                int dx=cursor%SIDE-R,dz=cursor/SIDE-R,x=probe.x()+dx,z=probe.z()+dz;
                 var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);if(chunk==null)continue;
-                for(int dy=-DOWN;dy< -8;dy++){
+                for(int dy=-DOWN;dy< -R;dy++){
                     at.set(x,probe.y()+dy,z);if(!level.isOutsideBuildHeight(at))record(at,chunk.getBlockState(at));
                 }
                 int surface=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
@@ -69,7 +88,7 @@ final class Survey {
                 for(var d:deposits){
                     var geo=new Geology(d.family().profile(d.seed()),Starter.is(d));
                     var body=geo.body(x-d.x(),z-d.z(),column);
-                    for(int dy=-DOWN;dy<=8;dy++)if(body.contains(probe.y()+dy))probe.model()[index(dx,dy,dz)]=1;
+                    for(int dy=-DOWN;dy<=R;dy++)if(body.contains(probe.y()+dy))probe.model()[index(dx,dy,dz)]=1;
                 }
             }
             return cursor==AREA;

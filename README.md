@@ -19,7 +19,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUPollution](TSUPollution/README.md) | Model emissions, ventilation, smog and land degradation | [Build](TSUPollution/README.md#build--сборка) · [API example](TSUPollution/observe/addon/Example.java) |
 | [TSUEngineering](TSUEngineering/README.md) | Modular machines, mechanical and electric drives, data cables | [Build](TSUEngineering/BUILD.md) · [API](TSUEngineering/src/Engineering.java) · [MITNC-1.0](TSUEngineering/LICENSE) |
 | [TSUResearch](TSUResearch/README.md) | Team research, specialized laboratories and recipe progression | [Build](TSUResearch/BUILD.md) · [Research cycles](TSUResearch/docs/CYCLE-070.md) · [MITNC-1.0](TSUResearch/LICENSE) |
-| [TSUGeology](TSUGeology/README.md) | Mineral deposits, sampling and a standalone simulator | [Mod and simulator](TSUGeology/README.md#build--сборка) |
+| [TSUGeology](TSUGeology/README.md) | Finite deposits, geophysics, core drilling, excavation and a standalone simulator | [Mod and simulator](TSUGeology/BUILD.md) |
 | [TSUBiters](TSUBiters/README.md) | Biters, spitters, nests and operator-controlled waves | [Build](TSUBiters/README.md#build) · [Русский](TSUBiters/README.md#русский) |
 | [TSUFrontierCore](TSUFrontierCore/README.md) | One-shot GS-1 assault controller for disposable server worlds | [Build](TSUFrontierCore/BUILD.md) · [Runtime requirements](TSUFrontierCore/README.md#requirements) · [MITNC-1.0](TSUFrontierCore/LICENSE) |
 

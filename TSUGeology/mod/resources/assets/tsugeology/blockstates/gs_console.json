@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "tsugeology:block/gs_console"
+    },
+    "lit=true": {
+      "model": "tsugeology:block/gs_console_on"
+    }
+  }
+}
