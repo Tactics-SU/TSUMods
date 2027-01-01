@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="console"><PatternLayout pattern="[%p] %c: %m%n"/></Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="TSU Roxy Compat" level="debug"/>
+        <Root level="warn"><AppenderRef ref="console"/></Root>
+    </Loggers>
+</Configuration>

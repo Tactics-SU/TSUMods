@@ -11,6 +11,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUColonyLoading](TSUColonyLoading/README.md) | Load MineColonies territories while eligible players are online | [Build](TSUColonyLoading/README.md#build) · [MITNC-1.0](TSUColonyLoading/LICENSE) |
 | [TSUColonyZone](TSUColonyZone/README.md) | MineColonies pathfinding exclusion zones | [Build](TSUColonyZone/README.md#build) · [MIT](TSUColonyZone/LICENSE) |
 | [TSURails](TSURails/README.md) | Directional rails, signals and buffer stops | [Build](TSURails/BUILD.md) · [API example](TSURails/test/ApiConsumer.java) · [Licenses](TSURails/README.md) |
+| [TSURoxyCompat](TSURoxyCompat/README.md) | Client compatibility service for Roxy, Voxy and Acedium | [Build](TSURoxyCompat/README.md#build) · [MITNC-1.0](TSURoxyCompat/LICENSE) |
 | [TSUUniversalWrench](TSUUniversalWrench/README.md) | Wrench for supported machines and Pickup API v1 | [Build runtime](TSUUniversalWrench/README.md#build-runtime) · [Build SDK](TSUUniversalWrench/README.md#build-sdk) · [SDK license](TSUUniversalWrench/sdk/LICENSE) |
 | [TSUDrones](TSUDrones/README.md) | Personal construction drones and team orders for exact block layouts | [Build](TSUDrones/BUILD.md) · [Server API](TSUDrones/API.md) · [MITNC-1.0](TSUDrones/LICENSE) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
