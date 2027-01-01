@@ -19,6 +19,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUResearch](TSUResearch/README.md) | Team research, specialized laboratories and recipe progression | [Build](TSUResearch/BUILD.md) · [Research cycles](TSUResearch/docs/CYCLE-070.md) · [MITNC-1.0](TSUResearch/LICENSE) |
 | [TSUGeology](TSUGeology/README.md) | Mineral deposits, sampling and a standalone simulator | [Mod and simulator](TSUGeology/README.md#build--сборка) |
 | [TSUBiters](TSUBiters/README.md) | Biters, spitters, nests and operator-controlled waves | [Build](TSUBiters/README.md#build) · [Русский](TSUBiters/README.md#русский) |
+| [TSUFrontierCore](TSUFrontierCore/README.md) | One-shot GS-1 assault controller for disposable server worlds | [Build](TSUFrontierCore/BUILD.md) · [Runtime requirements](TSUFrontierCore/README.md#requirements) · [MITNC-1.0](TSUFrontierCore/LICENSE) |
 
 **Русский:** моды собираются отдельно. Для TSURetrogen начни с [инструкции сборки](TSURetrogen/BUILD.md#русский). Версия в исходниках не означает, что мод выпущен.
 
