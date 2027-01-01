@@ -8,6 +8,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
 | [TSUMultiblocks](TSUMultiblocks/README.md) | Structure validation, assembly guides and exact EMI layouts | [Build](TSUMultiblocks/BUILD.md) · [API](TSUMultiblocks/API.md) · [Русский](TSUMultiblocks/README.ru.md) · [MITNC-1.0](TSUMultiblocks/LICENSE) |
 | [TSUCreative](TSUCreative/README.md) | Shared Tactics SU creative tab for participating mods | [Build](TSUCreative/README.md#build--сборка) · [JarJar](TSUCreative/jarjar.py) · [MITNC-1.0](TSUCreative/LICENSE) |
+| [TSUDrones](TSUDrones/README.md) | Personal construction drones and team orders for exact block layouts | [Build](TSUDrones/BUILD.md) · [Server API](TSUDrones/API.md) · [MITNC-1.0](TSUDrones/LICENSE) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |
 | [TSUTrains](TSUTrains/README.md) | Create rolling stock with modular freight cars, configurable capacities, overload indicators and optional ME supply | [Build](TSUTrains/README.md#сборка) |
