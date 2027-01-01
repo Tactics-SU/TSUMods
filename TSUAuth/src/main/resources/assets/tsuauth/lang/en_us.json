@@ -1,4 +1,13 @@
 {
+  "tsuauth.settings.host_on": "Remember and check server keys: ON",
+  "tsuauth.settings.host_off": "Remember and check server keys: OFF",
+  "tsuauth.host.title": "TSUAuth: server key changed",
+  "tsuauth.host.change": "%s\nPrevious: %s\nNew: %s\nCheck the new fingerprint with the administrator before replacing the saved key.",
+  "tsuauth.host.accept": "Trust new key",
+  "tsuauth.host.saved": "Key updated. Reconnect to play.",
+  "tsuauth.host.error": "TSUAuth: invalid proof or unreadable local settings, keys or known_hosts.",
+  "tsuauth.host.version": "TSUAuth: update both sides to 0.3.0.",
+  "tsuauth.host.missing": "TSUAuth: expected server proof was missing.",
   "tsuauth.disconnect.reset": "TSUAuth: your administrator reset this name’s binding. Reconnect to enroll again.",
   "tsuauth.disconnect.session": "TSUAuth: this session is no longer valid.",
   "tsuauth.disconnect.rejected": "TSUAuth: login rejected. Check the name and profile; contact your administrator if the key was lost.",

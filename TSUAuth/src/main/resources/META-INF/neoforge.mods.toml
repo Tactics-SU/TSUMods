@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="LicenseRef-MITNC-1.0"
 [[mods]]
 modId="tsuauth"
-version="0.2.2"
+version="0.3.0"
 displayName="TSUAuth — Key-Based Login"
 authors="TSU (Tactics Su Universe)"
 description="Passwordless login for whitelisted offline players. By default one personal login key is used across servers, or choose separate keys per server. No SSH keys or external accounts required."

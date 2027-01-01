@@ -21,6 +21,11 @@ import java.util.*;
 @Mod("tsuauth")
 public final class Auth {
     private static Registry registry;
+    private static java.security.KeyPair host;
+    public static java.security.PublicKey identity(){return host.getPublic();}
+    public static byte[] prove(String name,byte[] server,byte[] client) throws java.security.GeneralSecurityException {
+        return Exchange.serverProof(host,name,server,client);
+    }
     private static final Map<Connection,String> admitted=new WeakHashMap<>();
     public static boolean required(MinecraftServer server){return server.isDedicatedServer() && !server.usesAuthentication();}
     public static Registry db(){return Objects.requireNonNull(registry,"TSUAuth unavailable");}
@@ -33,11 +38,12 @@ public final class Auth {
     private static void start(ServerStartingEvent e){
         registry=null;admitted.clear();
         if(required(e.getServer()))try{
+            host=HostKey.load(FMLPaths.GAMEDIR.get());
             var mode = ServerMode.load(FMLPaths.CONFIGDIR.get());
             registry=new Registry(e.getServer().getWorldPath(LevelResource.ROOT),mode);
-        }catch(Exception ex){throw new IllegalStateException("TSUAuth: cannot load policy or bindings; refusing unsafe startup",ex);}
+        }catch(Exception ex){throw new IllegalStateException("TSUAuth: cannot load host key, policy or bindings; refusing unsafe startup",ex);}
     }
-    private static void stop(ServerStoppedEvent e){registry=null;admitted.clear();}
+    private static void stop(ServerStoppedEvent e){host=null;registry=null;admitted.clear();}
     private static boolean localConsole(CommandSourceStack s){return s.getEntity()==null && ((SourceAccessor)(Object)s).tsu$source()==s.getServer();}
     private static boolean console(CommandSourceStack s){return localConsole(s) || (s.getEntity()==null && ((SourceAccessor)(Object)s).tsu$source() instanceof RconConsoleSource);}
     private static int fail(CommandSourceStack s,String text){s.sendFailure(Component.literal("TSUAuth: "+text));return 0;}
@@ -53,7 +59,7 @@ public final class Auth {
     private static int info(CommandSourceStack src){
         if(!console(src))return fail(src,"console/RCON only");
         if(registry==null)return say(src,"inactive (only dedicated offline servers are protected)");
-        return say(src,"protocol=v1, signature=Ed25519, mode="+db().mode.name().toLowerCase(Locale.ROOT)+", whitelist="+src.getServer().getPlayerList().isUsingWhitelist()+", bindings="+db().bindingCount()+", pending="+db().pendingCount(null));
+        return say(src,"protocol=v2, host="+Exchange.fingerprint(identity())+", signature=Ed25519, mode="+db().mode.name().toLowerCase(Locale.ROOT)+", whitelist="+src.getServer().getPlayerList().isUsingWhitelist()+", bindings="+db().bindingCount()+", pending="+db().pendingCount(null));
     }
     private static int status(CommandSourceStack src,String n){
         if(!console(src))return fail(src,"console/RCON only");

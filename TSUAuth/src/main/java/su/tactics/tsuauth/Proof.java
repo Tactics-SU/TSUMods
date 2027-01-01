@@ -5,7 +5,7 @@ import java.security.*;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.*;
 
-/** Wire v1: fixed length RFC 8410 public key and Ed25519 signature. No passwords. */
+/** Fixed length RFC 8410 public key and Ed25519 signature. v1 helpers remain for migration checks. */
 public final class Proof {
     private Proof() {}
     public static final int PUBLIC = 44, NONCE = 32, RESPONSE = PUBLIC + 64;
@@ -23,12 +23,18 @@ public final class Proof {
         if(!Arrays.equals(k.getEncoded(),bytes)) throw new InvalidKeyException("noncanonical key");return k;
     }
     public static byte[] sign(KeyPair pair,String name,byte[] nonce) throws GeneralSecurityException {
-        Signature s=Signature.getInstance("Ed25519");s.initSign(pair.getPrivate());s.update(message(name,nonce));byte[] sig=s.sign();
+        return signV2(pair, message(name,nonce));
+    }
+    public static byte[] signV2(KeyPair pair, byte[] message) throws GeneralSecurityException {
+        Signature s=Signature.getInstance("Ed25519");s.initSign(pair.getPrivate());s.update(message);byte[] sig=s.sign();
         byte[] b=Arrays.copyOf(pair.getPublic().getEncoded(),RESPONSE);System.arraycopy(sig,0,b,PUBLIC,sig.length);return b;
     }
     public static byte[] verify(String name,byte[] nonce,byte[] response) throws GeneralSecurityException {
+        return verifyV2(message(name,nonce), response);
+    }
+    static byte[] verifyV2(byte[] message, byte[] response) throws GeneralSecurityException {
         if(response==null || response.length!=RESPONSE) throw new SignatureException("wrong proof size");
-        byte[] pk=Arrays.copyOf(response,PUBLIC);Signature s=Signature.getInstance("Ed25519");s.initVerify(decode(pk));s.update(message(name,nonce));
+        byte[] pk=Arrays.copyOf(response,PUBLIC);Signature s=Signature.getInstance("Ed25519");s.initVerify(decode(pk));s.update(message);
         if(!s.verify(response,PUBLIC,64)) throw new SignatureException("invalid proof");return pk;
     }
 }

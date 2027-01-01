@@ -36,10 +36,15 @@ final class SettingsScreen extends Screen {
                 error = null;
                 rebuildWidgets();
             }).bounds(x, 34, w, 20).build());
+            addRenderableWidget(Button.builder(tr(settings.checkHost() ? "host_on" : "host_off"), b -> {
+                settings = settings.withHostCheck(!settings.checkHost());
+                error = null;
+                rebuildWidgets();
+            }).bounds(x, 58, w, 20).build());
             if (settings.perServer()) {
                 addRenderableWidget(Button.builder(tr("aliases"), b -> minecraft.setScreen(
                         new AliasScreen(this, settings, result -> settings = result))
-                ).bounds(x, 58, w, 20).build());
+                ).bounds(x, 82, w, 20).build());
             }
             info = MultiLineLabel.create(font, w, tr(mode + "_info"), tr("login_info"), tr("key_info"), tr("binding_info"));
         }
@@ -54,7 +59,7 @@ final class SettingsScreen extends Screen {
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
         g.drawCenteredString(font, title, width / 2, 13, 0xffffff);
-        int y = settings != null && settings.perServer() ? 89 : 65;
+        int y = settings != null && settings.perServer() ? 113 : 89;
         if (error != null) MultiLineLabel.create(font, error, width - 32).renderCentered(g, width / 2, y, 10, 0xffaaaa);
         else if (info != null) info.renderCentered(g, width / 2, y, 10, 0xdddddd);
     }

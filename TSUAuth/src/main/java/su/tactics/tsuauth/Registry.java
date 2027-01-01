@@ -49,7 +49,14 @@ public final class Registry {
     }
     public synchronized Result check(String name,byte[] challenge,byte[] response,long gen) throws IOException,GeneralSecurityException {
         if(gen != generation(name)) return NO;
-        String pub = Base64.getEncoder().encodeToString(Proof.verify(name,challenge,response));
+        return verified(name, Proof.verify(name,challenge,response));
+    }
+    public synchronized Result checkV2(String name,byte[] challenge,byte[] response,long gen) throws IOException,GeneralSecurityException {
+        if (!Proof.validName(name) || gen != generation(name) || challenge.length != 32) return NO;
+        return verified(name, Proof.verifyV2(challenge,response));
+    }
+    private Result verified(String name, byte[] publicKey) throws IOException {
+        String pub = Base64.getEncoder().encodeToString(publicKey);
         String known = rows.get(name);
         if (known != null) return known.equals(pub) ? YES : NO;
         if (mode == ServerMode.AUTOMATIC) { bind(name,pub); return YES; }

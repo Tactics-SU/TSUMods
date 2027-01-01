@@ -21,18 +21,22 @@ public final class ClientSettings {
     private final boolean perServer;
     private final Map<String, String> aliases;
 
-    private ClientSettings(boolean perServer, Map<String, String> aliases, Map<String, String> realms) {
+    private final boolean checkHost;
+    public boolean checkHost() { return checkHost; }
+    public ClientSettings withHostCheck(boolean enabled) { return new ClientSettings(perServer, aliases, realms, enabled); }
+    private ClientSettings(boolean perServer, Map<String, String> aliases, Map<String, String> realms, boolean checkHost) {
+        this.checkHost = checkHost;
         this.realms = realms;
         this.perServer = perServer;
         this.aliases = aliases;
     }
 
-    public static ClientSettings defaults() { return new ClientSettings(false, Map.of(), Map.of()); }
+    public static ClientSettings defaults() { return new ClientSettings(false, Map.of(), Map.of(), true); }
     public boolean perServer() { return perServer; }
-    public ClientSettings withPerServer(boolean value) { return new ClientSettings(value, aliases, realms); }
+    public ClientSettings withPerServer(boolean value) { return new ClientSettings(value, aliases, realms, checkHost); }
 
     /** Canonical, explicit host:port without DNS/SRV lookup. Keep v1 host spellings for key lookup. */
-    private static String endpoint(String input) {
+    static String endpoint(String input) {
         String address = input.strip();
         if (address.isEmpty() || address.length() > 512) throw new IllegalArgumentException();
         String host = address, port = null;
@@ -136,13 +140,21 @@ public final class ClientSettings {
             if (realms.containsKey(from) || result.putIfAbsent(from, to) != null) throw new IllegalArgumentException();
         }
         for (String to : result.values()) if (result.containsKey(to)) throw new IllegalArgumentException();
-        ClientSettings settings = new ClientSettings(perServer, Collections.unmodifiableMap(result), realms);
+        ClientSettings settings = new ClientSettings(perServer, Collections.unmodifiableMap(result), realms, checkHost);
         if (settings.aliasText().length() > MAX_ALIAS_CHARS) throw new IllegalArgumentException();
         return settings;
     }
 
     public static ClientSettings load(Path profile) throws IOException {
-        var base = new ClientSettings(false, Map.of(), loadRealms(profile));
+        return loadSettings(profile, loadRealms(profile));
+    }
+
+    static boolean hostCheckEnabled(Path profile) throws IOException {
+        return loadSettings(profile, Map.of()).checkHost();
+    }
+
+    private static ClientSettings loadSettings(Path profile, Map<String,String> realms) throws IOException {
+        var base = new ClientSettings(false, Map.of(), realms, true);
         Path path = profile.resolve(FILE);
         String text;
         try (var input = Files.newInputStream(path)) {
@@ -151,6 +163,10 @@ public final class ClientSettings {
             if (bytes.length == 4 * MAX_ALIAS_CHARS + 64) throw new IOException("settings too large");
             text = new String(bytes, StandardCharsets.UTF_8);
         } catch (NoSuchFileException missing) { return base; }
+        if (text.startsWith("host-check-off\n")) {
+            base = base.withHostCheck(false);
+            text = text.substring("host-check-off\n".length());
+        }
         int end = text.indexOf('\n');
         if (end < 0) throw new IOException("invalid settings header");
         boolean perServer = switch (text.substring(0, end).stripTrailing()) {
@@ -165,7 +181,7 @@ public final class ClientSettings {
     public void save(Path profile) throws IOException {
         Path path = profile.resolve(FILE);
         Files.createDirectories(path.getParent());
-        String text = (perServer ? "one-key-per-server\n" : "one-key-for-all-servers\n") + aliasText();
+        String text = (checkHost ? "" : "host-check-off\n") + (perServer ? "one-key-per-server\n" : "one-key-for-all-servers\n") + aliasText();
         FilesSafe.put(path, text.getBytes(StandardCharsets.UTF_8));
     }
 }

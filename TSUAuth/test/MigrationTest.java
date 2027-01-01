@@ -8,7 +8,7 @@ import java.util.*;
 import static java.nio.charset.StandardCharsets.US_ASCII;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-/** Run: java --class-path build/tsuauth-0.2.2.jar test/MigrationTest.java */
+/** Run: java --class-path build/tsuauth-0.3.0.jar test/MigrationTest.java */
 public class MigrationTest {
     private static final String A = "a.example.invalid:25565", B = "b.example.invalid:25565";
     private static final String ALT = "alt.example.invalid:25565";

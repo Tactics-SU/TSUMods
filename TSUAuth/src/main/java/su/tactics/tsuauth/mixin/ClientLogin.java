@@ -20,7 +20,7 @@ public abstract class ClientLogin {
     @Shadow @Final private ServerData serverData;
     @Unique private boolean tsu$answered;
     // Connection.disconnect closes the channel before storing its reason. The render thread
-    // can open the generic disconnect screen in between. Keep only this login's pending ID.
+    // can open the generic disconnect screen in between. Keep only this login’s local reason or pending ID.
     @Unique private volatile Component tsu$pendingReason;
     @Inject(method="handleDisconnect",at=@At("HEAD"))
     private void tsu$rememberPending(ClientboundLoginDisconnectPacket packet,CallbackInfo ci){
@@ -36,14 +36,47 @@ public abstract class ClientLogin {
             return new DisconnectionDetails(pending,details.report(),details.bugReportLink());
         return details;
     }
+    @Unique private ClientExchange tsu$exchange;
+    @Unique private volatile KnownHosts.Change tsu$change;
+
+    @Inject(method="onDisconnect",at=@At("TAIL"))
+    private void tsu$warn(DisconnectionDetails details,CallbackInfo ci){
+        var change=tsu$change;
+        if(change!=null)su.tactics.tsuauth.client.HostPrompt.show(minecraft,change);
+    }
+
+    @Unique private void tsu$fail(String code) {
+        tsu$pendingReason=Component.translatable("tsuauth.host."+code);
+        connection.disconnect(tsu$pendingReason);
+    }
+
+    @Inject(method="handleGameProfile",at=@At("HEAD"),cancellable=true)
+    private void tsu$requireProof(net.minecraft.network.protocol.login.ClientboundGameProfilePacket packet,CallbackInfo ci){
+        if(serverData==null || tsu$answered)return;
+        try {
+            var profile=minecraft.gameDirectory.toPath();
+            if(tsu$exchange==null && !KnownHosts.requiresProof(profile,serverData.ip))return;
+        }catch(Exception invalid){ci.cancel();tsu$fail("error");return;}
+        ci.cancel();tsu$fail("missing");
+    }
+
     @Inject(method="handleRequestCookie",at=@At("HEAD"),cancellable=true)
     private void tsu$prove(ClientboundCookieRequestPacket p,CallbackInfo ci){
-        if(!p.key().getNamespace().equals("tsuauth"))return;ci.cancel();byte[] answer=null;
-        try{String path=p.key().getPath();if(tsu$answered||serverData==null||!path.matches("v1/[0-9a-f]{64}"))throw new IllegalArgumentException();tsu$answered=true;
-            var profile=minecraft.gameDirectory.toPath();var settings=ClientSettings.load(profile);
-            String realm=settings.realmFor(serverData.ip); // locally selected address, never a packet-supplied alias
-            String name=minecraft.getUser().getName();var kp=LocalKeys.get(profile,settings.actualRealmFor(serverData.ip),realm,name,settings.perServer());answer=Proof.sign(kp,name,HexFormat.of().parseHex(path.substring(3)));
-        }catch(Exception ex){/* No key material, paths or proof bytes in logs. */}
-        connection.send(new ServerboundCookieResponsePacket(p.key(),answer));
+        if(!p.key().getNamespace().equals("tsuauth"))return;
+        ci.cancel();
+        try {
+            String path=p.key().getPath();
+            if(tsu$answered || serverData==null)throw new IllegalArgumentException();
+            if(tsu$exchange==null){
+                if(!path.startsWith("v2/hello/")){tsu$fail("version");return;}
+                tsu$exchange=new ClientExchange(minecraft.gameDirectory.toPath(),serverData.ip,minecraft.getUser().getName());
+                connection.send(new ServerboundCookieResponsePacket(p.key(),tsu$exchange.hello(path)));
+                return;
+            }
+            byte[] answer=tsu$exchange.answer(path);
+            if(answer==null){tsu$change=tsu$exchange.change();tsu$fail("title");return;}
+            tsu$answered=true;
+            connection.send(new ServerboundCookieResponsePacket(p.key(),answer));
+        }catch(Exception invalid){tsu$fail("error");}
     }
 }

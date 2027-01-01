@@ -14,7 +14,7 @@ if servers:
 assert len(first)==(5 if servers else 3)
 deps = ('net/neoforged/bus/8.0.5','net/neoforged/fancymodloader/loader/4.0.44','net/neoforged/mergetool','net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7','com/mojang','com/google','org/apache','org/slf4j','io/netty','it/unimi','org/joml','org/jetbrains','org/ow2')
 cp=first+sorted(server.rglob('*.jar')) if servers else first+[p for d in deps for p in sorted((client/d).rglob('*.jar'))]
-assert (jdk/'bin/javac').is_file();out=root/'build/tsuauth-0.2.2.jar';out.parent.mkdir(exist_ok=True)
+assert (jdk/'bin/javac').is_file();out=root/'build/tsuauth-0.3.0.jar';out.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
  classes=Path(tmp);subprocess.run([jdk/'bin/javac','--release','25','-encoding','UTF-8','-proc:none','-d',classes,'-cp',os.pathsep.join(map(str,cp)),*sorted((root/'src/main/java').rglob('*.java'))],check=True)
  with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
