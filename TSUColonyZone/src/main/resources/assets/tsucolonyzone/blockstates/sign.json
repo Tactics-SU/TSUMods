@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "rotation=0":  { "model": "tsucolonyzone:block/sign" },
+    "rotation=1":  { "model": "tsucolonyzone:block/sign_y_neg22" },
+    "rotation=2":  { "model": "tsucolonyzone:block/sign_y_neg45" },
+    "rotation=3":  { "model": "tsucolonyzone:block/sign_y_pos22", "y": 90 },
+    "rotation=4":  { "model": "tsucolonyzone:block/sign", "y": 90 },
+    "rotation=5":  { "model": "tsucolonyzone:block/sign_y_neg22", "y": 90 },
+    "rotation=6":  { "model": "tsucolonyzone:block/sign_y_neg45", "y": 90 },
+    "rotation=7":  { "model": "tsucolonyzone:block/sign_y_pos22", "y": 180 },
+    "rotation=8":  { "model": "tsucolonyzone:block/sign", "y": 180 },
+    "rotation=9":  { "model": "tsucolonyzone:block/sign_y_neg22", "y": 180 },
+    "rotation=10": { "model": "tsucolonyzone:block/sign_y_neg45", "y": 180 },
+    "rotation=11": { "model": "tsucolonyzone:block/sign_y_pos22", "y": 270 },
+    "rotation=12": { "model": "tsucolonyzone:block/sign", "y": 270 },
+    "rotation=13": { "model": "tsucolonyzone:block/sign_y_neg22", "y": 270 },
+    "rotation=14": { "model": "tsucolonyzone:block/sign_y_neg45", "y": 270 },
+    "rotation=15": { "model": "tsucolonyzone:block/sign_y_pos22" }
+  }
+}

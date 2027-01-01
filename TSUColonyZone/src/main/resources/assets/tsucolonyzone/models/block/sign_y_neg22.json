@@ -1,0 +1,31 @@
+{
+  "parent": "tsucolonyzone:block/sign",
+  "elements": [
+    {
+      "from": [1, 8, 7],
+      "to": [15, 16, 9],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -22.5, "rescale": false},
+      "faces": {
+        "north": {"uv": [1, 4, 15, 12], "texture": "#face"},
+        "south": {"uv": [1, 4, 15, 12], "texture": "#face"},
+        "east": {"texture": "#wood"},
+        "west": {"texture": "#wood"},
+        "up": {"texture": "#wood"},
+        "down": {"texture": "#wood"}
+      }
+    },
+    {
+      "from": [7, 0, 7],
+      "to": [9, 8, 9],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -22.5, "rescale": false},
+      "faces": {
+        "north": {"texture": "#wood"},
+        "south": {"texture": "#wood"},
+        "east": {"texture": "#wood"},
+        "west": {"texture": "#wood"},
+        "up": {"texture": "#wood"},
+        "down": {"texture": "#wood"}
+      }
+    }
+  ]
+}

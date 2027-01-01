@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "su.tactics.tsucolonyzone.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AbstractPathJobMixin", "PathResultMixin", "PathingStuckHandlerMixin", "MinecoloniesAdvancedPathNavigateMixin"],
+  "injectors": {"defaultRequire": 1}
+}

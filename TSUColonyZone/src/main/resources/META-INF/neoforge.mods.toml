@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tsucolonyzone"
+version="0.2.2"
+displayName="TSU Colony Zone"
+authors="DK"
+description='''Zone markers and signs for MineColonies pathfinding.'''
+
+[[mixins]]
+config="tsucolonyzone.mixins.json"
+
+[[dependencies.tsucolonyzone]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tsucolonyzone]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tsucolonyzone]]
+modId="minecolonies"
+type="required"
+ordering="AFTER"
+side="BOTH"

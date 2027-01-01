@@ -1,0 +1,17 @@
+{
+  "parent": "tsucolonyzone:block/sign",
+  "elements": [
+    {
+      "from": [1, 4, 14],
+      "to": [15, 12, 16],
+      "faces": {
+        "north": {"uv": [1, 4, 15, 12], "texture": "#face"},
+        "south": {"uv": [1, 4, 15, 12], "texture": "#face"},
+        "east": {"texture": "#wood"},
+        "west": {"texture": "#wood"},
+        "up": {"texture": "#wood"},
+        "down": {"texture": "#wood"}
+      }
+    }
+  ]
+}

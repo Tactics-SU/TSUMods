@@ -9,6 +9,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | [TSUMultiblocks](TSUMultiblocks/README.md) | Structure validation, assembly guides and exact EMI layouts | [Build](TSUMultiblocks/BUILD.md) · [API](TSUMultiblocks/API.md) · [Русский](TSUMultiblocks/README.ru.md) · [MITNC-1.0](TSUMultiblocks/LICENSE) |
 | [TSUCreative](TSUCreative/README.md) | Shared Tactics SU creative tab for participating mods | [Build](TSUCreative/README.md#build--сборка) · [JarJar](TSUCreative/jarjar.py) · [MITNC-1.0](TSUCreative/LICENSE) |
 | [TSUColonyLoading](TSUColonyLoading/README.md) | Load MineColonies territories while eligible players are online | [Build](TSUColonyLoading/README.md#build) · [MITNC-1.0](TSUColonyLoading/LICENSE) |
+| [TSUColonyZone](TSUColonyZone/README.md) | MineColonies pathfinding exclusion zones | [Build](TSUColonyZone/README.md#build) · [MIT](TSUColonyZone/LICENSE) |
 | [TSUUniversalWrench](TSUUniversalWrench/README.md) | Wrench for supported machines and Pickup API v1 | [Build runtime](TSUUniversalWrench/README.md#build-runtime) · [Build SDK](TSUUniversalWrench/README.md#build-sdk) · [SDK license](TSUUniversalWrench/sdk/LICENSE) |
 | [TSUDrones](TSUDrones/README.md) | Personal construction drones and team orders for exact block layouts | [Build](TSUDrones/BUILD.md) · [Server API](TSUDrones/API.md) · [MITNC-1.0](TSUDrones/LICENSE) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsucolonyzone:sign"
+    }
+  ],
+  "result": {
+    "id": "tsucolonyzone:marker",
+    "count": 1
+  }
+}
