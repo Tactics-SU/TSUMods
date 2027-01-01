@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "tsurails:junction",
+    "tsurails:one_way",
+    "tsurails:one_way_boost",
+    "tsurails:signal",
+    "tsurails:chain_signal",
+    "tsurails:junction_boost",
+    "tsurails:signal_boost",
+    "tsurails:chain_signal_boost"
+  ]
+}

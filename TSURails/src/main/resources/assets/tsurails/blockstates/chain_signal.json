@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "tsurails:block/chain_signal",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "tsurails:block/chain_signal",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "tsurails:block/chain_signal",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "tsurails:block/chain_signal",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "tsurails:block/chain_signal_green",
+      "y": 0
+    },
+    "facing=east,lit=true": {
+      "model": "tsurails:block/chain_signal_green",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "tsurails:block/chain_signal_green",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "tsurails:block/chain_signal_green",
+      "y": 270
+    }
+  }
+}

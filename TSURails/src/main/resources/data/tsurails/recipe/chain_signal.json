@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "tsurails:one_way"
+    }
+  ],
+  "result": {
+    "id": "tsurails:chain_signal"
+  }
+}

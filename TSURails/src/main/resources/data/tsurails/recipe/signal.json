@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "tsurails:one_way"
+    }
+  ],
+  "result": {
+    "id": "tsurails:signal"
+  }
+}

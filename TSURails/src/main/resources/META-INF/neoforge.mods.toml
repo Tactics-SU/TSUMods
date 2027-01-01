@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0 AND MIT"
+[[mods]]
+modId="tsurails"
+version="0.3.0"
+authors="tabr & DK"
+displayName="TSU Rails"
+description="Route-aware minecart rails, signals and buffer stops."
+[[dependencies.tsurails]]
+modId="tsurailbuffer"
+type="incompatible"
+versionRange="[0,)"
+reason="TSU Rails includes the buffer stop. Remove the standalone TSURailBuffer JAR."
+side="BOTH"
+[[mixins]]
+config="tsurails.mixins.json"
+[[dependencies.tsurails]]
+modId="minecolonies"
+type="optional"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tsurails]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tsurails]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"

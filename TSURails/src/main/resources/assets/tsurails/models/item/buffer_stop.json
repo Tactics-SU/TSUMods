@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": { "particle": "tsurails:block/wood" },
+  "base": { "parent": "tsurails:block/buffer_stop" },
+  "perspectives": {
+    "gui": {
+      "gui_light": "front",
+      "textures": { "icon": "tsurails:item/buffer_stop", "particle": "#icon" },
+      "elements": [
+        {
+          "from": [0, 0, 8], "to": [16, 16, 8], "shade": false,
+          "faces": { "south": { "uv": [0, 0, 16, 16], "texture": "#icon" } }
+        }
+      ]
+    }
+  }
+}

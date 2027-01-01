@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "tsurails:block/one_way_boost",
+      "y": 0
+    },
+    "facing=east,powered=false": {
+      "model": "tsurails:block/one_way_boost",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "tsurails:block/one_way_boost",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "tsurails:block/one_way_boost",
+      "y": 270
+    },
+    "facing=north,powered=true": {
+      "model": "tsurails:block/one_way_boost_powered",
+      "y": 0
+    },
+    "facing=east,powered=true": {
+      "model": "tsurails:block/one_way_boost_powered",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "tsurails:block/one_way_boost_powered",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "tsurails:block/one_way_boost_powered",
+      "y": 270
+    }
+  }
+}

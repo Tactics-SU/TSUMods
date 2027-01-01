@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tsurails:block/one_way",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "tsurails:block/one_way",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tsurails:block/one_way",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tsurails:block/one_way",
+      "y": 270
+    }
+  }
+}

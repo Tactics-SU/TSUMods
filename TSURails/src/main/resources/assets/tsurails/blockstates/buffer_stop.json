@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tsurails:block/buffer_stop",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "tsurails:block/buffer_stop",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tsurails:block/buffer_stop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tsurails:block/buffer_stop",
+      "y": 270
+    }
+  }
+}

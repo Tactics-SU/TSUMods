@@ -1,0 +1,7 @@
+{
+  "parent": "tsurails:block/marked_rail",
+  "textures": {
+    "rail": "minecraft:block/rail",
+    "mark": "tsurails:block/mark_0"
+  }
+}

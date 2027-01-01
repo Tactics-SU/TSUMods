@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"su.tactics.tsurails.mixin","compatibilityLevel":"JAVA_21","plugin":"su.tactics.tsurails.compat.ColonyPlugin","mixins":["RailEdges","SignalWait"],"injectors":{"defaultRequire":1}}

@@ -1,0 +1,11 @@
+{
+  "block.tsurails.junction": "Рельсы с пересечением",
+  "block.tsurails.buffer_stop": "Рельсовый тупиковый упор",
+  "block.tsurails.one_way": "Односторонние рельсы",
+  "block.tsurails.one_way_boost": "Односторонние энергорельсы",
+  "block.tsurails.signal": "Рельсы со светофором",
+  "block.tsurails.chain_signal": "Рельсы с проходным светофором",
+  "block.tsurails.junction_boost": "Энергорельсы с пересечением",
+  "block.tsurails.signal_boost": "Энергорельсы со светофором",
+  "block.tsurails.chain_signal_boost": "Энергорельсы с проходным светофором"
+}

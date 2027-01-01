@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "tsurails:block/junction_boost"
+    },
+    "powered=true": {
+      "model": "tsurails:block/junction_boost_powered"
+    }
+  }
+}

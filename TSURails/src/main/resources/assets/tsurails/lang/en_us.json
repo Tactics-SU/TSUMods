@@ -1,0 +1,11 @@
+{
+  "block.tsurails.junction": "Routing Junction",
+  "block.tsurails.buffer_stop": "Rail Buffer Stop",
+  "block.tsurails.one_way": "One-Way Rail",
+  "block.tsurails.one_way_boost": "One-Way Powered Rail",
+  "block.tsurails.signal": "Block Signal",
+  "block.tsurails.chain_signal": "Chain Signal",
+  "block.tsurails.junction_boost": "Powered Routing Junction",
+  "block.tsurails.signal_boost": "Powered Block Signal",
+  "block.tsurails.chain_signal_boost": "Powered Chain Signal"
+}
