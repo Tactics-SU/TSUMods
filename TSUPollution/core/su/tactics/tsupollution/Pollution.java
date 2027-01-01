@@ -206,8 +206,28 @@ public final class Pollution {
         return r == null ? 0 : r.getOrDefault(id, 0.);
     }
 
+    /** Ephemeral requests, never part of a world snapshot. Keys are local to a chunk. */
+    public static final class Requests {
+        private final TreeMap<Long,TreeMap<String,Double>> rates=new TreeMap<>();
+        private final Map<Long,Double> fractions=new HashMap<>();
+        private boolean sealed;
+        public boolean add(int x,int z,String id,double rate) {
+            if(sealed)throw new IllegalStateException("request window closed");
+            if(id.isBlank() || !Double.isFinite(rate) || rate<=0 || rate>1e12)
+                throw new IllegalArgumentException("invalid request");
+            return rates.computeIfAbsent(Field.key(x,z),k->new TreeMap<>()).putIfAbsent(id,rate)==null;
+        }
+        public OptionalDouble receipt(int x,int z,String id) {
+            var row=rates.get(Field.key(x,z));
+            Double value=sealed && row!=null?row.get(id):null;
+            return value==null?OptionalDouble.empty():OptionalDouble.of(value*fractions.getOrDefault(Field.key(x,z),0.));
+        }
+    }
+    public boolean transferDue(){return (tick+1)%settings.spreadTicks==0;}
     /** Null between transport boundaries. Closing the statistics window never moves mass. */
-    public Balance tick() {
+    public Balance tick() {return tick(null);}
+    public Balance tick(Requests requests) {
+        if(requests!=null && (requests.sealed || !transferDue()))throw new IllegalStateException("wrong step");
         tick++;
         if (tick % settings.accumulationTicks == 0) hotspots.close(tick);
         if (tick % settings.spreadTicks != 0) return null;
@@ -217,7 +237,8 @@ public final class Pollution {
         next.resetForReuse();
         current.forEach(this::distribute);
         pending.clear();
-        next.finish(this::collect);
+        next.finish((x,z,mass)->collect(x,z,mass,requests));
+        if(requests!=null)requests.sealed=true;
         Field swap = current; current = next; next = swap;
         var balance = new Balance(tick, total, pendingTotal, environment, decay, rain, consumed, discarded, remaining);
         total = remaining;
@@ -250,15 +271,21 @@ public final class Pollution {
         next.add(x,z,left);
     }
 
-    private double collect(int x, int z, double mass) {
+    private double collect(int x, int z, double mass,Requests requests) {
         if (active(x,z)) {
             long key = Field.key(x,z);
             Demand d = demands.isEmpty() ? null : demands.get(key);
-            if (d != null) {
-                double amount = Math.min(mass, d.sum * (seconds / 60));
-                var r = new TreeMap<Long,Double>();
-                for (var entry : d.rates.entrySet()) r.put(entry.getKey(), amount * (entry.getValue() / d.sum));
-                receipts.put(key, r);
+            var row=requests==null?null:requests.rates.get(key);
+            if (d != null || row!=null) {
+                double sum=d==null?0:d.sum;
+                if(row!=null)for(double rate:row.values())sum+=rate;
+                double amount = Math.min(mass, sum * (seconds / 60));
+                if(d!=null) {
+                    var r = new TreeMap<Long,Double>();
+                    for (var entry : d.rates.entrySet()) r.put(entry.getKey(), amount * (entry.getValue() / sum));
+                    receipts.put(key, r);
+                }
+                if(row!=null)requests.fractions.put(key,amount/sum);
                 consumed += amount;
                 mass -= amount;
             }

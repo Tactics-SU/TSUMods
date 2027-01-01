@@ -42,7 +42,11 @@ public final class Atmosphere {
             frame=new MapFrame(next);grid.accept(next);ttl=140;
         });
     }
-    private static void removeClouds(){live.forEach(Particle::remove);live.clear();}
+    private static void removeClouds(){AirPrefs.trim(live,0,Particle::remove);}
+    static void apply(AirPrefs settings){
+        AirPrefs.trim(live,settings.budget(),Particle::remove);
+        if(!settings.haze() || settings.intensity()==0)haze=0;
+    }
     private static void clear(){frame=null;ttl=0;haze=0;grid.clear();removeClouds();}
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn e){clear();session=e.getPlayer().connection;}
     @SubscribeEvent public static void clone(ClientPlayerNetworkEvent.Clone e){clear();session=e.getNewPlayer().connection;}
@@ -53,16 +57,20 @@ public final class Atmosphere {
         if(frame()==null){clear();return;}
         if(mc.isPaused())return;
         if(--ttl<=0){clear();return;}
+        var settings=AirPrefs.read();
+        int cap=settings.budget();
+        if(cap>0)live.removeIf(p->!p.isAlive());
+        apply(settings);
+        if(cap==0 && (!settings.haze() || settings.intensity()==0))return;
         grid.tick();
         var eye=mc.gameRenderer.getMainCamera().getPosition();
-        double intensity=INTENSITY.get();
-        float target=(float)Math.min(1,intensity*AirGrid.strength(grid.sample(eye.x,eye.z)));
-        haze=HAZE.get()?haze+(target-haze)*.18f:0;
-        int cap=LIMIT.get();
-        if(!CLOUDS.get() || cap==0 || intensity==0){removeClouds();return;}
+        double intensity=settings.intensity();
+        if(settings.haze()){
+            float target=(float)Math.min(1,intensity*AirGrid.strength(grid.sample(eye.x,eye.z)));
+            haze+=(target-haze)*.18f;
+        }
+        if(cap==0)return;
         SmogContrast.refresh();
-        live.removeIf(p->!p.isAlive());
-        while(live.size()>cap)live.removeLast().remove();
         var cells=frame.tiles();
         if(cells.isEmpty())return;
         var level=mc.level;var rand=level.random;

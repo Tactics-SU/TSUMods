@@ -26,6 +26,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import su.tactics.tsupollution.api.PollutionAPI;
 import net.neoforged.neoforge.network.PacketDistributor;
 import su.tactics.tsupollution.Ecology;
 import su.tactics.tsupollution.Depletion;
@@ -37,6 +38,9 @@ public final class Observe {
     private static final String STORE="tsupollution_observe";
     private static final ModConfigSpec.Builder CONFIG=new ModConfigSpec.Builder();
     private static final ModConfigSpec.DoubleValue MULTIPLIER=CONFIG.defineInRange("globalEmissionMultiplier",1.,0.,1000.);
+    static final ModConfigSpec.DoubleValue LOCAL_PERCENT=CONFIG
+            .comment("Percentage released at the source when ventilation has an outlet or leak. 0 = full capture.")
+            .defineInRange("ventilationLocalPercent",1.,0.,100.);
     private static final ModConfigSpec.BooleanValue REPORT=CONFIG.define("logMinuteStats",true);
     private static final ModConfigSpec.BooleanValue DETAILS=CONFIG.define("surveyEnabled",true);
     private static final ModConfigSpec.DoubleValue WIND_X=CONFIG.defineInRange("windEast",0.,-.1,.1);
@@ -47,9 +51,11 @@ public final class Observe {
     private static final ModConfigSpec.DoubleValue DIFF=CONFIG.defineInRange("diffusionPerSecond",.02,0.,.075);
     private static final ModConfigSpec.DoubleValue LIMIT=CONFIG.defineInRange("spreadThreshold",15.,0.,1e9);
     private static final ModConfigSpec.BooleanValue DOSE=CONFIG.define("absorptionDamageEnabled",true);
+    static final ModConfigSpec SERVER=CONFIG.build();
     public Observe(IEventBus bus,ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER,CONFIG.build());
+        container.registerConfig(ModConfig.Type.SERVER,SERVER);
         bus.addListener(Cloud::register);
+        bus.addListener(LandFrame::register);
         Generator.register(bus);
         AirDisplay.register(bus,container);
         if(net.neoforged.fml.ModList.get().isLoaded("adchimneys"))Vents.install();
@@ -63,6 +69,12 @@ public final class Observe {
         private final Ecology ecology;
         private final Survey survey;
         private boolean touched;
+        private Pollution.Requests lastRequests;
+        public Optional<PollutionAPI.Receipt> receipt(int x,int z,net.minecraft.resources.ResourceLocation id){
+            if(lastRequests==null)return Optional.empty();
+            var value=lastRequests.receipt(x,z,id.toString());
+            return value.isEmpty()?Optional.empty():Optional.of(new PollutionAPI.Receipt(field.publishedAt(),value.getAsDouble()));
+        }
         private Vents vents=new Vents(new int[0]);
         public java.util.List<su.tactics.tsupollution.api.PollutionAPI.Exhaust> exhausts(ServerLevel level,int cx,int cz) {
             return vents.exhausts(level,cx,cz,Math.max(0,field.elapsed()-1));
@@ -84,6 +96,7 @@ public final class Observe {
                 if(!dim.equals(p.dimension()))throw new IOException("dimension mismatch");
                 var s=new State(p,tag.contains("damage1") ? Depletion.restore(tag.getByteArray("damage1"),p.elapsed()) : new Depletion());
                 s.meter.restore(tag.getLongArray("meter1"),tag.getString("last"));
+                if(tag.contains("consumed1"))s.meter.restoreConsumed(tag.getLongArray("consumed1"));
                 if(tag.contains("admin1"))s.meter.restoreAdmin(tag.getLongArray("admin1"));
                 if(tag.contains("generator1"))s.meter.restoreGenerator(tag.getLongArray("generator1"));
                 if(tag.contains("vent1"))s.vents=new Vents(tag.getIntArray("vent1"));
@@ -95,6 +108,7 @@ public final class Observe {
             try {tag.putByteArray("field",field.snapshot());tag.putByteArray("damage1",damage.snapshot());}
             catch(IOException e){throw new UncheckedIOException(e);}
             tag.putIntArray("vent1",vents.snapshot());
+            tag.putLongArray("consumed1",meter.consumedSnapshot());
             tag.putLongArray("admin1",meter.adminSnapshot());
             tag.putLongArray("generator1",meter.generatorSnapshot());
             tag.putLongArray("meter1",meter.snapshot());tag.putString("last",meter.last());
@@ -110,7 +124,7 @@ public final class Observe {
         var s=state(level);
         s.field.multiplier(MULTIPLIER.get());
         var exits=s.vents.route(level,pos,s.field.elapsed());
-        Release.apply(s.field,s.ecology,s.meter,s.survey,level,s.vents,exits,pos,source,raw,units,machine,recipe);
+        Release.apply(s.field,s.ecology,s.meter,s.survey,level,s.vents,exits,LOCAL_PERCENT.get(),pos,source,raw,units,machine,recipe);
         s.touched=true;s.setDirty();
     }
     private static Optional<Ecology.Cover> cover(ServerLevel level,int cx,int cz) {
@@ -142,18 +156,24 @@ public final class Observe {
             if(s.survey!=null && sample.isPresent()) s.survey.cover(x,z,sample.get());
             return sample;
         });
-        if((p.elapsed()+1)%40==0) {
+        Pollution.Requests requests=null;
+        if(p.transferDue()) {
             p.transport(HALF.get(),DIFF.get(),LIMIT.get());
             s.damage.absorptionDamage(DOSE.get());
             boolean raining=level.isRaining();
             double rate=raining?WASHOUT.get():0;
             p.weather(new Pollution.Weather(WIND_X.get(),WIND_Z.get(),rate));
             if(s.survey!=null) s.survey.weather(raining,rate);
+            var batch=new Pollution.Requests();
+            PollutionAPI.DemandEvent.dispatch(level,p.elapsed()+1,(cx,cz,id,ratePerMinute)->
+                    level.getChunkSource().getChunkNow(cx,cz)!=null && batch.add(cx,cz,id.toString(),ratePerMinute));
+            requests=batch;
         }
         long start=System.nanoTime();
-        var balance=p.tick();
+        var balance=p.tick(requests);
         if(s.touched)s.setDirty();
         if(balance==null)return;
+        s.lastRequests=requests;
         s.meter.step(p,balance,System.nanoTime()-start);
         for(var player:level.players()) {
             var packet=Cloud.around(p,player.getBlockX()>>4,player.getBlockZ()>>4);

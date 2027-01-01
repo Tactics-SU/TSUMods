@@ -20,6 +20,9 @@ final class MapLayer extends ElementRenderer<MapFrame,MapLayer.View,MapLayer> {
     private final Supplier<MapFrame> source;
     MapFrame shown;
     Cell hovered;
+    int mode,mx,mz;
+    su.tactics.tsupollution.observe.LandFrame land;
+    private boolean painted;
     MapLayer(Supplier<MapFrame> source) { super(new View(),new Provider(),new Reader()); this.source=source; }
     @Override public boolean shouldRender(ElementRenderLocation where,boolean shadow) {
         return where==ElementRenderLocation.WORLD_MAP && !shadow;
@@ -27,7 +30,7 @@ final class MapLayer extends ElementRenderer<MapFrame,MapLayer.View,MapLayer> {
     @Override public boolean shouldBeDimScaled() {return false;}
     @Override public void preRender(ElementRenderInfo info,BufferSource buffers,
                                     MultiTextureRenderTypeRendererProvider textures,boolean shadow) {
-        shown=null; hovered=null;
+        shown=null; hovered=null; painted=false;
         MapFrame frame=source.get();
         if(frame!=null && info.mapDimension!=null && frame.dimension().equals(info.mapDimension.location().toString()))shown=frame;
         context.frame=shown;
@@ -36,17 +39,28 @@ final class MapLayer extends ElementRenderer<MapFrame,MapLayer.View,MapLayer> {
     }
     @Override public void postRender(ElementRenderInfo info,BufferSource buffers,
                                      MultiTextureRenderTypeRendererProvider textures,boolean shadow) {
-        if(shown!=null && !shown.tiles().isEmpty())buffers.endBatch();
+        if(painted)buffers.endBatch();
         context.frame=null;
     }
     @Override public void renderElementShadow(MapFrame f,boolean hover,float pixels,double fx,double fz,
             ElementRenderInfo info,GuiGraphics graphics,BufferSource buffers,MultiTextureRenderTypeRendererProvider textures) {}
     @Override public boolean renderElement(MapFrame f,boolean hover,double depth,float pixels,double fx,double fz,
             ElementRenderInfo info,GuiGraphics graphics,BufferSource buffers,MultiTextureRenderTypeRendererProvider textures) {
+        mx=(int)Math.floor(info.mouseX/16); mz=(int)Math.floor(info.mouseZ/16);
+        if(mode!=0){
+            if(land==null||!land.dimension().equals(f.dimension()))return false;
+            var pose=graphics.pose().last().pose();var out=buffers.getBuffer(RenderType.gui());
+            for(int j=land.z();j<land.z()+land.SIDE;j++)for(int i=land.x();i<land.x()+land.SIDE;i++){
+                float left=(float)((i*16.-context.x)*info.scale+fx),top=(float)((j*16.-context.z)*info.scale+fz);
+                float size=(float)(16*info.scale);
+                quad(out,pose,(float)depth,left,top,left+size,top+size,LandColors.color(mode,land.get(i,j)));
+            }
+            painted=true;return true;
+        }
         if(f.tiles().isEmpty())return false;
+        painted=true;
         Matrix4f pose=graphics.pose().last().pose();
         VertexConsumer vertices=buffers.getBuffer(RenderType.gui());
-        int mx=(int)Math.floor(info.mouseX/16), mz=(int)Math.floor(info.mouseZ/16);
         for(Cell tile:f.tiles()) {
             // Xaero's inverse zoom cancels the map transform. Reapply zoom to world-sized edges, not to the HUD.
             float left=(float)((tile.x()*16.-context.x)*info.scale+fx);

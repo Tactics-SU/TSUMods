@@ -1,1 +1,26 @@
-{"block.tsupollution.pollution_generator":"Pollution Generator"}
+{
+  "block.tsupollution.pollution_generator": "Pollution Generator",
+  "key.tsupollution.settings": "TSU smog settings",
+  "screen.tsupollution.eco_on": "Ecology: on (map Shift+H)",
+  "screen.tsupollution.eco_off": "Ecology: off (no land traffic)",
+  "screen.tsupollution.water_on": "Water: on",
+  "screen.tsupollution.water_off": "Water: off",
+  "screen.tsupollution.plants_on": "Plants: on",
+  "screen.tsupollution.plants_off": "Plants: off",
+  "map.tsupollution.damage": "Depletion",
+  "map.tsupollution.capacity": "Capacity, FEq",
+  "map.tsupollution.air": "Air",
+  "map.tsupollution.base": "Healthy, FEq:",
+  "map.tsupollution.now": "Current, FEq:",
+  "map.tsupollution.unknown": "Not surveyed",
+  "map.tsupollution.outside": "Outside 25×25",
+  "map.tsupollution.waiting": "No server data",
+  "screen.tsupollution.title": "Pollution display",
+  "screen.tsupollution.full": "Mode: volumetric",
+  "screen.tsupollution.light": "Mode: light (haze only)",
+  "screen.tsupollution.off": "Mode: off",
+  "screen.tsupollution.haze_on": "Haze: on",
+  "screen.tsupollution.haze_off": "Haze: off",
+  "screen.tsupollution.limit": "Smog puff limit: %s",
+  "screen.tsupollution.intensity": "Intensity: %s%%"
+}

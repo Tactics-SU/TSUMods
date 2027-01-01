@@ -45,6 +45,13 @@ public final class Meter {
     }
 
     // Leave meter1 byte-compatible in both directions. Keep debug counts in a sidecar.
+    public long[] consumedSnapshot() {
+        return new long[]{Double.doubleToLongBits(life.consumed),Double.doubleToLongBits(minute.consumed)};
+    }
+    public void restoreConsumed(long[] data) {
+        if(data.length!=2)throw new IllegalArgumentException("consumed meter version");
+        life.consumed=Double.longBitsToDouble(data[0]);minute.consumed=Double.longBitsToDouble(data[1]);
+    }
     public long[] generatorSnapshot() {
         long[] out=new long[6]; life.writeGenerator(out,0); minute.writeGenerator(out,3); return out;
     }
@@ -66,7 +73,7 @@ public final class Meter {
         minute.added=Double.longBitsToDouble(data[2]); minute.removed=Double.longBitsToDouble(data[3]);
     }
     private static final class Window {
-        double added,removed;
+        double added,removed,consumed;
         static final int LEGACY=Source.GENERATOR.ordinal(), SIZE=LEGACY*3+12;
         void writeGenerator(long[] out,int n) {
             out[n]=calls[LEGACY];out[n+1]=units[LEGACY];out[n+2]=Double.doubleToLongBits(dose[LEGACY]);
@@ -82,6 +89,7 @@ public final class Meter {
             int i=s.ordinal();calls[i]++;units[i]+=raw;dose[i]+=amount;
         }
         void update(Pollution.Balance b,double top,int cells,long cost) {
+            consumed+=b.consumed();
             environment+=b.environment(); decay+=b.decay();rain+=b.rain();
             peak=Math.max(peak,top);error=Math.max(error,Math.abs(b.error()));
             steps++;ns+=cost;maxNs=Math.max(maxNs,cost);maxCells=Math.max(maxCells,cells);
@@ -93,6 +101,7 @@ public final class Meter {
                 int i=s.ordinal();text.append(' ').append(s).append('=').append(String.format(Locale.ROOT,"%.5f",dose[i]))
                         .append('/').append(calls[i]).append('/').append(units[i]);
             }
+            if(consumed!=0)text.append(" consumed=").append(consumed);
             if(added!=0 || removed!=0)text.append(" adminAdd=").append(added).append(" adminClear=").append(removed);
             return text.append(String.format(Locale.ROOT,
                     " air=%.4f pending=%.4f ground=%.4f decay=%.4f rain=%.4f cells=%d maxCells=%d peak=%.4f err=%.2g steps=%d avg_us=%.2f max_us=%.2f gt1ms=%d frames=%d payload_B=%d",
@@ -111,6 +120,6 @@ public final class Meter {
             rain=Double.longBitsToDouble(in[n++]);peak=Double.longBitsToDouble(in[n++]);error=Double.longBitsToDouble(in[n++]);
             steps=in[n++];ns=in[n++];maxNs=in[n++];frames=in[n++];bytes=in[n++];maxCells=in[n++];overBudget=in[n];
         }
-        void clear(){added=removed=0;read(new long[SIZE],0);readGenerator(new long[3],0);}
+        void clear(){consumed=added=removed=0;read(new long[SIZE],0);readGenerator(new long[3],0);}
     }
 }

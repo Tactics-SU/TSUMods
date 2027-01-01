@@ -1,1 +1,26 @@
-{"block.tsupollution.pollution_generator":"Генератор загрязнения"}
+{
+  "block.tsupollution.pollution_generator": "Генератор загрязнения",
+  "key.tsupollution.settings": "Настройки смога TSU",
+  "screen.tsupollution.eco_on": "Экология: вкл. (карта Shift+H)",
+  "screen.tsupollution.eco_off": "Экология: выкл. (без обмена)",
+  "screen.tsupollution.water_on": "Вода: вкл.",
+  "screen.tsupollution.water_off": "Вода: выкл.",
+  "screen.tsupollution.plants_on": "Зелень: вкл.",
+  "screen.tsupollution.plants_off": "Зелень: выкл.",
+  "map.tsupollution.damage": "Истощение",
+  "map.tsupollution.capacity": "Поглощение, ПЭ",
+  "map.tsupollution.air": "Воздух",
+  "map.tsupollution.base": "Норма, ПЭ:",
+  "map.tsupollution.now": "Сейчас, ПЭ:",
+  "map.tsupollution.unknown": "Не обследовано",
+  "map.tsupollution.outside": "Вне зоны 25×25",
+  "map.tsupollution.waiting": "Нет данных от сервера",
+  "screen.tsupollution.title": "Отображение загрязнения",
+  "screen.tsupollution.full": "Режим: объёмный",
+  "screen.tsupollution.light": "Режим: лёгкий (только дымка)",
+  "screen.tsupollution.off": "Режим: выключено",
+  "screen.tsupollution.haze_on": "Дымка: вкл.",
+  "screen.tsupollution.haze_off": "Дымка: выкл.",
+  "screen.tsupollution.limit": "Лимит клубов смога: %s",
+  "screen.tsupollution.intensity": "Интенсивность: %s%%"
+}
