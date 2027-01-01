@@ -1,0 +1,29 @@
+{
+  "_readme": "Built-in rules. Priority: a fluid that is generated in the world or placeable wins, then Mekanism > Modern Industrialization > PneumaticCraft > others. A rule is applied only when the canonical mod is loaded; merge entries of absent mods are ignored.",
+  "rules": [
+    { "canon": "mekanism:steam", "merge": ["modern_industrialization:steam", "xycraft_machines:steam"] },
+    { "canon": "mekanism:heavy_water", "merge": ["modern_industrialization:heavy_water"] },
+    { "canon": "mekanism:oxygen", "merge": ["modern_industrialization:oxygen", "creatingspace:liquid_oxygen"] },
+    { "canon": "mekanism:hydrogen", "merge": ["modern_industrialization:hydrogen", "creatingspace:liquid_hydrogen"] },
+    { "canon": "mekanism:chlorine", "merge": ["modern_industrialization:chlorine"] },
+    { "canon": "mekanism:sulfuric_acid", "merge": ["modern_industrialization:sulfuric_acid", "xycraft_machines:sulfuric_acid"] },
+    { "canon": "mekanism:hydrogen_chloride", "merge": ["modern_industrialization:hydrochloric_acid"] },
+    { "canon": "mekanism:ethene", "merge": ["modern_industrialization:ethylene"] },
+    { "canon": "mekanismgenerators:bioethanol", "merge": ["modern_industrialization:ethanol", "pneumaticcraft:ethanol", "createaddition:bioethanol"] },
+    { "canon": "mekanismgenerators:deuterium", "merge": ["modern_industrialization:deuterium"] },
+    { "canon": "mekanismgenerators:tritium", "merge": ["modern_industrialization:tritium"] },
+
+    { "canon": "modern_industrialization:diesel", "merge": ["pneumaticcraft:diesel"] },
+    { "canon": "modern_industrialization:biodiesel", "merge": ["pneumaticcraft:biodiesel"] },
+    { "canon": "modern_industrialization:lubricant", "merge": ["pneumaticcraft:lubricant"] },
+    { "canon": "modern_industrialization:plant_oil", "merge": ["pneumaticcraft:vegetable_oil", "createaddition:seed_oil"] },
+    { "canon": "modern_industrialization:nitrogen", "merge": ["xycraft_machines:nitrogen"] },
+
+    { "canon": "pneumaticcraft:oil", "merge": ["modern_industrialization:crude_oil", "xycraft_machines:crude_oil"] },
+
+    {
+      "canon": { "fluid": "the_bumblezone:honey_fluid_still", "flowing": "the_bumblezone:honey_fluid_flowing" },
+      "merge": ["create:honey", "extended_industrialization:honey"]
+    }
+  ]
+}
