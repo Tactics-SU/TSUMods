@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["IGI", "CDC", "IRI"],
+  "key": {
+    "I": {"item": "minecraft:iron_ingot"},
+    "G": {"item": "minecraft:glass"},
+    "C": {"item": "tsuengineering:casing"},
+    "D": {"type": "neoforge:components", "items": ["tsuresearch:desk"], "components": {}, "strict": true},
+    "R": {"item": "minecraft:redstone"}
+  },
+  "result": {"id": "tsuresearch:laboratory", "count": 1}
+}

@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,field=0": {
+      "model": "tsuresearch:block/panel0",
+      "y": 0
+    },
+    "facing=north,field=1": {
+      "model": "tsuresearch:block/panel1",
+      "y": 0
+    },
+    "facing=north,field=2": {
+      "model": "tsuresearch:block/panel2",
+      "y": 0
+    },
+    "facing=north,field=3": {
+      "model": "tsuresearch:block/panel3",
+      "y": 0
+    },
+    "facing=east,field=0": {
+      "model": "tsuresearch:block/panel0",
+      "y": 90
+    },
+    "facing=east,field=1": {
+      "model": "tsuresearch:block/panel1",
+      "y": 90
+    },
+    "facing=east,field=2": {
+      "model": "tsuresearch:block/panel2",
+      "y": 90
+    },
+    "facing=east,field=3": {
+      "model": "tsuresearch:block/panel3",
+      "y": 90
+    },
+    "facing=south,field=0": {
+      "model": "tsuresearch:block/panel0",
+      "y": 180
+    },
+    "facing=south,field=1": {
+      "model": "tsuresearch:block/panel1",
+      "y": 180
+    },
+    "facing=south,field=2": {
+      "model": "tsuresearch:block/panel2",
+      "y": 180
+    },
+    "facing=south,field=3": {
+      "model": "tsuresearch:block/panel3",
+      "y": 180
+    },
+    "facing=west,field=0": {
+      "model": "tsuresearch:block/panel0",
+      "y": 270
+    },
+    "facing=west,field=1": {
+      "model": "tsuresearch:block/panel1",
+      "y": 270
+    },
+    "facing=west,field=2": {
+      "model": "tsuresearch:block/panel2",
+      "y": 270
+    },
+    "facing=west,field=3": {
+      "model": "tsuresearch:block/panel3",
+      "y": 270
+    }
+  }
+}

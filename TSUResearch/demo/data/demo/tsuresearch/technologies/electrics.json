@@ -1,0 +1,23 @@
+{
+  "requires": [
+    "demo:metallurgy"
+  ],
+  "parts": [
+    {
+      "id": "demo:coil",
+      "field": "tsuresearch:electrics",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:redstone": 1
+        }
+      }
+    }
+  ],
+  "recipes": [
+    "minecraft:redstone_lamp",
+    "demo:electrical_module"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "requires": [
+    "demo:mechanics",
+    "demo:electrics"
+  ],
+  "parts": [
+    {
+      "id": "demo:rotor",
+      "field": "tsuresearch:metallurgy",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "demo:drive",
+      "field": "tsuresearch:mechanics",
+      "manual": false,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:paper": 1
+        }
+      }
+    },
+    {
+      "id": "demo:wiring",
+      "field": "tsuresearch:electrics",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:redstone": 1
+        }
+      }
+    }
+  ],
+  "recipes": [
+    "minecraft:compass",
+    "demo:terminal",
+    "demo:core_section",
+    "demo:remote"
+  ]
+}

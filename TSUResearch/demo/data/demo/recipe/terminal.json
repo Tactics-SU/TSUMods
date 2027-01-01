@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["CGC","RPR","CQC"],"key":{"C":{"item":"tsuengineering:casing"},"R":{"item":"minecraft:redstone"},"Q":{"item":"minecraft:quartz"},"G":{"item":"minecraft:glass"},"P":{"item":"minecraft:comparator"}},"result":{"id":"tsuresearch:terminal","count":1}}

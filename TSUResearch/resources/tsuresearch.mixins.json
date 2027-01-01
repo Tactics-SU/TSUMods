@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "su.tactics.research.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ManualMixin", "CrafterMixin", "MiCrafterMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

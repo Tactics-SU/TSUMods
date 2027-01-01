@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["ISI","GCG","ISI"],"key":{"I":{"item":"minecraft:iron_ingot"},"S":{"item":"create:shaft"},"G":{"item":"create:cogwheel"},"C":{"item":"tsuengineering:casing"}},"result":{"id":"tsuresearch:mechanical_module","count":1}}

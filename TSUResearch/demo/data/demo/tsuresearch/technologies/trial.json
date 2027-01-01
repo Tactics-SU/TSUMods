@@ -1,0 +1,39 @@
+{
+  "requires": [
+    "demo:mechanics"
+  ],
+  "parts": [
+    {
+      "id": "demo:trial",
+      "field": "tsuresearch:mechanics",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "stages": {
+          "experiment": 5,
+          "processing": 3
+        },
+        "options": [
+          {
+            "id": "demo:kit",
+            "requires": [
+              "demo:forming"
+            ],
+            "preparation": 1,
+            "packs": {
+              "tsuresearch:mechanical_pack": 1
+            }
+          },
+          {
+            "id": "demo:raw",
+            "preparation": 4,
+            "packs": {
+              "minecraft:paper": 2,
+              "minecraft:redstone": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

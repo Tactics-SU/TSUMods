@@ -1,0 +1,21 @@
+{
+  "requires": [],
+  "parts": [
+    {
+      "id": "demo:sample",
+      "field": "tsuresearch:metallurgy",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    }
+  ],
+  "recipes": [
+    "minecraft:iron_trapdoor",
+    "demo:metallurgical_module"
+  ]
+}

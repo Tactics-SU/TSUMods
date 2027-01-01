@@ -1,0 +1,26 @@
+{
+  "requires": [],
+  "parts": [
+    {
+      "id": "demo:gear",
+      "field": "tsuresearch:mechanics",
+      "manual": true,
+      "cost": {
+        "cycles": 2,
+        "work": 40,
+        "packs": {
+          "minecraft:paper": 1
+        }
+      }
+    }
+  ],
+  "recipes": [
+    "minecraft:piston",
+    "demo:laboratory",
+    "demo:laboratory_from_desk",
+    "demo:casing",
+    "demo:item_port",
+    "demo:shaft_drive",
+    "demo:mechanical_module"
+  ]
+}

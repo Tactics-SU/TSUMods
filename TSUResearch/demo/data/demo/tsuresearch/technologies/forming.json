@@ -1,0 +1,11 @@
+{
+  "lab_level": 1,
+  "requires": ["demo:mechanics"],
+  "parts": [{
+    "id": "demo:press",
+    "field": "tsuresearch:mechanics",
+    "manual": false,
+    "cost": {"cycles": 5, "work": 30, "packs": {"minecraft:paper": 2, "minecraft:redstone": 1}}
+  }],
+  "recipes": ["minecraft:anvil"]
+}
