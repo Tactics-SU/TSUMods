@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="mbexample"
+version="0.7.0"
+displayName="Multiblock Example"
+[[dependencies.mbexample]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[dependencies.mbexample]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+side="BOTH"
+[[dependencies.mbexample]]
+modId="tsumultiblocks"
+type="required"
+versionRange="[0.5.0,)"
+side="BOTH"

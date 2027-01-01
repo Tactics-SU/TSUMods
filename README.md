@@ -6,6 +6,7 @@ Independent Minecraft mods for NeoForge. Build each project from its own directo
 | --- | --- | --- |
 | [TSUAuth](TSUAuth/README.md) | Key-based login for whitelisted offline servers | [Build](TSUAuth/README.md#build-and-standalone-checks) · [Русский](TSUAuth/README.ru.md) · [MITNC-1.0](TSUAuth/LICENSE) |
 | [TSURetrogen](TSURetrogen/README.md) | Server-side ore generation in existing chunks | [Build](TSURetrogen/BUILD.md) · [API](TSURetrogen/docs/API.md) · [Русский](TSURetrogen/README.ru.md) |
+| [TSUMultiblocks](TSUMultiblocks/README.md) | Structure validation, assembly guides and exact EMI layouts | [Build](TSUMultiblocks/BUILD.md) · [API](TSUMultiblocks/API.md) · [Русский](TSUMultiblocks/README.ru.md) · [MITNC-1.0](TSUMultiblocks/LICENSE) |
 | [TSUBlueprintGadget](TSUBlueprintGadget/README.md) | Copy, edit and build blueprints with Building Gadgets 2 | [Build](TSUBlueprintGadget/README.md#разработка) |
 | [TSULongTracks](TSULongTracks/README.md) | Build longer Create tracks with adjustable slopes and temporary chunk loading | [Build](TSULongTracks/README.md#разработка) |
 | [TSUTrains](TSUTrains/README.md) | Create rolling stock with modular freight cars, configurable capacities, overload indicators and optional ME supply | [Build](TSUTrains/README.md#сборка) |

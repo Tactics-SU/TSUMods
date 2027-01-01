@@ -1,0 +1,9 @@
+{
+  "block.mbexample.chamber": "Контроллер тестовой камеры",
+  "mbexample.short": "Фонарь",
+  "mbexample.tall": "Высокий фонарь",
+  "mbexample.same": "Используй одну породу дерева",
+  "mbexample.signal": "Сигнал",
+  "mbexample.powered": "Сигнал есть",
+  "mbexample.idle": "Нет сигнала"
+}

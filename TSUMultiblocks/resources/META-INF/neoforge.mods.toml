@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LicenseRef-MITNC-1.0"
+[[mods]]
+modId="tsumultiblocks"
+version="0.7.0"
+displayName="TSU Multiblocks"
+[[dependencies.tsumultiblocks]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[dependencies.tsumultiblocks]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+side="BOTH"

@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "mbexample:block/chamber",
+      "y": 0
+    },
+    "facing=north,lit=true": {
+      "model": "mbexample:block/chamber_on",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "mbexample:block/chamber",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "mbexample:block/chamber_on",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "mbexample:block/chamber",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "mbexample:block/chamber_on",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "mbexample:block/chamber",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "mbexample:block/chamber_on",
+      "y": 270
+    }
+  }
+}

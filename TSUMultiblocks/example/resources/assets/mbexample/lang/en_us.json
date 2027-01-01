@@ -1,0 +1,9 @@
+{
+  "block.mbexample.chamber": "Test chamber controller",
+  "mbexample.short": "Short lamp",
+  "mbexample.tall": "Tall lamp",
+  "mbexample.same": "Use the same wood for both fences",
+  "mbexample.signal": "Redstone",
+  "mbexample.powered": "Signal present",
+  "mbexample.idle": "No signal"
+}
