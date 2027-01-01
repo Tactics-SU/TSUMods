@@ -65,7 +65,13 @@ public final class ArcTickets {
         for (long[] path : arcs) {
             ChunkCoverage.needed(path, external, request);
         }
-        for (long key : held.getOrDefault(level, LongSet.of())) {
+        var previous = held.getOrDefault(level, LongSet.of());
+        if (TrackConfig.debugLogging() && !previous.equals(wanted)) {
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "[tsulongtracks] dimension={} arcs={} externalChunks={} tickets={} -> {}",
+                    level.dimension().location(), arcs.size(), active.size(), previous.size(), wanted.size());
+        }
+        for (long key : previous) {
             if (!wanted.contains(key)) {
                 var pos = new ChunkPos(key);
                 cache.removeRegionTicket(ARC, pos, 0, pos);

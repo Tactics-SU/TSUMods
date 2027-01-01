@@ -280,7 +280,7 @@
   "bp.restoreCell": "Shift+click restore",
   "bp.includeHint": "Click enable · Right-click show excluded",
   "bp.layerView": "Layers",
-  "bp.sampled": "Sampled",
+  "bp.unsupportedBlock": "Block not supported for sharing",
   "bp.saveShort": "Save",
   "bp.fitLayer": "Fit",
   "bp.panHint": "Fit layer · Drag with either mouse button · Scroll to zoom",

@@ -16,6 +16,23 @@ import java.util.ArrayList;
 
 /** Отдельный плоский мир. Снимаем один чертёж без повторной загрузки между масштабами. */
 final class LayoutSmoke {
+    private static final boolean STATION = Boolean.getBoolean("blueprint.station");
+
+    private static ArrayList<StatePos> stationCells() {
+        var cells = new ArrayList<StatePos>();
+        for (var point : BlockPos.betweenClosed(0, 0, 0, 78, 6, 161)) {
+            int y = point.getY();
+            var block = y < 3 ? Blocks.DIRT : Blocks.AIR;
+            if (y == 3 && point.getZ() < 137) {
+                block = point.getX() % 16 == 3 ? Blocks.STONE : Blocks.GRASS_BLOCK;
+            }
+            if (y == 4 && point.getZ() < 137 && point.getX() % 3 == 0) {
+                block = Blocks.STONE_SLAB;
+            }
+            cells.add(new StatePos(block.defaultBlockState(), point.immutable()));
+        }
+        return cells;
+    }
     private static boolean openingFolder;
     private static int layerZoom, contourStep;
     private static int areaStep, folderStep, guardStep;
@@ -64,6 +81,10 @@ final class LayoutSmoke {
                     var occupied = new java.util.BitSet();
                     occupied.set(0);
                     new FillPlan(marked, Blocks.GLASS, occupied, Blocks.DIRT).write(model);
+                    if (STATION) {
+                        model = BG2Data.statePosListToNBTMapArray(stationCells());
+                        row.putString("name", "Вокзал");
+                    }
                     catalog.store(row, model);
                     catalog.rows.put(row.getString("id"), row);
                     new GadgetStorage(tool, BG2Data.get(server.overworld())).activate(row, AreaMask.working(model));
@@ -103,6 +124,11 @@ final class LayoutSmoke {
         if (ClientSmoke.stage == 2 && ClientSmoke.ticks < 260) return;
         switch (ClientSmoke.stage++) {
             case 2 -> {
+                if (STATION) {
+                    shot(mc, "station");
+                    ClientSmoke.stage = 24;
+                    return;
+                }
                 if (Boolean.getBoolean("blueprint.me"))
                     click(screen, screen.width - left - 45, screen.height - screen.height / 20 - 11);
             }

@@ -30,6 +30,11 @@ final class GadgetCopy {
 
     private static final String RETURN = "blueprint_paste_return";
 
+    static UUID libraryId(ItemStack tool) {
+        var saved = tool.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound(RETURN);
+        return saved.hasUUID("id") ? saved.getUUID("id") : GadgetNBT.getUUID(tool);
+    }
+
     static boolean direct(ItemStack tool) {
         return tool.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains(RETURN);
     }

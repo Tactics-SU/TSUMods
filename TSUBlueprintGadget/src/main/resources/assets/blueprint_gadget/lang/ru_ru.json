@@ -280,7 +280,7 @@
   "bp.restoreCell": "Shift+ЛКМ вернуть",
   "bp.includeHint": "ЛКМ включить · ПКМ показать исключённые",
   "bp.layerView": "По слоям",
-  "bp.sampled": "Упрощено",
+  "bp.unsupportedBlock": "Блок не поддерживается при обмене",
   "bp.saveShort": "Сохранить",
   "bp.fitLayer": "Вписать",
   "bp.panHint": "Вписать слой · Перетаскивание ЛКМ или ПКМ · Масштаб колесом",

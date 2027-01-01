@@ -1,3 +1,5 @@
+debugLogging = true
+
 [placement]
 maxDistance = 32
 defaultRadius = 64

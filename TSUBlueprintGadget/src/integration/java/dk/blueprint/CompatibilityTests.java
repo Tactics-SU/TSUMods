@@ -2,16 +2,22 @@ package dk.blueprint;
 
 import com.direwolf20.buildinggadgets2.common.worlddata.BG2Data;
 import com.direwolf20.buildinggadgets2.util.GadgetNBT;
+import com.direwolf20.buildinggadgets2.util.context.ItemActionContext;
 import com.direwolf20.buildinggadgets2.util.datatypes.StatePos;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.permissions.Action;
 import com.minecolonies.core.colony.Colony;
+import com.ldtteam.structurize.blueprints.v1.BlueprintUtil;
 import com.simibubi.create.content.trains.track.*;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.neoforged.fml.ModList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -19,6 +25,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 
@@ -27,6 +35,98 @@ import java.util.*;
 @GameTestHolder(Blueprint.ID)
 @PrefixGameTestTemplate(false)
 public class CompatibilityTests {
+    @GameTest(template = "empty", batch = "builderCopy", timeoutTicks = 300)
+    public static void builderCopy(GameTestHelper h) throws Exception {
+        var level = h.getLevel();
+        var id = ResourceLocation.parse("minecolonies:medieval_oak/builder1");
+        var template = level.getStructureManager().get(id).orElseThrow();
+        var start = h.absolutePos(new BlockPos(0, 15, 0));
+        var end = start.offset(template.getSize()).offset(-1, -1, -1);
+        var settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true);
+        h.assertTrue(template.placeInWorld(level, start, start, settings, level.random, 18), "builder placement");
+        compareCopies(h, start, end, "blockhutbuilder");
+    }
+
+    @GameTest(template = "empty", batch = "stationCopy", timeoutTicks = 300)
+    public static void stationCopy(GameTestHelper h) throws Exception {
+        var level = h.getLevel();
+        var file = ModList.get().getModFileById("minecolonies").getFile()
+                .findResource("blueprints/minecolonies/jungle/infrastructure/rails/threewaystation2.blueprint");
+        var tag = NbtIo.readCompressed(file, NbtAccounter.create(8_000_000));
+        var plan = BlueprintUtil.readBlueprintFromNBT(tag, level.registryAccess());
+        var start = h.absolutePos(new BlockPos(0, 15, 0));
+        var end = start.offset(plan.getSizeX() - 1, plan.getSizeY() - 1, plan.getSizeZ() - 1);
+        for (var pos : BlockPos.betweenClosed(start, end)) {
+            var local = pos.subtract(start);
+            level.setBlock(pos, plan.getBlockState(local), 18);
+            var entity = level.getBlockEntity(pos);
+            var data = plan.getTileEntityData(start, local);
+            if (entity != null && data != null) {
+                entity.loadWithComponents(data, level.registryAccess());
+            }
+        }
+        compareCopies(h, start, end, "decorationcontroller");
+    }
+
+    private static void compareCopies(GameTestHelper h, BlockPos start, BlockPos end, String name) throws Exception {
+        var level = h.getLevel();
+        var hut = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("minecolonies", name));
+        BlockPos anchor = null;
+        for (var pos : BlockPos.betweenClosed(start, end)) {
+            var state = level.getBlockState(pos);
+            if (state.is(hut)) {
+                anchor = pos.immutable();
+            }
+            var block = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            if (block.equals("structurize:blocksubstitution")) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 18);
+            } else if (block.equals("structurize:blocksolidsubstitution")) {
+                level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 18);
+            }
+        }
+        h.assertTrue(anchor != null && level.getBlockEntity(anchor) != null, "missing " + name);
+        var player = BlueprintTests.survival(h, "BuilderCopy");
+        var tool = new ItemStack(BuiltInRegistries.ITEM.get(
+                ResourceLocation.fromNamespaceAndPath(Blueprint.ID, Blueprint.ID)));
+        var hand = InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand, tool);
+        GadgetMode.handle(player, GadgetMode.COPYING.request(null, false));
+        GadgetNBT.setCopyStartPos(tool, start);
+        GadgetNBT.setCopyEndPos(tool, end);
+        var hit = new BlockHitResult(end.getCenter(), Direction.UP, end, false);
+        var context = new ItemActionContext(end, hit, player, level, hand, tool);
+        var world = BG2Data.get(player.server.overworld());
+        long originalCount = 0;
+        for (boolean withHut : List.of(true, false)) {
+            if (!withHut) {
+                level.setBlock(anchor, Blocks.AIR.defaultBlockState(), 18);
+            }
+            ((Blueprint.Gadget) tool.getItem()).buildAndStore(context, tool);
+            var cells = world.getCopyPasteList(GadgetNBT.getUUID(GadgetCopy.buffer(tool)), false);
+            long count = cells.stream().filter(c -> !c.state.isAir()).count();
+            long huts = cells.stream().filter(c -> c.state.is(hut)).count();
+            System.out.println(name + " withHut=" + withHut + " blocks=" + count + " huts=" + huts);
+            h.assertTrue(huts == (withHut ? 1 : 0), "controller count " + huts);
+            if (withHut) {
+                originalCount = count;
+                h.assertTrue(count > 1, "empty building");
+            } else {
+                h.assertTrue(count == originalCount - 1, "other blocks changed");
+            }
+            if (name.equals("decorationcontroller")) {
+                h.assertTrue(cells.stream().anyMatch(c -> c.state.is(Blocks.RAIL)), "station rails missing");
+            }
+            var data = BG2Data.statePosListToNBTMapArray(cells);
+            var code = new ShareCode(name, data).exportCode(level);
+            var restored = code.startsWith(FolderCode.PREFIX)
+                    ? FolderCode.decode(code, level, new CompoundTag()).preview(1)
+                    : ShareCode.decode(code, level).data();
+            h.assertTrue(data.equals(restored), "builder changed in transit");
+            System.out.println(name + " exchange PASSED chars=" + code.length());
+        }
+        h.succeed();
+    }
+
     private static void place(
             GameTestHelper h, ServerPlayer player, BlockPos target, BlockState state)
             throws Exception {

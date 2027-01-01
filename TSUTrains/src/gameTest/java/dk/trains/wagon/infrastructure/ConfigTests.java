@@ -22,6 +22,7 @@ public class ConfigTests {
     @GameTest(template = "empty")
     public static void installedCapacity(GameTestHelper h) {
         var lookup = h.getLevel().registryAccess();
+        h.assertTrue(TrainConfig.debugLogging() == Boolean.getBoolean("qa.customConfig"), "debug logging");
         if (Boolean.getBoolean("qa.customConfig")) {
             h.assertTrue(
                     TrainConfig.fluid() == 2048000

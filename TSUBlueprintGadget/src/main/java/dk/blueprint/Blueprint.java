@@ -40,7 +40,10 @@ public final class Blueprint {
                 || stack.is(Registration.CopyPaste_Gadget.get());
     }
 
-    public Blueprint(IEventBus bus) {
+    public Blueprint(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        BlueprintLog.register(container);
+        NeoForge.EVENT_BUS.addListener(CatalogSync::tick);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> CatalogSync.clear());
         var items = DeferredRegister.createItems(ID);
         var gadget = items.register("blueprint_gadget", Gadget::new);
         items.register(bus);
@@ -75,7 +78,7 @@ public final class Blueprint {
                                 gadget.get()));
         bus.addListener(
                 (RegisterPayloadHandlersEvent e) -> {
-                    var reg = e.registrar("23");
+                    var reg = e.registrar("24");
                     reg.playToServer(
                             Request.TYPE,
                             ByteBufCodecs.COMPOUND_TAG.map(Request::new, Request::data),

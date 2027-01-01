@@ -1,0 +1,95 @@
+// Kept local so the mod also builds outside the workspace.
+def checker = tasks.register('compileQualityRules', JavaCompile) {
+    source = fileTree('gradle/quality') { include '*.java' }
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('quality/classes')
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+def style = tasks.register('checkStyle', JavaExec) {
+    group = 'verification'
+    description = 'Check all Java sources, including optional test suites.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(checker.flatMap { it.destinationDirectory })
+    mainClass = 'StyleCheck'
+    inputs.files(fileTree('src') { include '*/java/**/*.java' })
+    inputs.file('gradle/quality/style-baseline.txt')
+    def report = layout.buildDirectory.file('reports/quality/style.txt')
+    outputs.file(report)
+    outputs.file(layout.buildDirectory.file('reports/quality/active-baseline.txt'))
+    args report.get().asFile
+}
+
+def architecture = tasks.register('checkArchitecture', JavaExec) {
+    group = 'verification'
+    description = 'Resolve production dependencies and verify module and layer boundaries.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(checker.flatMap { it.destinationDirectory },
+            tasks.named('compileJava', JavaCompile).flatMap { it.destinationDirectory }) + sourceSets.main.compileClasspath
+    mainClass = 'ArchitectureCheck'
+    inputs.file('gradle/quality/legacy-client.txt')
+    inputs.files(fileTree('src/main/java') { include '**/*.java' })
+    def report = layout.buildDirectory.file('reports/quality/architecture.txt')
+    outputs.file(report)
+    args report.get().asFile, project.group.toString()
+}
+
+def translations = tasks.register('checkTranslations') {
+    group = 'verification'
+    description = 'Compare English and Russian translation keys and Minecraft format arguments.'
+    def originals = project.ext.has('translationOriginals') ? project.ext.translationOriginals : [:]
+    def assets = file('src/main/resources/assets')
+    inputs.files(originals.values())
+    def languages = fileTree('src/main/resources/assets') {
+        include '*/lang/en_us.json', '*/lang/ru_ru.json'
+    }
+    inputs.files(languages)
+    doLast {
+        def arguments = { String text ->
+            int implicit = 0
+            def slots = []
+            text.eachMatch(/%%|%(?:(\d+)\$)?[sd]/) { token, index ->
+                if (token != '%%') {
+                    slots.add(index ? index.toInteger() : ++implicit)
+                }
+            }
+            slots.sort()
+        }
+        def errors = []
+        def directories = languages.files.collect { it.parentFile }.toSet()
+        originals.keySet().each { namespace -> directories.add(new File(assets, "${namespace}/lang")) }
+        directories.each { directory ->
+            def readLanguage = { name ->
+                def source = new File(directory, name + '.json')
+                def original = originals[directory.parentFile.name]
+                if (name == 'en_us' && !source.exists() && original != null) {
+                    source = original.singleFile
+                }
+                if (!source.isFile()) {
+                    throw new GradleException("Missing translation file: ${source}")
+                }
+                def values = new groovy.json.JsonSlurper().parse(source, 'UTF-8')
+                if (!(values instanceof Map) || !values.values().every { it instanceof String }) {
+                    throw new GradleException("Expected translation strings in ${source}")
+                }
+                values
+            }
+            def en = readLanguage('en_us')
+            def ru = readLanguage('ru_ru')
+            (en.keySet() + ru.keySet()).each { key ->
+                if (!en.containsKey(key) || !ru.containsKey(key)) {
+                    errors.add("translation-key: ${directory}/${en.containsKey(key) ? 'ru_ru' : 'en_us'}.json: ${key}")
+                } else if (arguments(en[key]) != arguments(ru[key])) {
+                    errors.add("translation-arguments: ${directory}: ${key}")
+                }
+            }
+        }
+        if (errors) {
+            throw new GradleException(errors.join(System.lineSeparator()))
+        }
+    }
+}
+
+tasks.named('check') { dependsOn style, architecture, translations }

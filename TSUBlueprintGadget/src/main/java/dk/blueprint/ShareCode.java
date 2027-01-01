@@ -45,11 +45,24 @@ record ShareCode(String name, CompoundTag data) {
         return (int) size;
     }
 
+    static final class UnsupportedBlock extends IOException {
+        final String id;
+
+        UnsupportedBlock(BlockState state) {
+            id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        }
+    }
+
     private static void check(BlockState state, Level level) throws IOException {
-        require(
-                state.isAir() || (GadgetUtils.isValidBlockState(state, level, BlockPos.ZERO) || PairedBlocks.supported(state))
-                        && (state == Blocks.WATER.defaultBlockState()
-                                || !state.getBlock().asItem().getDefaultInstance().isEmpty()));
+        if (state.isAir()) {
+            return;
+        }
+        boolean valid = GadgetUtils.isValidBlockState(state, level, BlockPos.ZERO) || PairedBlocks.supported(state);
+        boolean hasItem = state == Blocks.WATER.defaultBlockState()
+                || !state.getBlock().asItem().getDefaultInstance().isEmpty();
+        if (!valid || !hasItem) {
+            throw new UnsupportedBlock(state);
+        }
     }
 
     byte[] raw(Level level) throws IOException {
@@ -110,16 +123,27 @@ record ShareCode(String name, CompoundTag data) {
     }
 
     String encode(Level level) throws IOException {
+        String text = compress(raw(level));
+        require(text.length() <= MAX);
+        return text;
+    }
+
+    String exportCode(Level level) throws IOException {
+        byte[] body = raw(level);
+        String text = compress(body);
+        return text.length() <= MAX ? text : FolderCode.single(name, body);
+    }
+
+    private static String compress(byte[] body) throws IOException {
         var bytes = new ByteArrayOutputStream();
         try (var compressed = new DeflaterOutputStream(bytes)) {
-            compressed.write(raw(level));
+            compressed.write(body);
         }
         String text =
                 PREFIX
                         + Base64.getUrlEncoder()
                                 .withoutPadding()
                                 .encodeToString(bytes.toByteArray());
-        require(text.length() <= MAX);
         return text;
     }
 

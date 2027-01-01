@@ -124,6 +124,10 @@ public final class Library {
 
     static void handle(ServerPlayer player, CompoundTag request) {
         String operation = request.getString("op");
+        if (operation.equals(CatalogSync.OP)) {
+            CatalogSync.accept(player, request);
+            return;
+        }
         if (operation.equals(TerrainFill.OP)) {
             TerrainFill.handle(player, request);
             return;
@@ -199,6 +203,13 @@ public final class Library {
         } catch (IOException | RuntimeException e) {
             LogUtils.getLogger().warn("Blueprint operation failed", e);
             response.putBoolean("error", true);
+        }
+        if (session.mode.handheld() && !response.getBoolean("error")) {
+            CatalogSync.changed(player);
+        }
+        if (operation.matches("[a-zA-Z]{1,32}")) {
+            BlueprintLog.debug("operation={} error={} reason={} block={}", operation, response.getBoolean("error"),
+                    response.getString("reason"), response.getString("failedBlock"));
         }
         if (response.getBoolean("close")) sessions.remove(player);
         session.send(player, response);
@@ -418,10 +429,20 @@ public final class Library {
         try {
             if (chosen.contains(AreaMask.AIR) || chosen.contains(AreaMask.KEY) || chosen.contains(FillPlan.KEY))
                 chosen = BG2Data.statePosListToNBTMapArray(AreaMask.working(chosen));
-            var code = new ShareCode(row.getString("name"), chosen).encode(player.level());
-            response.putString("code", code);
+            var code = new ShareCode(row.getString("name"), chosen).exportCode(player.level());
+            BlueprintLog.debug("export cells={} chars={} folder={}", chosen.getIntArray("statelist").length,
+                    code.length(), code.startsWith(FolderCode.PREFIX));
+            if (code.startsWith(FolderCode.PREFIX)) {
+                response.putByteArray("folderCode", code.getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+            } else {
+                response.putString("code", code);
+            }
             response.putBoolean("localLoot", chosen.contains(LootCell.KEY));
             return true;
+        } catch (ShareCode.UnsupportedBlock e) {
+            response.putString("reason", "unsupportedBlock");
+            response.putString("failedBlock", e.id);
+            return false;
         } catch (IOException e) {
             response.putString("reason", "cannotShare");
             return false;
@@ -478,6 +499,7 @@ public final class Library {
             library.storage.activate(
                     next, AreaMask.working(library.catalog.read(next)));
             library.catalog.setDirty();
+            CatalogSync.changed(player);
             library.changed(player);
             player.displayClientMessage(Component.literal(next.getString("name")), true);
         } catch (IOException | RuntimeException e) {

@@ -21,6 +21,12 @@ public final class CargoRoute {
     public static void refresh(Contraption train) {
         var manager = train.getStorage();
         var blocks = train.getBlocks();
+        if (TrainConfig.debugLogging()) {
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "[tsutrains] cargo refresh blocks={} itemStores={} tanks={} bulk={} fluidMb={} energyFe={}",
+                    blocks.size(), manager.getAllItemStorages().size(), manager.getFluids().storages.size(),
+                    TrainConfig.bulk(), TrainConfig.fluid(), TrainConfig.energy());
+        }
         manager.getAllItemStorages()
                 .forEach(
                         (pos, storage) -> {

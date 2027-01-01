@@ -212,7 +212,7 @@ public class ExchangeTests {
                     list.add(new StatePos(block.defaultBlockState(), new BlockPos(x, 0, z)));
                 }
             var data = BG2Data.statePosListToNBTMapArray(list);
-            var code = new ShareCode("100x100", data).encode(h.getLevel());
+            var code = new ShareCode("100x100", data).exportCode(h.getLevel());
             var restored = ShareCode.decode(code, h.getLevel());
             var copy = BG2Data.statePosListFromNBTMapArray(restored.data());
             h.assertTrue(
@@ -232,6 +232,38 @@ public class ExchangeTests {
                             + " nbt="
                             + data.sizeInBytes());
         }
+        var station = new ArrayList<StatePos>();
+        int index = 0;
+        for (var pos : BlockPos.betweenClosed(0, 0, 0, 78, 6, 161)) {
+            var block = index++ < 49_232 ? palette.get(random.nextInt(palette.size())) : Blocks.AIR;
+            station.add(new StatePos(block.defaultBlockState(), pos.immutable()));
+        }
+        var model = BG2Data.statePosListToNBTMapArray(station);
+        var player = BlueprintTests.survival(h, "Station");
+        var tool = new ItemStack(BuiltInRegistries.ITEM.get(
+                ResourceLocation.fromNamespaceAndPath(Blueprint.ID, Blueprint.ID)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        var catalog = Catalog.get(player.server, GadgetNBT.getUUID(tool));
+        var row = catalog.create("", "Вокзал", false);
+        catalog.store(row, model);
+        catalog.rows.put(row.getString("id"), row);
+        var library = new Library(player, tool, 2);
+        var request = new CompoundTag();
+        request.putString("id", row.getString("id"));
+        var response = new CompoundTag();
+        h.assertTrue(library.apply(player, request, response, "share"), "station export rejected");
+        var text = new String(response.getByteArray("folderCode"), java.nio.charset.StandardCharsets.US_ASCII);
+        h.assertTrue(text.startsWith(FolderCode.PREFIX) && text.length() > ShareCode.MAX, "expected folder");
+        var folder = FolderCode.decode(text, h.getLevel(), new CompoundTag());
+        h.assertTrue(model.equals(folder.preview(1)), "station changed during export");
+        var unsupported = new ArrayList<StatePos>();
+        unsupported.add(new StatePos(Blocks.LAVA.defaultBlockState(), BlockPos.ZERO));
+        catalog.store(row, BG2Data.statePosListToNBTMapArray(unsupported));
+        var rejected = new CompoundTag();
+        h.assertTrue(!library.apply(player, request, rejected, "share")
+                && "minecraft:lava".equals(rejected.getString("failedBlock"))
+                && !rejected.contains("folderCode") && !rejected.contains("code"), "invalid block shared");
+        System.out.println("Blueprint station PASSED chars=" + text.length());
         h.succeed();
     }
 }

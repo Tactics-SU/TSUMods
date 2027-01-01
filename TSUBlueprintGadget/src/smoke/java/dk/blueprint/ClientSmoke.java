@@ -81,6 +81,10 @@ public class ClientSmoke {
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
         // Каждый шаг выполняется только после появления ожидаемого экрана.
         // Сценарии разделяют мир и последовательно передают один гаджет.
+        if (Boolean.getBoolean("blueprint.mirror")) {
+            MirrorSmoke.run(mc);
+            return;
+        }
         if (Boolean.getBoolean("blueprint.natural")) {
             NaturalTerrainSmoke.run(mc);
             return;

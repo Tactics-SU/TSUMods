@@ -1,3 +1,5 @@
+debugLogging = true
+
 [capacity]
 fluidMb = 2048000
 bulkItems = 131072

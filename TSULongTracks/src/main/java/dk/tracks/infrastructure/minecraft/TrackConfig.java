@@ -7,11 +7,13 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class TrackConfig {
     private static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.BooleanValue DEBUG;
     private static final ModConfigSpec.IntValue LIMIT, RADIUS, PERSONAL, TICKET_INTERVAL, SCAN_BUDGET;
     private static final ModConfigSpec.ConfigValue<Integer> PREFERRED;
 
     static {
         var builder = new ModConfigSpec.Builder();
+        DEBUG = builder.comment("Log changes to arc chunk tickets.").define("debugLogging", false);
         builder.push("placement");
         LIMIT = builder.comment("XZ limit in blocks for NEW connections. 0 keeps only the fixed XYZ safety limit.")
                 .worldRestart().defineInRange("maxDistance", 0, 0, GradeSettings.MAX_DISTANCE);
@@ -41,6 +43,10 @@ public final class TrackConfig {
     public static GradeSettings defaults() {
         return SPEC.isLoaded() ? new GradeSettings(RADIUS.getAsInt(), PREFERRED.get(), PERSONAL.getAsInt())
                                : GradeSettings.DEFAULT;
+    }
+
+    public static boolean debugLogging() {
+        return SPEC.isLoaded() && DEBUG.getAsBoolean();
     }
 
     public static int limit() {

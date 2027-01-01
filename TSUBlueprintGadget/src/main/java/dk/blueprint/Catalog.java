@@ -19,6 +19,21 @@ final class Catalog extends SavedData {
     static final int LIMIT = 262144, PAGE = 32;
     final Map<String, CompoundTag> rows = new LinkedHashMap<>();
     private final Path dir;
+    private long revision;
+
+    @Override
+    public void setDirty() {
+        revision++;
+        super.setDirty();
+    }
+
+    long revision() {
+        return revision;
+    }
+
+    Path modelFile(UUID blob) {
+        return dir.resolve(blob + ".nbt");
+    }
 
     private Catalog(Path dir) {
         this.dir = dir;

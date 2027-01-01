@@ -105,6 +105,38 @@ final class ClientKeys {
         if (NEXT.consumeClick() && library) request("next");
     }
 
+    @SubscribeEvent
+    static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        ClientCatalog.disconnect();
+    }
+
+    static void sync(CompoundTag message) {
+        var mc = Minecraft.getInstance();
+        var connection = mc.getConnection();
+        if (connection == null || mc.player == null || mc.getSingleplayerServer() == null
+                && mc.getCurrentServer() == null || !message.hasUUID("library")) {
+            return;
+        }
+        var directory = libraryDirectory(mc, message.getUUID("library"));
+        ClientCatalog.receive(directory, message, reply -> mc.execute(() -> {
+            if (mc.getConnection() == connection) {
+                PacketDistributor.sendToServer(new Blueprint.Request(reply));
+            }
+        }));
+    }
+
+    static java.nio.file.Path libraryDirectory(Minecraft mc, java.util.UUID library) {
+        var local = mc.getSingleplayerServer();
+        var remote = mc.getCurrentServer();
+        String scope = local == null ? "server/" + remote.ip
+                : "world/" + local.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                        .toAbsolutePath().normalize();
+        var server = java.util.UUID.nameUUIDFromBytes(scope.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return mc.gameDirectory.toPath().resolve(Blueprint.ID).resolve("libraries")
+                .resolve(server.toString()).resolve(mc.player.getUUID().toString())
+                .resolve(library.toString());
+    }
+
     static void request(String op) {
         var tag = new CompoundTag();
         tag.putString("op", op);

@@ -90,6 +90,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     private boolean fromCode;
     private FolderPanel bundle;
     private String failedModel = "";
+    private String failedBlock = "";
     private boolean localLoot;
 
     private void reset() {
@@ -116,6 +117,8 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         meView = data.getInt("meView");
         stock.requester(meView == 0 ? null : this::requestMaterial);
         selection.load(data, minecraft.player, mode.handheld() && !importing);
+        BlueprintLog.debug("preview blocks={} cells={} import={}", selection.size(),
+                data.getCompound("data").getIntArray("statelist").length, importing);
     }
 
     @Override
@@ -129,6 +132,10 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     }
 
     static void receive(CompoundTag data) {
+        if (data.hasUUID(CatalogSync.OP)) {
+            ClientKeys.sync(data);
+            return;
+        }
         var mc = Minecraft.getInstance();
         if (data.hasUUID(TerrainFill.OP)) {
             if (mc.screen instanceof TerrainScreen terrain) terrain.receiveTerrain(data);
@@ -158,7 +165,9 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
                         Component.translatable("bp.exported", data.getString("exported")), true);
         } else if (data.getBoolean("error")) {
             failedModel = data.getString("failedModel");
+            failedBlock = data.getString("failedBlock");
             error = data.contains("reason") ? data.getString("reason") : "error";
+            BlueprintLog.debug("library error={} block={}", error, failedBlock);
             errorUntil = System.currentTimeMillis() + 3000;
         } else if (data.contains("autoMe")) {
             stock.autoMe = data.getBoolean("autoMe");
@@ -191,6 +200,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
                     ? new String(data.getByteArray("folderCode"), java.nio.charset.StandardCharsets.US_ASCII)
                     : data.getString("code");
             localLoot = data.getBoolean("localLoot");
+            BlueprintLog.debug("received export chars={} folder={}", shareText.length(), data.contains("folderCode"));
             dialog = "share";
         } else if (data.contains("pending")) {
             // Ответ на предыдущую вставку не должен менять уже выбранный предмет.
@@ -271,6 +281,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
     }
 
     private void send(String op) {
+        BlueprintLog.debug("library request={}", op);
         var req = new CompoundTag();
         req.putUUID("token", token);
         req.putString("op", op);
@@ -288,6 +299,7 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
                 return;
             }
             if (!ShareCode.looksLike(text)) {
+                BlueprintLog.debug("invalid import chars={}", text.length());
                 error = "badCode";
                 errorUntil = System.currentTimeMillis() + 3500;
                 return;
@@ -764,8 +776,13 @@ final class LibraryScreen extends Screen implements LibraryTree.Events, PreviewP
         if (!dialog.isEmpty())
             dialogs.draw(g, delta, dialog, current(), mode.handheld(), shareText, localLoot, input, conflictName, tree.folderTitle());
         if (System.currentTimeMillis() < errorUntil) {
-            String message = ui.fit(error.equals("badCode") && !failedModel.isEmpty()
-                    ? failedModel + " · " + tr(error) : tr(error), panelRight - panelLeft - 8);
+            String detail = switch (error) {
+                case "badCode" -> failedModel;
+                case "unsupportedBlock" -> failedBlock;
+                default -> "";
+            };
+            String message = ui.fit(detail.isEmpty() ? tr(error) : detail + " · " + tr(error),
+                    panelRight - panelLeft - 8);
             int half = font.width(message) / 2 + 4;
             g.pose().pushPose();
             g.pose().translate(0, 0, 580);

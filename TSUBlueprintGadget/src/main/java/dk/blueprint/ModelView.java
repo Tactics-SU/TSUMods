@@ -103,7 +103,6 @@ final class ModelView {
         pose.translate(-min.getX() - dx * .5, -min.getY() - dy * .5, -min.getZ() - dz * .5);
         var buffers = minecraft.renderBuffers().bufferSource();
         var drawn = surface.forView(selection.visible(), pose.last().pose(), minecraft.level);
-        int stride = Math.max(1, (drawn.size() + 16383) / 16384);
         var transform = pose.last().pose();
         BlockPos hovered = null;
         if (ui.interactive
@@ -111,14 +110,13 @@ final class ModelView {
                 && ui.mouseX < previewRight - 3
                 && ui.mouseY >= top
                 && ui.mouseY < panelBottom - 45) {
-            var picked = pickCell(drawn, transform, stride);
+            var picked = pickCell(drawn, transform);
             if (picked != null) {
                 ui.bindCell(selection, picked);
                 if (!selection.focus().isEmpty() || Screen.hasAltDown()) hovered = picked.pos;
             }
         }
-        for (int i = 0; i < drawn.size(); i += stride) {
-            var pos = drawn.get(i);
+        for (var pos : drawn) {
             pose.pushPose();
             pose.translate(pos.pos.getX(), pos.pos.getY(), pos.pos.getZ());
             if (pos instanceof FillCell marker)
@@ -176,9 +174,9 @@ final class ModelView {
         }
         String hint = dx + "×" + dy + "×" + dz + " · " + selection.size();
         if (selection.restoring()) hint = tr("omittedCells") + " (" + selection.omittedCount() + ")";
-        else if (stride > 1) hint = tr("sampled") + " · " + hint;
-        else if (!selection.focus().isEmpty())
+        else if (!selection.focus().isEmpty()) {
             hint = tr("includedCells") + " (" + selection.visible().size() + ")";
+        }
         int button = Math.min(80, font.width(tr("outlines")) + 20);
         ui.tab(g, statusLeft, statusY, button, (outlines ? "✓ " : "") + tr("outlines"), null, outlines, () -> outlines = !outlines);
         ui.hint(statusLeft, statusY, button, tr("outlinesHint"));
@@ -195,7 +193,7 @@ final class ModelView {
     }
 
     // Обратная матрица переводит курсор в координаты модели. Из пересечений берём ближайшее.
-    private StatePos pickCell(List<StatePos> drawn, Matrix4f transform, int stride) {
+    private StatePos pickCell(List<StatePos> drawn, Matrix4f transform) {
         var inverse = new Matrix4f(transform).invert();
         var origin =
                 inverse.transformPosition(new Vector3f(ui.mouseX + .5f, ui.mouseY + .5f, 300));
@@ -203,8 +201,7 @@ final class ModelView {
         var hit = new org.joml.Vector2f();
         StatePos picked = null;
         float nearest = Float.POSITIVE_INFINITY;
-        for (int i = 0; i < drawn.size(); i += stride) {
-            var cell = drawn.get(i);
+        for (var cell : drawn) {
             int px = cell.pos.getX(), py = cell.pos.getY(), pz = cell.pos.getZ();
             if (org.joml.Intersectionf.intersectRayAab(
                             origin.x, origin.y, origin.z, ray.x, ray.y, ray.z, px, py, pz, px + 1,

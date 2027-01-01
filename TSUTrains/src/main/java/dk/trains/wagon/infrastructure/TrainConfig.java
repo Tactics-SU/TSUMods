@@ -13,6 +13,7 @@ final class TrainConfig {
             MAX_SLOTS = 4096,
             MAX_ENERGY = 2_000_000_000;
     private static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.BooleanValue DEBUG;
     private static final ModConfigSpec.IntValue FLUID,
             BULK,
             SLOTS,
@@ -24,6 +25,7 @@ final class TrainConfig {
 
     static {
         var b = new ModConfigSpec.Builder();
+        DEBUG = b.comment("Журнал пересчёта грузовых хранилищ вагонов.").define("debugLogging", false);
         b.comment(
                         "Ёмкость целого вагона для всех кузовов. Для двух и четырёх секций делится"
                                 + " поровну.",
@@ -82,6 +84,10 @@ final class TrainConfig {
 
     private static int whole(ModConfigSpec.IntValue setting, int fallback) {
         return SPEC.isLoaded() ? Capacity.whole(setting.getAsInt()) : fallback;
+    }
+
+    static boolean debugLogging() {
+        return SPEC.isLoaded() && DEBUG.getAsBoolean();
     }
 
     static int fluid() {

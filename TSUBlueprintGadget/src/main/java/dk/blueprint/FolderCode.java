@@ -27,6 +27,20 @@ final class FolderCode {
         if (!ok) throw new IOException("Invalid or oversized folder");
     }
 
+    static String single(String name, byte[] body) throws IOException {
+        var bytes = new ByteArrayOutputStream();
+        try (var out = new DataOutputStream(new DeflaterOutputStream(bytes))) {
+            out.writeShort(-1);
+            out.writeUTF(name);
+            out.writeInt(0);
+            out.writeShort(0);
+            out.writeUTF(name);
+            out.writeInt(body.length);
+            out.write(body);
+        }
+        return encodedText(bytes);
+    }
+
     static String encode(Catalog catalog, CompoundTag root, Level level, CompoundTag response) throws IOException {
         check(root != null && root.getBoolean("folder"));
         var children = new HashMap<String, List<CompoundTag>>();
@@ -65,6 +79,10 @@ final class FolderCode {
                 check(out.size() <= RAW && bytes.size() <= MAX);
             }
         }
+        return encodedText(bytes);
+    }
+
+    private static String encodedText(ByteArrayOutputStream bytes) throws IOException {
         String text = PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes.toByteArray());
         check(text.length() <= MAX);
         return text;
