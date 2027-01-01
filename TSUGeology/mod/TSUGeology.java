@@ -40,6 +40,20 @@ public final class TSUGeology {
     private final Map<String,Block[]> ores=new TreeMap<>();
     private final Queue<LevelChunk> early=new ConcurrentLinkedQueue<>();
     private WorldPlan plan;
+    private DeepWorld deep;
+    private final Map<net.minecraft.server.level.ServerPlayer,DeepSheet> sheets=new LinkedHashMap<>();
+    private void tickMaps(){
+        if(sheets.isEmpty())return;
+        var player=sheets.keySet().iterator().next();var job=sheets.remove(player);
+        if(player.hasDisconnected()||!survey.allowed(player))return;
+        long end=System.nanoTime()+2_000_000;
+        do {
+            if(job.step()){
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,job.finish());return;
+            }
+        }while(System.nanoTime()<end);
+        sheets.put(player,job);
+    }
     private java.util.function.Supplier<WorldPlan> mapCopy;
     private final Map<net.minecraft.world.entity.player.Player,Long> requests=new java.util.WeakHashMap<>();
     static volatile net.neoforged.neoforge.network.handling.IPayloadHandler<MapSheet> receiver=(sheet,ctx)->{};
@@ -49,7 +63,7 @@ public final class TSUGeology {
     private final FieldSearch field=new FieldSearch();
     static java.util.function.Supplier<Item> gp;
     private void network(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event){
-        var r=event.registrar("15").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
+        var r=event.registrar("16").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
         StationNet.network(r);QuarryMenu.network(r);
         r.playToClient(Signal.TYPE,Signal.CODEC,(s,c)->FieldSearch.receiver.handle(s,c));
         r.playToServer(Signal.Control.TYPE,Signal.Control.CODEC,(s,c)->field.control(c.player(),s.action()));
@@ -58,8 +72,13 @@ public final class TSUGeology {
         r.playToServer(MapSheet.View.TYPE,MapSheet.View.CODEC,(view,ctx)->{
             var player=ctx.player();long now=System.nanoTime();
             Long last=requests.get(player);
-            if(!survey.allowed(player)||mapCopy==null || last!=null && now-last<200_000_000L)return;
+            if(!survey.allowed(player)||(mapCopy==null&&GS.deep==null) || last!=null && now-last<200_000_000L)return;
             requests.put(player,now);
+            if(GS.deep!=null&&player instanceof net.minecraft.server.level.ServerPlayer p){
+                var job=sheets.get(p);
+                if(job==null||!job.view.equals(view))sheets.put(p,new DeepSheet(GS.deep,view));
+                return;
+            }
             ctx.reply(MapSheet.sample(mapCopy.get(),view));
         });
     }
@@ -123,11 +142,14 @@ public final class TSUGeology {
         items.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerItem(
             net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM,(stack,ctx)->new GpItem.Battery(stack),gp.get()));
+        NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent e)->{
+            deep=DeepWorld.open(e.getServer());FeatureGate.configure(e.getServer(),deep);
+        });
         NeoForge.EVENT_BUS.addListener(this::started);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->{survey.tick(e.getServer());field.tick(e.getServer());});
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->{survey.tick(e.getServer());field.tick(e.getServer());tickMaps();});
         NeoForge.EVENT_BUS.addListener(this::load);
         NeoForge.EVENT_BUS.addListener(this::commands);
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{plan=null;mapCopy=null;GS.plan=null;GS.profile=null;StationNet.polls.clear();StationNet.last.clear();survey.clear();field.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{FeatureGate.configure(e.getServer(),null);deep=GS.deep=null;sheets.clear();plan=null;mapCopy=null;GS.plan=null;GS.profile=null;StationNet.polls.clear();StationNet.last.clear();survey.clear();field.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
     }
     static class Anchor extends SavedData {
         final int x,z;
@@ -145,6 +167,11 @@ public final class TSUGeology {
     }
     private void started(ServerStartedEvent event) {
         var level=event.getServer().overworld();BlockPos pos=level.getSharedSpawnPos();
+        if(deep!=null){
+            deep.start(level);ores.putAll(deep.ores);GS.profile=deep.contrasts;field.configure(ores,GS.profile);GS.deep=deep;
+            LevelChunk pending;while((pending=early.poll())!=null)generate(level,pending);
+            System.out.println("[TSUGeology] "+report());return;
+        }
         var anchor=level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(()->new Anchor(pos.getX(),pos.getZ()),
                 (tag,provider)->new Anchor(tag.getInt("x"),tag.getInt("z"))),ID+"_origin");
         try(var in=file("region")) {
@@ -185,7 +212,7 @@ public final class TSUGeology {
     private void load(ChunkEvent.Load event) {
         if(!event.isNewChunk() || !(event.getChunk() instanceof LevelChunk c) || !(c.getLevel() instanceof ServerLevel l)
                 || l.dimension()!=Level.OVERWORLD)return;
-        if(plan==null)early.add(c);else generate(l,c);
+        if(plan==null&&GS.deep==null)early.add(c);else generate(l,c);
     }
     private static boolean host(BlockState s){return s.is(BlockTags.STONE_ORE_REPLACEABLES)||s.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES);}
     private boolean soil(BlockState s){
@@ -196,7 +223,7 @@ public final class TSUGeology {
         // A mod callback may load another chunk synchronously. Count wall time only once.
         long start=System.nanoTime();
         if(depth++>0)nested++;
-        try {populate(l,c);chunks++;}
+        try {if(deep!=null)placed+=deep.populate(c);else populate(l,c);chunks++;}
         finally {
             if(--depth==0){long dt=System.nanoTime()-start;nanos+=dt;peak=Math.max(peak,dt);}
         }
@@ -266,6 +293,7 @@ public final class TSUGeology {
         }
     }
     private String report(){
+        if(GS.deep!=null)return "DEEP "+deep.mode+" chunks="+chunks+" skipped="+FeatureGate.skipped()+" callbacks="+deep.callbacks+" removed="+deep.removed+" bodies="+deep.bodies+" background="+deep.background;
         if(plan==null)return "not ready";
         var text=new StringBuilder("origin="+plan.sx+","+plan.sz+" chunks="+chunks+" placed="+placed+" ms="+nanos/1000000);
         for(var p:plan.starters)text.append(" ").append(p.family().ores().ids().getFirst()).append("@").append(p.x()).append(",").append(p.z());
@@ -294,6 +322,9 @@ public final class TSUGeology {
                 ctx.getSource().sendSuccess(()->Component.literal(report()),false);return 1;}))
             .then(Commands.literal("nearest").executes(ctx->{
                 var pos=BlockPos.containing(ctx.getSource().getPosition());int x=pos.getX(),z=pos.getZ();
+                if(GS.deep!=null){
+                    ctx.getSource().sendSuccess(()->Component.literal("DEEP: см. инженерную карту с учётом маски"),false);return 0;
+                }
                 var found=plan.query(x-4000,z-4000,x+4000,z+4000).stream().filter(p->!Starter.is(p))
                         .min(Comparator.comparingDouble(p->Math.hypot(p.x()-x,p.z()-z)));
                 ctx.getSource().sendSuccess(()->Component.literal(found.map(p->p.family().name()+" "+p.x()+" "+p.z()+" "+p.family().width()+"x"+p.family().length()).orElse("none")),false);return 1;}))

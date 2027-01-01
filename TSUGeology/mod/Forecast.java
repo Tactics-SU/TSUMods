@@ -22,12 +22,46 @@ final class Forecast {
             sources.add(new Source(d.x()-x,d.z()-z,spread*spread,sum*w*h/(nx*nz)*contrast/(1+f.cover()/32.0)));
         }
     }
+    private Iterator<DeepModel.Site> pending;
+    private DeepModel model;
+    private int originX,originZ,channel;
+    private double scale=42000;
+    Forecast(DeepModel model,int x,int z,int method,boolean bodies){
+        this.model=model;originX=x;originZ=z;channel=method;scale*=3;
+        int pad=Scan.RADIUS+1024;
+        pending=bodies?model.query(x-pad,z-pad,x+pad+1,z+pad+1).iterator():Collections.emptyIterator();
+    }
+    boolean ready(){
+        if(pending==null||!pending.hasNext())return true;
+        integrate(model.lens(pending.next()),4);
+        return !pending.hasNext();
+    }
+    // One source per open chunk fragment. A mask through the centre may leave two separate peaks.
+    void integrate(DeepModel.Lens lens,int step){
+        var site=lens.site;var f=site.family();double contrast=f.contrast(channel);
+        if(contrast==0)return;
+        int x0=site.x()-f.width()/2,z0=site.z()-f.length()/2;
+        double width=.48*128+.22*Math.max(f.width(),f.length());
+        for(int cx=x0>>4;cx<=(x0+f.width()-1)>>4;cx++)for(int cz=z0>>4;cz<=(z0+f.length()-1)>>4;cz++){
+            if(!model.allowed(cx,cz))continue;
+            double sum=0,mx=0,mz=0,depth=0;
+            int right=Math.min(x0+f.width(),cx*16+16),end=Math.min(z0+f.length(),cz*16+16);
+            for(int i=Math.max(x0,cx*16);i<right;i+=step)for(int j=Math.max(z0,cz*16);j<end;j+=step){
+                int w=Math.min(step,right-i),h=Math.min(step,end-j),x=i+w/2,z=j+h/2;
+                var b=lens.body(x,z);int n=w*h*(1+b.top()-b.bottom());if(n<=0)continue;
+                sum+=n;mx+=n*(x-originX);mz+=n*(z-originZ);depth+=n*Math.max(0,lens.anchor-(b.bottom()+b.top())*.5);
+            }
+            if(sum==0)continue;
+            double d=depth/sum,v=width*width+.64*d*d;
+            sources.add(new Source(mx/sum,mz/sum,v,sum*f.fill()*.01*contrast*width*width/v/(1+d/32)));
+        }
+    }
     double at(int i){return signal(Scan.dx(i),Scan.dz(i));}
     double detail(int i){return signal(Detail.x(i),Detail.z(i));}
     private double signal(int dx,int dz){
         double sum=0;
         for(var s:sources){double x=dx-s.x,z=dz-s.z,q=(x*x+z*z)/s.variance;
             if(q<12)sum+=s.strength*Math.exp(-.5*q);}
-        return Math.tanh(sum/42000);
+        return Math.tanh(sum/scale);
     }
 }

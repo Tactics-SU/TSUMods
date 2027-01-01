@@ -33,7 +33,7 @@ def build(work, libs, api):
     for path in cp:
         if not path.is_file():
             raise FileNotFoundError(path)
-    for folder in ('net/jodah/typetools/0.6.3','net/neoforged/mergetool/2.0.0','net/neoforged/bus',
+    for folder in ('net/fabricmc/sponge-mixin','net/jodah/typetools/0.6.3','net/neoforged/mergetool/2.0.0','net/neoforged/bus',
                    'net/neoforged/fancymodloader/loader/4.0.46','cpw/mods','commons-io','com/mojang',
                    'org/apache/logging','org/slf4j','com/google','io/netty','it/unimi','org/joml',
                    'org/jetbrains','org/ow2','org/apache/commons'):
@@ -56,7 +56,7 @@ def build(work, libs, api):
     (out/'profiles/playable').mkdir(parents=True)
     shutil.copyfile('profiles/exploration.properties',out/'profiles/playable/exploration.properties')
     runpy.run_path(str(MODS/'TSUCreative/jarjar.py'))['embed'](out,creative)
-    jar = work/'tsugeology-0.21.2.jar'
+    jar = work/'tsugeology-0.22.0-alpha.1.jar'
     subprocess.run(['jar','--create','--date=2026-12-27T00:00:00Z','--file',jar,'-C',out,'tsu',
                     '-C',out,'META-INF/jarjar','-C',out,'profiles/playable/exploration.properties',
                     '-C','mod/resources','.','LICENSE','profiles/playable'],check=True)
@@ -64,7 +64,7 @@ def build(work, libs, api):
         if archive.testzip() or any(archive.read(k)[6:8]!=b'\0E' for k in archive.namelist() if k.endswith('.class')):
             raise ValueError('bad archive or bytecode')
     compile_to(tests,Path('tests/mod').glob('*.java'),jar)
-    for check in ('MapChecks','FieldChecks','PitChecks','SweepChecks','DebugChecks'):
+    for check in ('DeepChecks','MapChecks','FieldChecks','PitChecks','SweepChecks','DebugChecks'):
         test('tsu.geology.mod.'+check,tests,jar)
     trace=subprocess.run(['java','-Dlog4j2.loggerContextFactory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory',
                           '-Dorg.apache.logging.log4j.simplelog.level=info','-cp',os.pathsep.join(map(str,[tests,jar,*cp])),

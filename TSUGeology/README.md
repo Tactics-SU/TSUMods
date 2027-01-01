@@ -1,8 +1,8 @@
-# TSU Geology — mod 0.21.2 / simulator 0.14.0
+# TSU Geology — mod 0.22.0-alpha.1 / simulator 0.14.0
 
 Finite deposits in new Overworld chunks, field instruments, core drilling and physical excavation. The standalone industrial simulator shares the core but experiments with different ore bodies and depths. **Do not install the simulator as a mod.** This is a source snapshot, not a binary release. [MITNC-1.0](LICENSE) · [Changelog](CHANGELOG.md).
 
-Мод для разведки и промышленной добычи. В игре остаётся профиль `playable` с железом, медью, углём и стартовыми полями. Экспериментальная геология DEEP работает в отдельном симуляторе, а не в игровом генераторе.
+Мод для разведки и промышленной добычи. В игре остаётся профиль `playable` с железом, медью, углём и стартовыми полями. [Игровой DEEP](DEEP.md) — отключённый по умолчанию опыт для нового тестового мира с набором руд Craftoria. Не устанавливать в действующий мир.
 
 ## Build / Сборка
 

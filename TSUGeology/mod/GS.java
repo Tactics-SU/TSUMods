@@ -31,6 +31,7 @@ final class GS extends BlockEntity implements IEnergyStorage {
     static final List<Supplier<Block>> parts=new ArrayList<>();
     static Supplier<BlockEntityType<GS>> type;
     static Supplier<WorldPlan> plan;
+    static DeepWorld deep;
     static Properties profile;
     static void register(IEventBus bus,DeferredRegister.Items items){
         var blocks=DeferredRegister.createBlocks("tsugeology");
@@ -116,7 +117,7 @@ final class GS extends BlockEntity implements IEnergyStorage {
     public boolean canReceive(){return !isRemoved();}
     public boolean canExtract(){return false;}
     int inspect(){
-        if(!readable()||!(level instanceof ServerLevel server)||level.dimension()!=Level.OVERWORLD||plan==null)return 1;
+        if(!readable()||!(level instanceof ServerLevel server)||level.dimension()!=Level.OVERWORLD||(plan==null&&deep==null))return 1;
         var result=StationLayout.inspect(server,worldPosition);
         int problem=StationLayout.fault(result);
         if(problem!=0)return problem;
@@ -153,7 +154,7 @@ final class GS extends BlockEntity implements IEnergyStorage {
             int i=(wave-1)/3;var p=worldPosition;
             l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,p.getX()+.5,p.getY()-.6+i,p.getZ()+.5,12,i==0?.9:.36,.22,i==0?.9:.36,.045);
         }
-        boolean work=fault==0&&scan.working()&&plan!=null;
+        boolean work=fault==0&&scan.working()&&(plan!=null||deep!=null);
         if(work||now%5==0||getBlockState().getValue(BlockStateProperties.LIT))rotor(l,work);
         if(getBlockState().getValue(BlockStateProperties.LIT)!=work){
             if(FieldTrace.enabled)FieldTrace.log("server work={} pos={} tick={} method={} sector={} remaining={} fault={} fe={} dock={}",work,worldPosition,now,scan.method,scan.sector,scan.remaining,fault,scan.energy,dockCharge());
@@ -164,7 +165,9 @@ final class GS extends BlockEntity implements IEnergyStorage {
             if(n>0){GpItem.charge(dock.getItem(0),dockCharge()+n);scan.energy-=n;setChanged();}
         }
         if(!work)return;
-        if(forecast==null)forecast=new Forecast(plan.get(),worldPosition.getX(),worldPosition.getZ(),profile,scan.method);
+        if(forecast==null)forecast=deep==null?new Forecast(plan.get(),worldPosition.getX(),worldPosition.getZ(),profile,scan.method):
+            new Forecast(deep.model,worldPosition.getX(),worldPosition.getZ(),scan.method,deep.bodies());
+        if(!forecast.ready())return;
         boolean pulse=scan.tick(now,scan.detailed()?forecast::detail:forecast::at);setChanged();
         if(pulse){
             l.blockEvent(worldPosition,getBlockState().getBlock(),IMPACT,0);

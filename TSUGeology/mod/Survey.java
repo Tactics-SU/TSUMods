@@ -28,7 +28,7 @@ final class Survey {
         return 1;
     }
     Job begin(Player player,BlockPos pos,Map<String,Block[]> ores,WorldPlan plan){
-        if(!(player instanceof ServerPlayer p)||!allowed(p)||plan==null)return null;
+        if(!(player instanceof ServerPlayer p)||!allowed(p)||(plan==null&&GS.deep==null))return null;
         if(ores.size()>250||ores.keySet().stream().anyMatch(s->s.length()>64))return null;
         jobs.removeIf(j->j.player==p);
         var j=new Job(p,pos,ores,plan);jobs.add(j);return j;
@@ -63,11 +63,13 @@ final class Survey {
         final ServerPlayer player;final Probe probe;
         final Map<Block,Integer> palette=new IdentityHashMap<>();
         final List<Region.Deposit> deposits;int cursor;
+        final List<DeepModel.Site> sites;
         Job(ServerPlayer p,BlockPos b,Map<String,Block[]> ores,WorldPlan plan){
             player=p;probe=new Probe(true,b.getX(),b.getY(),b.getZ(),List.copyOf(ores.keySet()),new byte[SIZE],new byte[SIZE]);
             int code=ORE;for(var pair:ores.values()){for(var block:pair)palette.put(block,code);code++;}
             int pad=WorldPlan.MAX_SIDE/2+R;
-            deposits=plan.query(probe.x()-pad,probe.z()-pad,probe.x()+pad+1,probe.z()+pad+1);
+            sites=GS.deep!=null&&GS.deep.bodies()?GS.deep.model.query(b.getX()-R,b.getZ()-R,b.getX()+R+1,b.getZ()+R+1):List.of();
+            deposits=plan==null?List.of():plan.query(probe.x()-pad,probe.z()-pad,probe.x()+pad+1,probe.z()+pad+1);
         }
         void record(BlockPos b,BlockState s){
             Integer ore=palette.get(s.getBlock());
@@ -82,6 +84,14 @@ final class Survey {
                 var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);if(chunk==null)continue;
                 for(int dy=-DOWN;dy< -R;dy++){
                     at.set(x,probe.y()+dy,z);if(!level.isOutsideBuildHeight(at))record(at,chunk.getBlockState(at));
+                }
+                if(GS.deep!=null){
+                    var model=GS.deep.model;
+                    if(model.allowed(x>>4,z>>4))for(var site:sites){
+                        var body=model.lens(site).body(x,z);
+                        for(int dy=-DOWN;dy<=R;dy++)if(body.contains(probe.y()+dy))probe.model()[index(dx,dy,dz)]=1;
+                    }
+                    continue;
                 }
                 int surface=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
                 var column=new Geology.Column(){public int surface(){return surface;}public int floor(){return level.getMinBuildHeight();}public boolean replaceable(int y){return true;}};

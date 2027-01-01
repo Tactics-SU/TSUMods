@@ -11,7 +11,7 @@ import tsu.geology.mod.api.DepositMark;
 
 /** Pilot map: one bounded snapshot. Never serialize the plan, seeds or block data. */
 record MapSheet(View view,List<DepositMark> marks,boolean truncated,AtlasData atlas) implements CustomPacketPayload {
-    static final int LIMIT=1024;
+    static final int LIMIT=2048; // max 45 x 45 DEEP slots, atlas pixel budget unchanged
     static final Type<MapSheet> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("tsugeology","sheet"));
     static final StreamCodec<ByteBuf,MapSheet> CODEC=StreamCodec.ofMember(MapSheet::write,MapSheet::read);
     public Type<MapSheet> type(){return TYPE;}
@@ -36,7 +36,7 @@ record MapSheet(View view,List<DepositMark> marks,boolean truncated,AtlasData at
         for(var d:copy.query(v.x-dx,v.z-dz,v.x+dx+1,v.z+dz+1)){
             var f=d.family();
             if(Math.abs(d.x()-v.x)>v.rx+f.width()/2 || Math.abs(d.z()-v.z)>v.rz+f.length()/2)continue;
-            if(out.size()==LIMIT){overflow=true;break;}
+            if(out.size()==1024){overflow=true;break;}
             deposits.add(d);
             var ores=f.ores();int lead=ores.values().indexOf(Collections.max(ores.values()));
             String primary=ores.ids().get(lead);

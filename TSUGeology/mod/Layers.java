@@ -116,7 +116,7 @@ final class Layers {
         g.drawString(font,font.plainSubstrByWidth(info.isEmpty()?(mode==7?"Наведи на пробу":status):info,150),7,57,0xffeeeeee,false);
         g.drawString(font,font.plainSubstrByWidth(detail,150),7,69,0xffbbccdd,false);
         g.drawString(font,font.plainSubstrByWidth(extra,150),7,81,0xffeeeeee,false);
-        g.drawString(font,mode==7?"Факт · момент удара":mode>=3&&mode<=5?"Модель Y64…−60":"План · не остаток",7,93,0xff99aabb,false);
+        g.drawString(font,mode==7?"Факт · момент удара":mode>=3&&mode<=5?"Модель · от опоры":"План · не остаток",7,93,0xff99aabb,false);
         g.pose().popPose();
     }
 }

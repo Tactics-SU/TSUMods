@@ -1,5 +1,14 @@
 # TSUGeology
 
+## 0.22.0-alpha.1 — эксперимент, не выпуск
+
+- Игровой DEEP: 14 семейств, три горизонта, 22 материала Craftoria, статическая маска чанков, распределённый прогноз ГС-1 и инженерный обзор. По умолчанию остаётся playable.
+- API наблюдений, origin, архив и курсоры машин не менялись.
+
+### Breaking Changes
+
+Протокол 16 несовместим с клиентами и серверами 0.21.2 (протокол 15): увеличен предел числа меток. Обновить обе стороны вместе. Для отката вернуть прежние версии на обеих сторонах и полную копию мира до эксперимента. [Ограничения и откат](DEEP.md).
+
 ## 0.21.2 — public source snapshot / исходники
 
 - Auto-debug is off by default. Local QA may opt in with `-Dtsugeology.qaPlayer=ExampleOperator`; operator level 2 and Overworld are still required. `/tsugeo debug` remains available. Прежняя привязка к имени убрана. Протокол 15, миры, API и генерация без изменений.
