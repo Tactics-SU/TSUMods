@@ -1,4 +1,6 @@
-# TSU Geology — mod 0.22.0-alpha.2 / simulator 0.14.0
+# TSU Geology — mod 0.22.0-alpha.2 / Survey 0.23.0 / Industrial 0.14.0
+
+[Survey 0.23.0](SURVEY.md) — автономная экспериментальная разведка DEEP. `bash build-survey.sh`, затем `java -jar build/survey/Survey-0.23.0.jar`. No Minecraft installation needed. The game mod and historical Industrial simulator are unchanged.
 
 Finite deposits in new Overworld chunks, field instruments, core drilling and physical excavation. The standalone industrial simulator shares the core but experiments with different ore bodies and depths. **Do not install the simulator as a mod.** This is a source snapshot, not a binary release. [MITNC-1.0](LICENSE) · [Changelog](CHANGELOG.md).
 

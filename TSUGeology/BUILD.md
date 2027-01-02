@@ -2,7 +2,11 @@
 
 Run in the TSUGeology directory of a clean [TSUMods](https://github.com/Tactics-SU/TSUMods) checkout with LF line endings. Use Linux or WSL, Bash, GNU coreutils, JDK 25 (reference Temurin 25.0.5.1+2) on PATH. The recipes do not download anything.
 
-## Simulator only / Только симулятор
+## Survey 0.23.0 / DEEP
+
+Run `bash build-survey.sh` for the standalone JAR and synthetic smoke tests. `TRIALS=40 bash build-survey.sh` also runs both [strategy benchmarks](SURVEY.md). Requires JDK 25 only, no game or network access. Launch with `java -jar build/survey/Survey-0.23.0.jar 42`.
+
+## Industrial 0.14.0 / Только симулятор
 
 ```sh
 java -version
