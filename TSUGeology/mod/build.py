@@ -56,7 +56,7 @@ def build(work, libs, api):
     (out/'profiles/playable').mkdir(parents=True)
     shutil.copyfile('profiles/exploration.properties',out/'profiles/playable/exploration.properties')
     runpy.run_path(str(MODS/'TSUCreative/jarjar.py'))['embed'](out,creative)
-    jar = work/'tsugeology-0.22.0-alpha.1.jar'
+    jar = work/'tsugeology-0.22.0-alpha.2.jar'
     subprocess.run(['jar','--create','--date=2026-12-27T00:00:00Z','--file',jar,'-C',out,'tsu',
                     '-C',out,'META-INF/jarjar','-C',out,'profiles/playable/exploration.properties',
                     '-C','mod/resources','.','LICENSE','profiles/playable'],check=True)

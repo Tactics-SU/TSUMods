@@ -24,6 +24,16 @@ final class ExcavatorChecks {
                     else if(i>=Quarry.LEGS+4)check(body.contains(at.above()));
                 }
                 check(body.size()==(legacy?104:128));
+                for(var side:Direction.values()){
+                    check(Quarry.port(f,side)==(side==Direction.DOWN||side==f.getOpposite()));
+                    if(Quarry.port(f,side))check(!body.contains(BlockPos.ZERO.relative(side)));
+                }
+                var anchor=new BlockPos(-16,64,15);
+                for(int i=Quarry.BODY;i<Quarry.RAISED_END;i++){
+                    if(i>=Quarry.LEGS&&!Outriggers.belongs(i,legacy))continue;
+                    var hit=anchor.offset(Quarry.offset(f,i));
+                    check(hit.subtract(Quarry.offset(f,i)).equals(anchor));
+                }
                 check(Outriggers.supported(legacy,i->body.contains(Quarry.offset(f,i))));
                 for(int i=Quarry.LEGS;i<Quarry.RAISED_END;i++)if(Outriggers.belongs(i,legacy))check(body.remove(Quarry.offset(f,i)));
                 check(body.size()==96);

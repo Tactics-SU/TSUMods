@@ -20,6 +20,9 @@ import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.material.FluidState;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.*;
@@ -41,7 +44,7 @@ final class Quarry extends BlockEntity {
         var b=DeferredRegister.createBlocks("tsugeology");
         var t=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"tsugeology");
         base=b.register("rkk",()->new Base(props().strength(3,60)));
-        shell=b.register("rkk_shell",()->new Shell(props().strength(-1,3600000).noLootTable()));
+        shell=b.register("rkk_shell",()->new Shell(props().strength(3,3600000).noLootTable()));
         items.register("rkk",()->new BlockItem(base.get(),new Item.Properties().stacksTo(1)));
         excavator=b.register("ek1",()->new Base(props().strength(3,60)));
         items.register("ek1",()->new BlockItem(excavator.get(),new Item.Properties().stacksTo(1)));
@@ -73,7 +76,50 @@ final class Quarry extends BlockEntity {
             sp.openMenu(new SimpleMenuProvider((id,inv,u)->new QuarryMenu(id,inv,q),q.getBlockState().getBlock().getName()));
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
+    static boolean space(BlockState s){
+        return s.isAir()||((s.is(Blocks.SHORT_GRASS)||s.is(Blocks.FERN))&&!s.hasBlockEntity()&&s.getFluidState().isEmpty());
+    }
+    static boolean clearable(Level l,BlockPos p,Player user){
+        var s=l.getBlockState(p);
+        return space(s)&&(s.isAir()||l.isClientSide||allowed(l,p,s,user));
+    }
+    private static boolean allowed(Level l,BlockPos p,BlockState s,Player user){
+        return user.mayBuild()&&!user.isSpectator()&&l.getWorldBorder().isWithinBounds(p)&&l.mayInteract(user,p)
+            &&!NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(l,p,s,user)).isCanceled()&&l.getBlockState(p)==s;
+    }
+    // The game already authorized the clicked cell. Check the other cells before removing the controller.
+    private boolean dismantling;
+    private boolean dismantle(ServerPlayer user,BlockPos hit){
+        if(dismantling||isRemoved()||!user.mayBuild()||user.isSpectator()||!level.mayInteract(user,hit))return false;
+        dismantling=true;
+        try{
+            var anchor=getBlockState();var f=front();boolean big=large();
+            Map<BlockPos,BlockState> cells=new LinkedHashMap<>();cells.put(worldPosition,anchor);
+            for(int i=big?BODY:1;i<(big?RAISED_END:BODY);i++){
+                var at=worldPosition.offset(offset(f,i));
+                if(!level.hasChunkAt(at)){
+                    if(i<LEGS||drive.deployed&&Outriggers.belongs(i,drive.sockets))return false;
+                    continue;
+                }
+                if(level.getBlockState(at)==section(f,i))cells.put(at,section(f,i));
+            }
+            if(!cells.containsKey(hit))return false;
+            for(var e:cells.entrySet())if(!hit.equals(e.getKey())&&!allowed(level,e.getKey(),e.getValue(),user))return false;
+            if(isRemoved()||level.getBlockEntity(worldPosition)!=this)return false;
+            for(var e:cells.entrySet())if(!level.hasChunkAt(e.getKey())||level.getBlockState(e.getKey())!=e.getValue())return false;
+            if(!level.removeBlock(worldPosition,false))return false;
+            // Direct hits use the normal Base loot table. Shell has none of its own.
+            if(!hit.equals(worldPosition)&&!user.isCreative())
+                Block.dropResources(anchor,level,worldPosition,null,user,user.getMainHandItem());
+            return true;
+        }finally{dismantling=false;}
+    }
     static final class Shell extends Block {
+        @Override public boolean onDestroyedByPlayer(BlockState s,Level l,BlockPos p,Player player,boolean harvest,FluidState fluid){
+            if(l.isClientSide)return false;
+            var at=p.subtract(offset(s.getValue(HORIZONTAL_FACING),s.getValue(PART)));
+            return player instanceof ServerPlayer sp&&l.hasChunkAt(at)&&l.getBlockEntity(at) instanceof Quarry q&&q.dismantle(sp,p);
+        }
         Shell(Properties p){super(p);}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(HORIZONTAL_FACING,PART);}
         protected RenderShape getRenderShape(BlockState s){return RenderShape.INVISIBLE;}
@@ -100,19 +146,22 @@ final class Quarry extends BlockEntity {
     static final class Base extends BaseEntityBlock {
         static final MapCodec<Base> CODEC=simpleCodec(Base::new);
         Base(Properties p){super(p);}
+        @Override public boolean onDestroyedByPlayer(BlockState s,Level l,BlockPos p,Player player,boolean harvest,FluidState fluid){
+            return player instanceof ServerPlayer sp&&l.getBlockEntity(p) instanceof Quarry q&&q.dismantle(sp,p);
+        }
         protected MapCodec<Base> codec(){return CODEC;}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(HORIZONTAL_FACING);}
         protected RenderShape getRenderShape(BlockState s){return RenderShape.MODEL;}
         public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Quarry(p,s);}
         public BlockState getStateForPlacement(BlockPlaceContext c){
             Level l=c.getLevel();var f=c.getHorizontalDirection();var p=c.getClickedPos();var user=c.getPlayer();
-            if(l.dimension()!=Level.OVERWORLD||user==null)return null;
+            if(l.dimension()!=Level.OVERWORLD||user==null||!user.mayBuild())return null;
             boolean big=this!=base.get();
             if(big&&p.getY()<=-64)return null;
             for(int i=0;i<(big?LEGS:12);i=i==0&&big?BODY:i+1){
                 var at=p.offset(offset(f,i));
                 if(!l.hasChunkAt(at)||l.isOutsideBuildHeight(at)||!l.getWorldBorder().isWithinBounds(at)||!l.mayInteract(user,at)
-                    ||!l.isEmptyBlock(at)||!l.noCollision(new AABB(at))||i>0&&i<6&&!l.getBlockState(at.below()).isFaceSturdy(l,at.below(),Direction.UP))return null;
+                    ||!clearable(l,at,user)||!l.noCollision(new AABB(at))||i>0&&i<6&&!l.getBlockState(at.below()).isFaceSturdy(l,at.below(),Direction.UP))return null;
             }
             return defaultBlockState().setValue(HORIZONTAL_FACING,f);
         }
@@ -121,7 +170,7 @@ final class Quarry extends BlockEntity {
             boolean big=this!=base.get();
             for(int i=big?BODY:1;i<(big?LEGS:12);i++){
                 var at=p.offset(offset(f,i));
-                if(!l.isEmptyBlock(at)||!l.setBlock(at,section(f,i),3)){l.removeBlock(p,false);return;}
+                if(!space(l.getBlockState(at))||!l.setBlock(at,section(f,i),3)){l.removeBlock(p,false);return;}
             }
             if(l.getBlockEntity(p) instanceof Quarry q&&user!=null){q.drive.owner=user.getUUID();q.setChanged();}
         }
@@ -147,7 +196,8 @@ final class Quarry extends BlockEntity {
     final QuarryDrive drive=new QuarryDrive(this);
     Quarry(BlockPos p,BlockState s){super(type.get(),p,s);drive.floor=Math.max(-64,p.getY()-8);drive.height=Math.max(1,p.getY()-drive.floor);}
     Direction front(){return getBlockState().getValue(HORIZONTAL_FACING);}
-    boolean port(Direction s){return s==null||s==front().getOpposite()||s==Direction.DOWN;}
+    boolean port(Direction s){return port(front(),s);}
+    static boolean port(Direction facing,Direction side){return side==null||side==facing.getOpposite()||side==Direction.DOWN;}
     BlockPos target(Pit.Cell c,int depth){var f=front();return worldPosition.relative(f,large()?3:1).offset(c.x(f.getStepX(),f.getStepZ()),-1-depth,c.z(f.getStepX(),f.getStepZ()));}
     boolean intact(){
         boolean big=large();

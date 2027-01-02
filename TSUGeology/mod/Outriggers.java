@@ -39,14 +39,14 @@ final class Outriggers {
             if(!belongs(i,false))continue;
             var p=at(q,i);
             if(l.isOutsideBuildHeight(p)||!l.hasChunksAt(p.offset(-1,0,-1),p.offset(1,0,1))
-                ||!l.getWorldBorder().isWithinBounds(p)||!l.mayInteract(user,p)||!l.isEmptyBlock(p)||!l.noCollision(new AABB(p)))return false;
+                ||!l.getWorldBorder().isWithinBounds(p)||!l.mayInteract(user,p)||!clearable(l,p,user)||!l.noCollision(new AABB(p)))return false;
             if(i<LEGS+4&&!l.getBlockState(p.below()).isFaceSturdy(l,p.below(),Direction.UP))return false;
         }
         q.drive.sockets=false;
         for(int i=LEGS;i<RAISED_END;i++){
             if(!belongs(i,false))continue;
             var p=at(q,i);
-            if(q.isRemoved()||!l.isEmptyBlock(p)||!l.setBlock(p,section(q.front(),i),3)){fold(q);return false;}
+            if(q.isRemoved()||!space(l.getBlockState(p))||!l.setBlock(p,section(q.front(),i),3)){fold(q);return false;}
         }
         q.drive.deployed=true;return true;
     }
