@@ -63,7 +63,7 @@ public final class TSUGeology {
     private final FieldSearch field=new FieldSearch();
     static java.util.function.Supplier<Item> gp;
     private void network(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event){
-        var r=event.registrar("17").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
+        var r=event.registrar("18").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
         StationNet.network(r);QuarryMenu.network(r);
         r.playToClient(Signal.TYPE,Signal.CODEC,(s,c)->FieldSearch.receiver.handle(s,c));
         r.playToServer(Signal.Control.TYPE,Signal.Control.CODEC,(s,c)->field.control(c.player(),s.action()));

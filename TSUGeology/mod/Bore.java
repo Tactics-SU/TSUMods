@@ -11,7 +11,7 @@ final class Bore {
     static final Set<String> MATERIALS=Set.of(AIR,FLUID,SOIL,ROCK,HARD,LOST);
     UUID id=UUID.randomUUID();
     final ArrayList<String> samples=new ArrayList<>();
-    int energy,target=80,credit,packed,wait,rate;
+    int energy,target=80,credit,quarter,packed,wait,rate;
     boolean run,fast,bottom,changed,unpackedStop;
     int size(){return samples.size();}
     static int limit(int rods,int collar,int floor){return Math.clamp(Math.min(rods*SPAN-1,collar-floor),-1,MAX-1);}
@@ -36,16 +36,22 @@ final class Bore {
         while(run&&!bottom&&budget>0){
             if(size()>target||size()>=MAX){run=false;changed=true;break;}
             if(size()>=rods*SPAN){wait=11;break;}
-            if(!fast&&energy<8){wait=12;break;}
+            if(!fast&&energy<2){wait=12;break;}
             var block=read.apply(size());
             if(block==null){wait=13;break;}
             if(block.equals(STOP)){
                 unpackedStop=size()>0&&packed==size();bottom=true;run=false;changed=true;break;
             }
             int due=duration(block);
-            int ticks=Math.min(fast?budget:Math.min(budget,energy/8),Math.max(1,due-credit));
-            budget-=ticks;credit+=ticks;rate+=ticks*8;if(!fast)energy-=ticks*8;
-            if(credit>=due){samples.add(block);credit=0;if(size()>target)run=false;}
+            // Legacy credit counts whole work units. One survival tick now buys 1/4 unit.
+            if(fast){
+                int ticks=Math.min(budget,Math.max(1,due-credit));
+                budget-=ticks;credit+=ticks;rate+=ticks*8;
+            }else{
+                budget--;energy-=2;rate+=2;
+                if(++quarter==4){quarter=0;credit++;}
+            }
+            if(credit>=due){samples.add(block);credit=quarter=0;if(size()>target)run=false;}
         }
         return rate;
     }
@@ -57,7 +63,7 @@ final class Bore {
         tag.put("palette",palette);tag.putByteArray("line",line);tag.putBoolean("bottom",bottom);return tag;
     }
     CompoundTag save(){
-        var t=log();t.putInt("energy",energy);t.putInt("target",target);t.putInt("credit",credit);t.putInt("packed",packed);
+        var t=log();t.putInt("energy",energy);t.putInt("target",target);t.putInt("credit",credit);t.putInt("quarter",quarter);t.putInt("packed",packed);
         if(unpackedStop)t.putBoolean("unpackedStop",true);
         t.putBoolean("run",run);t.putBoolean("fast",fast);return t;
     }
@@ -72,6 +78,7 @@ final class Bore {
         for(byte v:line){int i=v&255;if(i>=palette.size())return null;b.samples.add(palette.getString(i));}
         b.energy=t.getInt("energy");b.target=t.getInt("target");b.credit=t.getInt("credit");b.packed=t.getInt("packed");
         if(b.target<0||b.target>=MAX||b.energy<0||b.energy>CAP||b.credit<0||b.credit>=36||b.packed<0||b.packed>b.size())return null;
+        b.quarter=t.getInt("quarter");if(b.quarter<0||b.quarter>3)return null;
         b.bottom=t.getBoolean("bottom");
         b.unpackedStop=b.bottom&&b.size()>0&&b.size()==b.packed&&t.getBoolean("unpackedStop");
         b.run=t.getBoolean("run")&&!b.bottom&&b.size()<=b.target;b.fast=b.run&&t.getBoolean("fast");return b;

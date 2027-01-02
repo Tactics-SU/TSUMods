@@ -15,7 +15,7 @@ final class FieldPage {
     private static FieldAtlas atlas;
     private static String screen;
     static boolean overview=true,detail=true,wells=true;
-    static void reset(){CoreRecords.reset();cache.clear();pending.clear();retry=System.nanoTime();atlas=null;screen=null;}
+    static void reset(){GridLayer.reset();CoreRecords.reset();cache.clear();pending.clear();retry=System.nanoTime();atlas=null;screen=null;}
     static void receive(StationNet.Sheet s){
         if(pending.remove(s.ref())==null||!Archive.valid(s.cells()))return;
         cache.put(s.ref(),s);if(cache.size()>Archive.LIMIT*2)cache.remove(cache.keySet().iterator().next());

@@ -37,7 +37,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     private int button(int x,int y){
         if(x<150||x>=289)return -1;
         if(sheet!=null){
-            if(y>=39&&y<54)return 5;
+            if(y>=39&&y<54)return x<216?5:6;
             if(y>=56&&y<72&&x>=218)return 4;
         }
         if(y>=56&&y<72)return 1;
@@ -87,13 +87,13 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             if(i==a.values.length/2)g.renderOutline(u,v,r-u,b-v,WHITE);
             if(x>=u&&x<r&&y>=v&&y<b)tip=value==RunSheet.MASK?"Старая геология":value< -100?"Нет замера":(origin.getX()+a.dx(i))+" / "+(origin.getZ()+a.dz(i))+" · "+value+(a.method==3&&a.depth[i]>=0?" · "+a.depth[i]+" м":"");
         }
-        label(g,Response.Method.values()[a.method]+" · R"+a.grid.radius()+" / "+a.grid.step()+" м"+(a.fast?" ×10":""),6,GOLD);
+        label(g,Response.Method.values()[a.method]+" · R"+a.radius()+" / "+a.grid.step()+" м"+(a.fast?" ×10":""),6,GOLD);
         label(g,energy+" FE · "+(a.fast?0:rate)+" FE/t",17,WHITE);
         String status=fault!=0?"Стоп "+fault:a.ticks()==0?"Готово":!a.run?"Пауза":!a.fast&&energy<rate?"Нет FE":"Идёт";
         label(g,status+" "+a.cursor+"/"+a.order.length+" · "+seconds+"с",28,MINT);
-        String[] labels={RunSheet.ANGLES[a.sector]+"°","N +"+a.azimuth*45+"°",a.run?"Пауза":"Сканировать","Копировать в ГП-1",a.local?"Локально → Обзор":"Обзор → Локально"};
-        int[] ids={1,4,2,3,5},ys={56,56,74,114,39};
-        for(int i=0;i<5;i++){int left=i==1?218:150,right=i==0?217:289;
+        String[] labels={RunSheet.ANGLES[a.sector]+"°","N +"+a.azimuth*45+"°",a.run?"Пауза":"Сканировать","Копировать в ГП-1",a.local?"Локально":"Обзор",a.percent+"% · "+a.radius()+"м"};
+        int[] ids={1,4,2,3,5,6},ys={56,56,74,114,39,39};
+        for(int i=0;i<labels.length;i++){int left=i==1?218:i==5?216:150,right=i==0?217:i==4?215:289;
             g.fill(left,ys[i],right,ys[i]+15,button(x,y)==ids[i]?0xff456579:0xff2a4153);
             g.drawCenteredString(font,labels[i],(left+right)/2,ys[i]+4,a.run&&ids[i]!=2&&ids[i]!=3?0xff8795a0:WHITE);}
         var item=menu.getSlot(0).getItem();g.drawString(font,item.isEmpty()?"ГП-1 · зарядка":GpItem.charge(item)+" FE",174,99,MINT,false);

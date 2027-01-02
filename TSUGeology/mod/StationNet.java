@@ -80,7 +80,13 @@ final class StationNet {
             }
             var stack=FieldSearch.held(p);if(stack.isEmpty())return;
             var t=tag(stack);var store=FieldStore.get(p.serverLevel());
-            if(a.op==13&&a.param>=0&&GpItem.charge(stack)>0){
+            if(a.op==14&&a.param>=0&&a.param<4){
+                DisplayScale.read(t).next(a.param>=2,a.param%2==0?-1:1).save(t);
+                stack.set(DataComponents.CUSTOM_DATA,CustomData.of(t));
+            }else if(a.op==15&&a.param>=0&&a.param<=4){
+                t.putInt("gpGridLayer",a.param);t.putInt("gpLayer",a.param<3?a.param:3);
+                stack.set(DataComponents.CUSTOM_DATA,CustomData.of(t));
+            }else if(a.op==13&&a.param>=0&&GpItem.charge(stack)>0){
                 var saved=store.survey(t,a.param>>>13,a.ref);if(saved==null)return;
                 var sheet=RunSheet.load(saved);int i=a.param&8191;
                 if(sheet==null||i>=sheet.values.length||sheet.values[i]<-100)return;

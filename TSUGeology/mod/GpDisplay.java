@@ -44,9 +44,7 @@ public final class GpDisplay extends BlockEntityWithoutLevelRenderer {
     @SubscribeEvent static void login(ClientPlayerNetworkEvent.LoggingIn e){
         last=null;silence=0;var connection=e.getConnection();
         GpItem.display=()->{
-            var mc=Minecraft.getInstance();var stack=FieldSearch.held(mc.player);var legacy=new FieldScreen();
-            int n=StationNet.tag(stack).getList(FieldStore.RUNS,10).size();
-            mc.setScreen(n>0&&n<=Archive.LIMIT&&GpItem.charge(stack)>0?new GridView(legacy,n):legacy);
+            Minecraft.getInstance().setScreen(new FieldScreen());
         };
         StationNet.gridReceiver=(s,c)->{if(c.connection()==connection)GridView.receive(s.data());};
         FieldPage.reset();

@@ -1,4 +1,4 @@
-# TSU Geology — mod 0.24.0 / Survey 0.23.0 / Industrial 0.14.0
+# TSU Geology — mod 0.25.0 / Survey 0.23.0 / Industrial 0.14.0
 
 [Survey 0.23.0](SURVEY.md) — автономная экспериментальная разведка DEEP. `bash build-survey.sh`, затем `java -jar build/survey/Survey-0.23.0.jar`. No Minecraft installation needed. The historical Industrial simulator is unchanged.
 
@@ -10,7 +10,7 @@ Finite deposits in new Overworld chunks, field instruments, core drilling and ph
 
 [Build inputs, commands and checks / Подробная инструкция](BUILD.md). Linux or WSL, JDK 25. For the standalone simulator, run `bash build.sh`, then `java -jar build/TSUGeology-Industrial-0.14.0.jar` on a desktop. It needs no game installation. Simulator UI and field guide are in Russian.
 
-**Mod:** install matching versions on client and server: Minecraft 1.21.1, NeoForge `[21.1.249,21.2)`, Java 25, `tsugeology` 0.24.0. [Read the migration notes first](CHANGELOG.md). TSUCreative is embedded; do not install another copy. Jade, EMI and Xaero's World Map are optional. Start with a new test world. Back up the entire save before upgrading: removing the mod does not undo terrain changes or excavation. Old chunks are not repopulated. Do not change the generation profile partway through a world.
+**Mod:** install matching versions on client and server: Minecraft 1.21.1, NeoForge `[21.1.249,21.2)`, Java 25, `tsugeology` 0.25.0. [Read the migration notes first](CHANGELOG.md). TSUCreative is embedded; do not install another copy. Jade, EMI and Xaero's World Map are optional. Start with a new test world. Back up the entire save before upgrading: removing the mod does not undo terrain changes or excavation. Old chunks are not repopulated. Do not change the generation profile partway through a world.
 
 ## Field test / Проверка
 
@@ -22,4 +22,4 @@ In creative, find the field guide on the Tactics SU tab. Right-click a block wit
 
 ## Integration / API
 
-The new DEEP grid is available on GP-1. Xaero and priority-1 ExcavationPlan candidates still use legacy sheets only. Cores are shared. Use [the public API](mod/api) only. [GroundPulse listener](tests/mod/Receiver.java) runs synchronously on the server game bus. Do not retain levels or request distant chunks. [Core reader](tests/mod/CoreReader.java) reads a sample, not the current world. For mining routes use [ExcavationPlan](mod/api/ExcavationPlan.java) with explicitly presented items on the server thread in the Overworld. [Independent consumer](tests/consumer/ExcavationClient.java) compiles against the built JAR. `OK` gives inclusive boxes, overlapping priorities use the maximum (3: observed, 2: interpolated, 1: candidate). `EMPTY` and `UNAVAILABLE` must not replace an existing plan. These are survey estimates, not permission to mine. [GeologyMap](mod/api/GeologyMap.java) exposes the last client map only.
+DEEP grids are available on GP-1 and Xaero's World Map. Priority-1 ExcavationPlan candidates still use legacy sheets only. Cores are shared. Use [the public API](mod/api) only. [GroundPulse listener](tests/mod/Receiver.java) runs synchronously on the server game bus. Do not retain levels or request distant chunks. [Core reader](tests/mod/CoreReader.java) reads a sample, not the current world. For mining routes use [ExcavationPlan](mod/api/ExcavationPlan.java) with explicitly presented items on the server thread in the Overworld. [Independent consumer](tests/consumer/ExcavationClient.java) compiles against the built JAR. `OK` gives inclusive boxes, overlapping priorities use the maximum (3: observed, 2: interpolated, 1: candidate). `EMPTY` and `UNAVAILABLE` must not replace an existing plan. These are survey estimates, not permission to mine. [GeologyMap](mod/api/GeologyMap.java) exposes the last client map only.

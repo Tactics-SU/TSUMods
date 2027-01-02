@@ -61,6 +61,7 @@ final class StationMenu extends AbstractContainerMenu {
                 case 2 -> {if(a.run){a.cancel();a.run=false;}else if(a.cursor<a.order.length){a.fast=p.isCreative();a.run=true;}}
                 case 4 -> {if(a.run)return false;a.select(a.sector,(a.azimuth+1)%8);}
                 case 5 -> {if(a.run)return false;station.toggleGrid();report.set(0,0);}
+                case 6 -> {if(a.run)return false;a.radiusNext();}
                 default -> {return false;}
             }
             station.setChanged();StationNet.send(p,station);return true;

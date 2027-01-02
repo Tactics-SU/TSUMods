@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="LicenseRef-MITNC-1.0"
 [[mods]]
 modId="tsugeology"
-version="0.24.0"
+version="0.25.0"
 displayName="TSUGeology"
 authors="TSU"
 description="Finite deposits in new chunks, field sampling and a pilot resource map for existing TSUGeology worlds."

@@ -190,7 +190,7 @@ final class GS extends BlockEntity implements IEnergyStorage {
             scan.energy-=cost;setChanged();
             if(now>=survey.lastPulse){
                 survey.lastPulse=now+tuning.pulseTicks();
-                if(survey.method==3)l.blockEvent(worldPosition,getBlockState().getBlock(),IMPACT,0);
+                l.blockEvent(worldPosition,getBlockState().getBlock(),IMPACT,survey.method);
                 double power=tuning.methods().get(survey.method).impact();
                 if(power>0)NeoForge.EVENT_BUS.post(new GroundPulse(l,worldPosition.below(),now,power,
                     GroundPulse.Kind.valueOf(Response.Method.values()[survey.method].name())));

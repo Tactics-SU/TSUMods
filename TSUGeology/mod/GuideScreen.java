@@ -17,16 +17,20 @@ public final class GuideScreen extends Screen {
     private GuideScreen(){super(Component.literal("Полевой справочник геолога"));}
     protected void init(){w=Math.min(width-12,400);h=Math.min(height-10,340);left=(width-w)/2;top=(height-h)/2;}
     private void go(int n){page=Math.clamp(n,0,FieldGuide.chapters.size());scroll=0;}
+    private int pitch(){return Math.min(16,(h-66)/FieldGuide.chapters.size());}
     public boolean mouseClicked(double x,double y,int key){
         if(key!=0||x<left||x>=left+w||y<top||y>=top+h)return false;
         if(y>=top+h-24){go(x<left+70?page-1:x>=left+w-70?page+1:0);return true;}
-        if(page==0&&y>=top+42&&y<top+202){go(1+(int)(y-top-42)/16);return true;}
+        if(page==0&&y>=top+42&&y<top+42+pitch()*FieldGuide.chapters.size()){go(1+(int)(y-top-42)/pitch());return true;}
         return false;
     }
     public boolean mouseScrolled(double x,double y,double dx,double dy){scroll=Math.clamp(scroll-(int)Math.signum(dy)*3,0,max);return true;}
     private void diagram(GuiGraphics g,int x,int y){
         int stone=0xff788784,ore=0xffed9033;
-        if(page==5||page==7||page==6){
+        if(page==11){
+            for(int i=0;i<40;i++)g.fill(x+i,y+9,x+i+1,y+26,GridView.color(i*200/39-100));
+            g.drawString(font,"-   0   +",x,y+28,INK,false);
+        }else if(page==5||page==7||page==6){
             int side=page==6?5:3,pitch=40/side;
             for(int j=0;j<side;j++)for(int i=0;i<side;i++){
                 if(page==7&&j>0&&i!=1)continue;
@@ -60,7 +64,7 @@ public final class GuideScreen extends Screen {
         if(page==0){
             g.drawString(font,"Том I · Разведка месторождений",l+12,t+25,RED,false);
             for(int i=0;i<FieldGuide.chapters.size();i++){
-                int v=t+42+i*16;if(my>=v&&my<v+16)g.fill(l+9,v,r-9,v+15,0xffdfd1ac);
+                int v=t+42+i*pitch();if(my>=v&&my<v+pitch())g.fill(l+9,v,r-9,v+pitch()-1,0xffdfd1ac);
                 g.drawString(font,(i+1)+". "+FieldGuide.chapters.get(i).title(),l+16,v+3,INK,false);
             }
         }else{

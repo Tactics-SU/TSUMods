@@ -29,6 +29,17 @@ final class RigChecks {
     }
     static void run(){
         automatic();
+        for(String rock:List.of(Bore.AIR,Bore.SOIL,Bore.FLUID,Bore.ROCK,Bore.HARD,"+Fe")){
+            int units=Bore.duration(rock);
+            for(boolean creative:new boolean[]{false,true}){
+                var test=new Bore();test.target=0;test.energy=1000;test.toggle(creative);int t=0;
+                while(test.run&&t<200){test.step(1,d->rock);t++;if(t==1)test=Bore.load(test.save());}
+                check(test.size()==1&&t==(creative?Math.ceilDiv(units,10):4*units));
+                check(test.energy==1000-(creative?0:8*units));
+            }
+        }
+        var legacy=new Bore().save();legacy.remove("quarter");legacy.putInt("credit",7);check(Bore.load(legacy).credit==7&&Bore.load(legacy).quarter==0);
+        legacy.putInt("quarter",4);check(Bore.load(legacy)==null);
         var at=new BlockPos(-16,86,32);
         var actual=new HashSet<>(RigLayout.positions(at,Direction.SOUTH).values());
         check(actual.equals(Set.of(at.below(),at,at.north(),at.south(),at.north().east(),at.north().west(),at.above(),at.above(2),at.above(3))));
@@ -50,19 +61,20 @@ final class RigChecks {
             check(Bore.limit(0,70,-64)==-1&&Bore.limit(12,70,-64)==95&&Bore.limit(64,70,-64)==134);
             check(Bore.wear("+Fe")==2&&Bore.wear(Bore.AIR)==0&&Bore.wear(Bore.ROCK)==1);
             var b=new Bore();b.toggle(false);check(b.step(1,RigChecks::rock)==0&&b.status()==12);
-            b.energy=8;check(b.step(1,RigChecks::rock)==8&&b.size()==0&&b.credit==1);
+            b.energy=8;for(int q=0;q<4;q++){check(b.step(1,RigChecks::rock)==2&&b.quarter==(q+1)%4);b=Bore.load(b.save());}
+            check(b.size()==0&&b.credit==1);
             b.toggle(false);b.toggle(fast);
             b=Bore.load(b.save());check(b!=null&&b.run&&b.credit==1&&b.fast==fast);
             b.energy=fast?0:Bore.CAP-8;check(b.step(1,d->null)==0&&b.status()==13);
-            int cycles=0;while(b.status()!=11&&cycles++<300)b.step(1,RigChecks::rock);
+            int cycles=0;while(b.status()!=11&&cycles++<1200)b.step(1,RigChecks::rock);
             check(b.size()==8&&b.status()==11);b.toggle(false);check(b.canPack());
             var old=CoreCodec.encode(b,at.below(),999);b.packed=b.size();check(!b.canPack());
             b=Bore.load(b.save());check(!b.canPack()&&b.size()==8);b.toggle(fast);
-            while(b.run&&cycles++<5000)b.step(20,RigChecks::rock);
+            while(b.run&&cycles++<20000)b.step(20,RigChecks::rock);
             check(b.size()==81&&b.status()==9&&b.canPack());
-            b.target=160;b.toggle(fast);while(b.run&&cycles++<9000)b.step(20,RigChecks::rock);
+            b.target=160;b.toggle(fast);while(b.run&&cycles++<36000)b.step(20,RigChecks::rock);
             check(b.size()==126&&b.status()==8&&!b.run);int energy=b.energy;b.toggle(fast);check(b.step(20,d->{throw new AssertionError();})==0&&energy==b.energy);
-            if(!fast){ticks=cycles;price=Bore.CAP-energy;}else check(energy==0&&Math.abs(10*cycles-ticks)<50);
+            if(!fast){ticks=cycles;price=Bore.CAP-energy;check(price==25008);}else check(energy==0&&Math.abs(40*cycles-ticks)<200);
             var a=CoreCodec.decode(old).orElseThrow();var record=CoreCodec.encode(b,at.below(),1001);
             var c=CoreCodec.decode(record).orElseThrow();check(c.well().equals(a.well())&&!c.sample().equals(a.sample())&&a.lastDepth()==7&&c.lastDepth()==125);
             check(c.collar().equals(at.below())&&c.bottom()&&c.time()==1001);
@@ -74,6 +86,6 @@ final class RigChecks {
         var b=new Bore();b.target=511;b.energy=Bore.CAP;b.toggle(true);
         for(int i=0;i<1000&&b.run;i++){b.energy=Bore.CAP;b.step(64,d->d%2==0?Bore.ROCK:Bore.AIR);}
         check(b.size()==512&&CoreCodec.decode(CoreCodec.encode(b,at,1)).orElseThrow().intervals().size()==512);
-        System.out.println("RB-1 PASS: geometry, rods, credit, FE="+price+", x10, 126 samples, resume, stop, 512 intervals, consumer, invalid data");
+        System.out.println("RB-1 PASS: geometry, rods, credit, FE="+price+", survival x4 duration, creative unchanged, 126 samples, resume, stop, 512 intervals, consumer, invalid data");
     }
 }

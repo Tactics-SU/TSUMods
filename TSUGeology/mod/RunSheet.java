@@ -14,7 +14,10 @@ final class RunSheet {
     final UUID id;
     final byte[] values;
     final int[] depth;
-    int sector,azimuth,cursor,elapsed,duration;
+    int[] raw;
+    int sector,azimuth,cursor,elapsed,duration,percent=100;
+    int radius(){return grid.radius()*percent/100;}
+    void radiusNext(){percent=percent==100?25:percent*2;select(sector,azimuth);}
     int[] order;
     boolean run,fast;
     FieldKernel.Job job;
@@ -26,22 +29,25 @@ final class RunSheet {
     private RunSheet(FieldTuning.Grid grid,int method,boolean local,int gain,UUID id){
         this.grid=grid;this.method=method;this.local=local;this.gain=gain;this.id=id;
         values=new byte[grid.side()*grid.side()];Arrays.fill(values,(byte)UNKNOWN);
+        raw=new int[local?0:values.length];
         depth=new int[method==3?values.length:0];Arrays.fill(depth,-1);select(0,0);
     }
     int dx(int i){return (i%grid.side()-grid.half())*grid.step();}
     int dz(int i){return (i/grid.side()-grid.half())*grid.step();}
     private int dist(int i){return dx(i)*dx(i)+dz(i)*dz(i);}
-    boolean includes(int i){
-        if(dist(i)>grid.radius()*grid.radius())return false;
+    boolean includes(int i){return dist(i)<=radius()*radius()&&inSector(i);}
+    private boolean inSector(int i){
         return dist(i)==0||sector==0||Math.abs(Math.IEEEremainder(Math.toDegrees(Math.atan2(dx(i),-dz(i)))-azimuth*45,360))<=ANGLES[sector]/2.;
     }
     void cancel(){if(job!=null)job.cancel();job=null;}
     void select(int sector,int azimuth){
         cancel();this.sector=sector;this.azimuth=azimuth;run=false;elapsed=cursor=0;
         order=IntStream.range(0,values.length).filter(this::includes).boxed().sorted(Comparator.comparingInt(this::dist)).mapToInt(i->i).toArray();
-        duration=Math.max(order.length,grid.seconds()*20*ANGLES[sector]/360);skip();
+        full=percent==100?order.length:(int)IntStream.range(0,values.length).filter(i->dist(i)<=grid.radius()*grid.radius()&&inSector(i)).count();
+        duration=end(order.length);skip();
     }
-    private int end(int n){return (int)((long)n*duration/order.length);}
+    private int full;
+    private int end(int n){return Math.max(n,(int)Math.round((double)grid.seconds()*20*ANGLES[sector]/360*n/full));}
     private void skip(){
         while(cursor<order.length&&values[order[cursor]]!=UNKNOWN)cursor++;
         elapsed=end(cursor);if(cursor==order.length)run=false;
@@ -60,6 +66,7 @@ final class RunSheet {
         elapsed=Math.min(job.done?end:end-1,elapsed+(fast?10:1));
         if(elapsed==end){
             var r=job.response;values[i]=job.applicable?(byte)Math.round(100*Math.tanh(r.raw()*gain/100.)):(byte)MASK;
+            if(raw.length!=0&&job.applicable)raw[i]=Float.floatToIntBits((float)(r.raw()*gain/100.));
             if(method==3&&job.applicable&&Double.isFinite(r.depth()))depth[i]=(int)Math.round(r.depth());
             job=null;cursor++;skip();
         }
@@ -67,7 +74,9 @@ final class RunSheet {
     }
     CompoundTag save(){
         var t=new CompoundTag();t.putInt("version",2);t.putUUID("id",id);t.putInt("method",method);t.putBoolean("local",local);
+        t.putInt("percent",percent);
         t.putInt("step",grid.step());t.putInt("radius",grid.radius());t.putInt("width",grid.width());t.putInt("seconds",grid.seconds());t.putInt("gain",gain);
+        if(raw.length!=0)t.putIntArray("raw",raw.clone());
         t.putByteArray("values",values.clone());t.putIntArray("depth",depth.clone());t.putInt("sector",sector);t.putInt("azimuth",azimuth);
         t.putBoolean("run",run);t.putBoolean("fast",fast);t.putInt("elapsed",elapsed);t.putLong("pulse",lastPulse);return t;
     }
@@ -79,7 +88,14 @@ final class RunSheet {
         byte[] v=t.getByteArray("values");int[] depths=t.getIntArray("depth");if(v.length!=a.values.length||depths.length!=a.depth.length)return null;
         for(int i=0;i<v.length;i++)if(v[i]>100||v[i]<-100&&v[i]!=MASK&&v[i]!=UNKNOWN)return null;
         for(int d:depths)if(d< -1||d>512)return null;
+        if(t.contains("raw")){
+            int[] raw=t.getIntArray("raw");if(a.local||raw.length!=v.length)return null;
+            for(int bits:raw)if(!Float.isFinite(Float.intBitsToFloat(bits)))return null;
+            a.raw=raw.clone();
+        }else a.raw=new int[0]; // 0.24: keep the original transfer function, even on resume
         System.arraycopy(v,0,a.values,0,v.length);System.arraycopy(depths,0,a.depth,0,depths.length);
+        if(t.contains("percent"))a.percent=t.getInt("percent");
+        if(a.percent!=25&&a.percent!=50&&a.percent!=100)return null;
         a.select(angle,az);a.fast=t.getBoolean("fast");a.lastPulse=t.getLong("pulse");
         if(a.cursor<a.order.length){a.elapsed=Math.clamp(t.getInt("elapsed"),a.elapsed,a.end(a.cursor+1)-1);a.run=t.getBoolean("run");}
         return a;

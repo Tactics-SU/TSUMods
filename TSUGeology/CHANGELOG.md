@@ -1,5 +1,12 @@
 # TSUGeology
 
+## 0.25.0 — survey controls
+
+- GP-1 opens the common map again. Toggle A/B, use the Xaero overlay, adjust display gain and log (default), linear or tanh transfer per receiver. New regional sheets retain pre-transfer readings. Legacy and local values stay unchanged.
+- Four distinct local sound and particle cues. Select radius on pause (25%, 50%, 100%) without losing measurements. Field guide chapter 11.
+- Survival drilling takes four times as long at 2 FE/t. No change to energy per metre, bit durability (1024) or creative speed.
+- Network 18: upgrade both sides together. Back up the entire save first, including player items and field data. Roll back using that backup and matching old binaries; do not load updated saves with older versions.
+
 ## 0.24.0 — field machines / игровой прототип
 
 - Four one-item stations, one-item RB-1, [DEEP surveys](DEEP.md), separate local and regional grids, signed GP-1 palettes and SEIS depth. Standard crafting recipes visible in EMI. Jade remains optional. `GroundPulse.kind()` adds typed sources without removing the previous constructor. No changes to ore generation or quarry paths.

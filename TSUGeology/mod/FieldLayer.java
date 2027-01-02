@@ -14,11 +14,11 @@ final class FieldLayer {
         double worldZ(double v){return z+(v-top-height/2+.5)/scale;}
         boolean contains(double u,double v){return u>=left&&v>=top&&u<left+width&&v<top+height;}
     }
-    static String render(GuiGraphics g,FieldAtlas atlas,Camera c,CompoundTag t,int mx,int my,boolean xaero){
+    static String render(GuiGraphics g,FieldAtlas atlas,Camera c,CompoundTag t,int mx,int my,boolean xaero,java.util.function.Consumer<StationNet.Action> select){
         int right=c.left+c.width,bottom=c.top+c.height;
         g.enableScissor(c.left,c.top,right,bottom);
         try{
-            for(var s:atlas.samples){
+            if(GridLayer.layer(t)!=4)for(var s:atlas.samples){
                 int h=s.half(),x=c.px(s.drawX()-h),y=c.py(s.drawZ()-h),xx=c.px(s.drawX()+h),yy=c.py(s.drawZ()+h);
                 if(x>=right||y>=bottom||xx<=c.left||yy<=c.top||xx<=x||yy<=y)continue;
                 FieldPage.paint(g,s.grid().cells(),s.method(),s.cell(),x,y,xx,yy,xaero?0x99000000:0xff000000);
@@ -31,6 +31,8 @@ final class FieldLayer {
                 int u=c.px(grid.origin().getX()),v=c.py(grid.origin().getZ());
                 if(c.contains(u,v))g.renderOutline(u-3,v-3,7,7,0xffffffff);
             }
+            var gridHit=GridLayer.draw(g,c,t,mx,my,xaero);
+            if(gridHit!=null&&gridHit.action()!=null)select.accept(gridHit.action());
             int target=t.contains("gpTarget")?t.getInt("gpTarget"):-1;
             if(target>=0&&target<1024+Detail.AREA){
                 var base=BlockPos.of(t.getLong("gpBase"));int h=target>=1024?16:64;
@@ -41,6 +43,8 @@ final class FieldLayer {
             var wells=FieldPage.wells?WellMap.draw(g,c,CoreRecords.latest(t),mx,my):"";
             if(!c.contains(mx,my))return "";
             if(!wells.isEmpty())return wells;
+            if(gridHit!=null)return gridHit.text();
+            if(GridLayer.layer(t)==4)return "";
             double x=c.worldX(mx),z=c.worldZ(my);var hit=atlas.pick(x,z,atlas.mode);if(hit==null)return "";
             int h=hit.half(),l=c.px(hit.drawX()-h),a=c.py(hit.drawZ()-h);
             g.renderOutline(l,a,Math.max(1,c.px(hit.drawX()+h)-l),Math.max(1,c.py(hit.drawZ()+h)-a),0xff77ffce);
@@ -69,10 +73,10 @@ final class FieldLayer {
             g.drawString(mc.font,"Керн: "+pos.toShortString(),9,12,0xffffbf49);return;
         }
         var held=FieldSearch.held(mc.player);if(held.isEmpty()||GpItem.charge(held)==0)return;
-        var t=StationNet.tag(held);if(!t.hasUUID("gpStation")&&!t.contains("gpCores"))return;
+        var t=StationNet.tag(held);if(!t.hasUUID("gpStation")&&!t.contains("gpCores")&&!t.contains(FieldStore.RUNS))return;
         var atlas=FieldPage.read(t,"Xaero",scale);
-        var info=render(g,atlas,new Camera(cx,cz,scale,0,0,w,h),t,mx,my,true);
-        String label="ГП-1 · "+FieldPage.NAMES[atlas.mode]+" · "+atlas.grids.stream().filter(a->!a.fine()).count()+"  "+info;
+        var info=render(g,atlas,new Camera(cx,cz,scale,0,0,w,h),t,mx,my,true,a->{});
+        String label="ГП-1 · "+GridLayer.LABELS[GridLayer.layer(t)]+" · "+DisplayScale.read(t).label()+"  "+info;
         int x=w-mc.font.width(label)-10;g.fill(x-4,9,w-6,24,0xcc102030);g.drawString(mc.font,label,x,12,0xff77ffce);
     }
 }

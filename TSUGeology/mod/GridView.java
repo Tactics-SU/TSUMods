@@ -30,12 +30,14 @@ final class GridView extends Screen {
     private boolean depth,lines=true,showB,dragged;
     private double cx,cz,scale,startX,startY;
     private UUID centered;
+    private DisplayScale display=DisplayScale.DEFAULT;
     GridView(FieldScreen parent,int count){super(Component.literal("ГП-1 · DEEP"));this.parent=parent;a=count-1;b=Math.max(0,a-1);}
     public boolean isPauseScreen(){return false;}
     protected void init(){side=width-138;size=Math.min(side-12,height-40);top=(height-220)/2;centered=null;}
     static void receive(CompoundTag t){
         var screen=Minecraft.getInstance().screen;
         if(t.contains("menu")){if(screen instanceof StationScreen s)s.grid(t);return;}
+        GridLayer.accept(t);
         if(screen instanceof GridView v&&t.hasUUID("ref")&&v.pages.size()<Archive.LIMIT){
             var sheet=RunSheet.load(t);if(sheet!=null)v.pages.put(t.getUUID("ref"),new Page(sheet,BlockPos.of(t.getLong("base"))));
         }
@@ -88,7 +90,7 @@ final class GridView extends Screen {
         cx+=(x-side/2)*(1/old-1/scale);cz+=(y-height/2)*(1/old-1/scale);return true;
     }
     private int value(RunSheet s,int i,boolean meters){
-        if(s.values[i]<-100||!meters)return s.values[i];return s.depth[i]<0?-128:Math.min(100,s.depth[i]/2);
+        if(s.values[i]<-100||!meters)return display.value(s,i);return s.depth[i]<0?-128:Math.min(100,s.depth[i]/2);
     }
     private boolean contour(RunSheet s,int i,int v,boolean meters){
         int w=value(s,i,meters);return w>=-100&&Math.abs(v)/20!=Math.abs(w)/20;
@@ -112,14 +114,15 @@ final class GridView extends Screen {
         var item=StationNet.tag(FieldSearch.held(player));
         for(var well:CoreRecords.latest(item)){var c=well.collar();g.drawCenteredString(font,"+",px(c.getX()),py(c.getZ())-4,TEXT);}
         g.disableScissor();
-        String tip=hover<0?"ЛКМ: курс · тяни · колесо":(p.base.getX()+s.dx(hover))+" / "+(p.base.getZ()+s.dz(hover))+"  "+(meters?s.depth[hover]+" м":""+s.values[hover]);
+        String tip=hover<0?"ЛКМ: курс · тяни · колесо":(p.base.getX()+s.dx(hover))+" / "+(p.base.getZ()+s.dz(hover))+"  "+(meters?s.depth[hover]+" м":""+display.value(s,hover));
         g.drawString(font,tip,6,height-13,GOLD);
     }
     public void render(GuiGraphics g,int mx,int my,float dt){
+        display=DisplayScale.read(StationNet.tag(FieldSearch.held(minecraft.player)));
         g.fill(0,0,width,height,0xff101a24);hover=-1;var p=page();boolean meters=p!=null&&depth&&p.sheet.method==3;
         if(p!=null){if(centered==null)center(p);drawMap(g,p,mx,my,meters);}
-        g.drawString(font,(showB?"B · ":"A · ")+title(active())+(p==null?" …":"  R"+p.sheet.grid.radius()),6,4,TEXT);
-        String[] labels={"A: "+title(a),"B: "+title(b),"A ↔ B · та же точка","Палитра: "+(palette==0?"C":"B"),"Изолинии: "+(lines?"да":"нет"),meters?"SEIS: глубина":"SEIS: отклик","К станции","Снять курс","Архив v1 / керны","Закрыть"};
+        g.drawString(font,(showB?"B · ":"A · ")+title(active())+(p==null?" …":"  R"+p.sheet.grid.radius()+" · "+(p.sheet.local?"лок.":p.sheet.raw.length==0?"архив":display.label())),6,4,TEXT);
+        String[] labels={"A: "+title(a),"B: "+title(b),"A ↔ B · та же точка","Палитра: "+(palette==0?"C":"B"),"Изолинии: "+(lines?"да":"нет"),meters?"SEIS: глубина":"SEIS: отклик","К станции","Снять курс","← Основной экран","Закрыть"};
         for(int i=0;i<labels.length;i++){int y=top+18*i;g.fill(side,y,side+132,y+16,button(mx,my)==i?0xff456579:0xff2a4153);g.drawCenteredString(font,labels[i],side+66,y+4,i==(showB?1:0)?MINT:TEXT);}
         for(int i=0;i<=120;i++)g.fill(side+5+i,top+184,side+6+i,top+193,color((meters?100:200)*i/120-(meters?0:100)));
         g.drawString(font,meters?"0      100     ≥200 м":"−100     0     +100",side+5,top+195,TEXT);
