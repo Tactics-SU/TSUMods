@@ -20,8 +20,6 @@ def pinned(path, digest):
 
 
 def build(work, libs, api):
-    mb = pinned(MODS/'TSUMultiblocks/build/tsumultiblocks-0.7.0.jar',
-                '56b544aab1beb5f34ba79b2c80f1efc71e1b41519754d7690d5a447c73bf5cd6')
     creative = pinned(MODS/'TSUCreative/build/tsucreative-0.1.0.jar',
                       'bc1646a2c87717724cb8245d154b565dc92e6b5bfa951dd073f5054e0e393533')
     jade = pinned(api/'Jade-1.21.1-NeoForge-15.10.6.jar',
@@ -29,7 +27,7 @@ def build(work, libs, api):
     neo = libs/'net/neoforged/neoforge/21.1.269'
     cp = [neo/f'neoforge-21.1.269-{part}.jar' for part in ('client','universal')]
     cp += [libs/'net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar',
-           libs/'org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar', mb]
+           libs/'org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar']
     for path in cp:
         if not path.is_file():
             raise FileNotFoundError(path)
@@ -56,7 +54,7 @@ def build(work, libs, api):
     (out/'profiles/playable').mkdir(parents=True)
     shutil.copyfile('profiles/exploration.properties',out/'profiles/playable/exploration.properties')
     runpy.run_path(str(MODS/'TSUCreative/jarjar.py'))['embed'](out,creative)
-    jar = work/'tsugeology-0.22.0-alpha.2.jar'
+    jar = work/'tsugeology-0.24.0.jar'
     subprocess.run(['jar','--create','--date=2026-12-27T00:00:00Z','--file',jar,'-C',out,'tsu',
                     '-C',out,'META-INF/jarjar','-C',out,'profiles/playable/exploration.properties',
                     '-C','mod/resources','.','LICENSE','profiles/playable'],check=True)

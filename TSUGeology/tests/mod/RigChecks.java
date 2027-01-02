@@ -29,17 +29,11 @@ final class RigChecks {
     }
     static void run(){
         automatic();
-        var layout=RigLayout.create(i->null);var at=new BlockPos(-16,86,32);
-        var actual=new HashSet<BlockPos>();
-        for(var c:layout.cells()){
-            var p=layout.world(at,Direction.SOUTH,c);check(actual.add(p));
-            if(c.key().equals("console"))check(p.equals(at.south()));
-            if(c.key().equals("receiver"))check(p.equals(at.north()));
-        }
+        var at=new BlockPos(-16,86,32);
+        var actual=new HashSet<>(RigLayout.positions(at,Direction.SOUTH).values());
         check(actual.equals(Set.of(at.below(),at,at.north(),at.south(),at.north().east(),at.north().west(),at.above(),at.above(2),at.above(3))));
         for(var f:Direction.Plane.HORIZONTAL){
-            var positions=new HashMap<String,BlockPos>();
-            for(var c:layout.cells())positions.put(c.key(),layout.world(at,f,c));
+            var positions=RigLayout.positions(at,f);
             var rear=at.relative(f.getOpposite());
             check(positions.get("well").equals(at)&&positions.get("ground").equals(at.below()));
             check(positions.get("console").equals(at.relative(f))&&positions.get("receiver").equals(rear));
@@ -50,7 +44,7 @@ final class RigChecks {
             check(positions.get("mast_1").equals(at.above())&&positions.get("mast_2").equals(at.above(2))&&positions.get("drive").equals(at.above(3)));
             check(new HashSet<>(positions.values()).size()==9);
         }
-        System.out.println("Rig orientation PASS: N/E/S/W, projection coordinates and panel/receiver return path");
+        System.out.println("Rig orientation PASS: N/E/S/W, fixed housing coordinates and panel/receiver return path");
         int ticks=0,price=0;
         for(boolean fast:new boolean[]{false,true}){
             check(Bore.limit(0,70,-64)==-1&&Bore.limit(12,70,-64)==95&&Bore.limit(64,70,-64)==134);

@@ -1,10 +1,15 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "t2": "tsugeology:block/gs2",
     "t0": "tsugeology:block/gs0",
     "t1": "tsugeology:block/gs1",
+    "t2": "tsugeology:block/gs2",
     "t3": "tsugeology:block/gs3",
+    "t4": "tsugeology:block/gs4",
+    "t5": "tsugeology:block/gs5",
+    "t6": "tsugeology:block/gs6",
+    "t7": "tsugeology:block/gs7",
+    "t8": "tsugeology:block/gs8",
     "particle": "tsugeology:block/gs1"
   },
   "elements": [
@@ -78,18 +83,18 @@
     },
     {
       "from": [
-        4,
         2,
-        4
+        14,
+        2
       ],
       "to": [
-        12,
         14,
-        12
+        16,
+        14
       ],
       "faces": {
         "up": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -98,7 +103,7 @@
           ]
         },
         "down": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -107,7 +112,7 @@
           ]
         },
         "east": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -116,7 +121,7 @@
           ]
         },
         "west": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -125,7 +130,7 @@
           ]
         },
         "south": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -134,7 +139,7 @@
           ]
         },
         "north": {
-          "texture": "#t0",
+          "texture": "#t7",
           "uv": [
             0,
             0,
@@ -146,18 +151,18 @@
     },
     {
       "from": [
-        1,
-        14,
-        1
+        6,
+        2,
+        6
       ],
       "to": [
-        15,
-        16,
-        15
+        10,
+        14,
+        10
       ],
       "faces": {
         "up": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -166,7 +171,7 @@
           ]
         },
         "down": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -175,7 +180,7 @@
           ]
         },
         "east": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -184,7 +189,7 @@
           ]
         },
         "west": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -193,7 +198,7 @@
           ]
         },
         "south": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -202,7 +207,7 @@
           ]
         },
         "north": {
-          "texture": "#t2",
+          "texture": "#t0",
           "uv": [
             0,
             0,
@@ -216,12 +221,12 @@
       "from": [
         2,
         3,
-        2
+        6
       ],
       "to": [
-        14,
-        5,
-        14
+        4,
+        13,
+        10
       ],
       "faces": {
         "up": {
@@ -282,82 +287,14 @@
     },
     {
       "from": [
-        2,
-        7,
-        2
-      ],
-      "to": [
-        14,
-        9,
-        14
-      ],
-      "faces": {
-        "up": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#t3",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        2,
-        11,
-        2
+        12,
+        3,
+        6
       ],
       "to": [
         14,
         13,
-        14
+        10
       ],
       "faces": {
         "up": {

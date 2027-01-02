@@ -1,5 +1,14 @@
 # TSUGeology
 
+## 0.24.0 — field machines / игровой прототип
+
+- Four one-item stations, one-item RB-1, [DEEP surveys](DEEP.md), separate local and regional grids, signed GP-1 palettes and SEIS depth. Standard crafting recipes visible in EMI. Jade remains optional. `GroundPulse.kind()` adds typed sources without removing the previous constructor. No changes to ore generation or quarry paths.
+
+### Breaking Changes
+
+- **Before upgrading from 0.22 or earlier**, copy measurements, finish cores, remove inventories and dismantle every installed GS-1 and RB-1. Old assemblies are not converted. Assemble kits in crafting instead. Store a complete stopped backup (including player items and world data). Roll back both game sides and the complete backup together, not just the JAR. Network 17 requires matching clients. TSUMultiblocks no longer required by geology; other mods may need it.
+- До обновления скопируй измерения, заверши бурение, забери содержимое и разбери ГС-1 и РБ-1. Новые машины ставятся одним предметом. Старые листы и керны читаются через архив. Сохрани полную остановленную копию. Для отката восстанови её и обе стороны прежней версии. Не меняй профиль недр.
+
 ## Survey 0.23.0 — автономный эксперимент
 
 - DEEP Craftoria, синтетические районы и импорт внешних наблюдений, параллельная съёмка MAG/EM/GR/SEIS, сектора, разрезы и выемка с повторной съёмкой.

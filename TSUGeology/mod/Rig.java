@@ -40,13 +40,13 @@ final class Rig extends BlockEntity implements IEnergyStorage {
         var entities=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"tsugeology");
         for(String id:RigLayout.IDS){
             var block=blocks.<Block>register(id,()->{
-                var p=BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK);
+                var p=BlockBehaviour.Properties.of().strength(2.5f,3600000).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK);
                 return switch(id){
                     case "rb_well" -> new Well(p);
                     case "rb_console" -> new Panel(p,1);
                     case "rb_receiver" -> new Panel(p,-1);
                     case "rb_mast" -> new Mast(p);
-                    default -> new Block(p); // rotationally symmetric feet and drive
+                    default -> new FieldMachine.Piece(p); // rotationally symmetric feet and drive
                 };
             });
             parts.add(block);items.registerSimpleBlockItem(block);
@@ -65,9 +65,9 @@ final class Rig extends BlockEntity implements IEnergyStorage {
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
     /** Facing is always the rig front, including on the rear-facing receiver. */
-    private abstract static class Oriented extends Block {
+    private abstract static class Oriented extends FieldMachine.Piece {
         Oriented(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(HORIZONTAL_FACING,Direction.SOUTH));}
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(HORIZONTAL_FACING);}
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(HORIZONTAL_FACING);}
         protected BlockState rotate(BlockState s,Rotation r){return s.setValue(HORIZONTAL_FACING,r.rotate(RigLayout.front(s)));}
         protected BlockState mirror(BlockState s,Mirror m){return s.rotate(m.getRotation(RigLayout.front(s)));}
     }
@@ -114,7 +114,13 @@ final class Rig extends BlockEntity implements IEnergyStorage {
         static final MapCodec<Well> CODEC=simpleCodec(Well::new);
         protected MapCodec<Well> codec(){return CODEC;}
         Well(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT,false).setValue(HORIZONTAL_FACING,Direction.SOUTH));}
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(BlockStateProperties.LIT,HORIZONTAL_FACING);}
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(BlockStateProperties.LIT,HORIZONTAL_FACING,FieldMachine.KIND);}
+        @Override public boolean onDestroyedByPlayer(BlockState s,Level l,BlockPos p,Player player,boolean harvest,net.minecraft.world.level.material.FluidState fluid){
+            return s.getValue(FieldMachine.KIND)==0?super.onDestroyedByPlayer(s,l,p,player,harvest,fluid):FieldMachine.remove(l,p,player);
+        }
+        @Override public void playerDestroy(Level l,Player player,BlockPos p,BlockState s,net.minecraft.world.level.block.entity.BlockEntity be,ItemStack tool){
+            if(s.getValue(FieldMachine.KIND)==0)super.playerDestroy(l,player,p,s,be,tool);
+        }
         public BlockState getStateForPlacement(BlockPlaceContext c){return defaultBlockState().setValue(HORIZONTAL_FACING,c.getHorizontalDirection().getOpposite());}
         protected BlockState rotate(BlockState s,Rotation r){return s.setValue(HORIZONTAL_FACING,r.rotate(RigLayout.front(s)));}
         protected BlockState mirror(BlockState s,Mirror m){return s.rotate(m.getRotation(RigLayout.front(s)));}

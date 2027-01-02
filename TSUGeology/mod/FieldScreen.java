@@ -60,6 +60,8 @@ final class FieldScreen extends Screen {
     }
     public boolean mouseClicked(double x,double y,int key){
         var held=FieldSearch.held(minecraft.player);
+        int runs=StationNet.tag(held).getList(FieldStore.RUNS,10).size();
+        if(key==0&&x<side&&y<17&&runs>0&&runs<=Archive.LIMIT&&GpItem.charge(held)>0){minecraft.setScreen(new GridView(this,runs));return true;}
         if(key==1&&FieldPage.wells&&camera().contains(x,y)&&GpItem.charge(held)>0){
             var t=StationNet.tag(held);var well=WellMap.nearest(camera(),CoreRecords.latest(t),x,y);
             if(well==null)return false;
@@ -103,7 +105,7 @@ final class FieldScreen extends Screen {
         var t=StationNet.tag(held);var c=camera();var charge=GpItem.charge(held);
         atlas=charge>0?FieldPage.read(t,"GP",scale):null;
         g.fill(7,18,side-7,height-19,0xff0a131c);
-        g.drawString(font,"С ↑  ·  Обзор 128 м  ·  Уточнение 32 м",7,5,WHITE);
+        g.drawString(font,t.contains(FieldStore.RUNS)?"← Карты DEEP":"С ↑  ·  Архив 128 / 32 м",7,5,WHITE);
         String info="";
         if(atlas!=null){
             info=FieldLayer.render(g,atlas,c,t,mx,my,false);

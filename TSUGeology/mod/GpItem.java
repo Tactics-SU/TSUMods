@@ -15,7 +15,7 @@ final class GpItem extends Item {
     }
     GpItem(){super(new Properties().stacksTo(1));}
     private static CompoundTag data(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();}
-    static int target(ItemStack s){var d=data(s);return d.hasUUID("gpStation")&&d.contains("gpTarget")?Math.clamp(d.getInt("gpTarget"),-1,1023+Detail.AREA):-1;}
+    static int target(ItemStack s){var d=data(s);if(d.contains("gpWaypoint2",4))return 1024+Detail.AREA/2;return d.hasUUID("gpStation")&&d.contains("gpTarget")?Math.clamp(d.getInt("gpTarget"),-1,1023+Detail.AREA):-1;}
     static int mode(ItemStack s){return Signal.mode(data(s));}
     static boolean inventory(ItemStack s){return data(s).getBoolean("gpInventory");}
     static int threshold(ItemStack s){return 10*(1+Math.floorMod(data(s).getInt("gpThreshold"),10));}

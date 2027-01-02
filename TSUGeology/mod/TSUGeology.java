@@ -63,7 +63,7 @@ public final class TSUGeology {
     private final FieldSearch field=new FieldSearch();
     static java.util.function.Supplier<Item> gp;
     private void network(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event){
-        var r=event.registrar("16").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
+        var r=event.registrar("17").executesOn(net.neoforged.neoforge.network.registration.HandlerThread.MAIN);
         StationNet.network(r);QuarryMenu.network(r);
         r.playToClient(Signal.TYPE,Signal.CODEC,(s,c)->FieldSearch.receiver.handle(s,c));
         r.playToServer(Signal.Control.TYPE,Signal.Control.CODEC,(s,c)->field.control(c.player(),s.action()));
@@ -129,13 +129,12 @@ public final class TSUGeology {
             }
         });
         GS.register(bus,items);Rig.register(bus,items,ores);Quarry.register(bus,items);
-        bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event)->
-            event.enqueueWork(()->{StationLayout.install(hammer.get());RigLayout.install(hammer.get());}));
+        FieldMachine.register(items);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e)->{
             if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities"))){
                 e.accept(guide.get());e.accept(hammer.get());e.accept(gp.get());
-                GS.parts.forEach(part->e.accept(part.get()));
-                Rig.parts.forEach(part->e.accept(part.get()));e.accept(Rig.rod.get());e.accept(Rig.empty.get());e.accept(Rig.bit.get());e.accept(Quarry.base.get());e.accept(Quarry.excavator.get());e.accept(Quarry.rotary.get());
+                FieldMachine.items.forEach(part->e.accept(part.get()));
+                e.accept(Rig.rod.get());e.accept(Rig.empty.get());e.accept(Rig.bit.get());e.accept(Quarry.base.get());e.accept(Quarry.excavator.get());e.accept(Quarry.rotary.get());
                 for(var head:WorkHead.values())e.accept(head.item.get());
             }
         });
@@ -143,13 +142,14 @@ public final class TSUGeology {
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerItem(
             net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM,(stack,ctx)->new GpItem.Battery(stack),gp.get()));
         NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent e)->{
+            GS.tuning=FieldTuning.load(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("tsugeology/survey.properties"));
             deep=DeepWorld.open(e.getServer());FeatureGate.configure(e.getServer(),deep);
         });
         NeoForge.EVENT_BUS.addListener(this::started);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->{survey.tick(e.getServer());field.tick(e.getServer());tickMaps();});
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e)->{survey.tick(e.getServer());field.tick(e.getServer());tickMaps();if(GS.kernel!=null)GS.kernel.tick(GS.tuning.micros());});
         NeoForge.EVENT_BUS.addListener(this::load);
         NeoForge.EVENT_BUS.addListener(this::commands);
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{FeatureGate.configure(e.getServer(),null);deep=GS.deep=null;sheets.clear();plan=null;mapCopy=null;GS.plan=null;GS.profile=null;StationNet.polls.clear();StationNet.last.clear();survey.clear();field.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e)->{FeatureGate.configure(e.getServer(),null);deep=GS.deep=null;GS.kernel=null;GS.tuning=null;sheets.clear();plan=null;mapCopy=null;GS.plan=null;GS.profile=null;StationNet.polls.clear();StationNet.last.clear();survey.clear();field.clear();requests.clear();cutLevels.clear();ores.clear();extraSoil.clear();early.clear();chunks=placed=nanos=peak=nested=0;});
     }
     static class Anchor extends SavedData {
         final int x,z;
@@ -168,7 +168,7 @@ public final class TSUGeology {
     private void started(ServerStartedEvent event) {
         var level=event.getServer().overworld();BlockPos pos=level.getSharedSpawnPos();
         if(deep!=null){
-            deep.start(level);ores.putAll(deep.ores);GS.profile=deep.contrasts;field.configure(ores,GS.profile);GS.deep=deep;
+            deep.start(level);GS.kernel=new FieldKernel(deep.model,deep.bodies());ores.putAll(deep.ores);GS.profile=deep.contrasts;field.configure(ores,GS.profile);GS.deep=deep;
             LevelChunk pending;while((pending=early.poll())!=null)generate(level,pending);
             System.out.println("[TSUGeology] "+report());return;
         }

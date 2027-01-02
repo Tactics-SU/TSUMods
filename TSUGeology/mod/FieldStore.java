@@ -84,6 +84,33 @@ final class FieldStore extends SavedData {
         }
         item.remove("gpSheet");item.remove("gpOnline");item.remove("gpGain");item.merge(full);return delta;
     }
+    static final String RUNS="gpSurvey2";
+    CompoundTag survey(CompoundTag item,int index,UUID ref){
+        var pages=item.getList(RUNS,Tag.TAG_COMPOUND);
+        if(index<0||index>=pages.size()||pages.size()>Archive.LIMIT)return null;
+        var p=pages.getCompound(index);if(!p.hasUUID("ref")||!p.getUUID("ref").equals(ref))return null;
+        var data=sheets.getCompound("s2:"+ref);
+        return data.hasUUID("id")&&p.hasUUID("id")&&p.getUUID("id").equals(data.getUUID("id"))?data.copy():null;
+    }
+    Archive.Delta capture(CompoundTag item,RunSheet run,long base,long time){
+        int n=run.count();if(n==0)return null;
+        var pages=item.getList(RUNS,Tag.TAG_COMPOUND);if(pages.size()>Archive.LIMIT)return null;
+        int index=pages.size(),old=0;
+        for(int i=0;i<pages.size();i++){
+            var p=pages.getCompound(i);if(!p.hasUUID("ref")||!p.hasUUID("id"))return null;
+            if(!p.getUUID("id").equals(run.id))continue;
+            var previous=survey(item,i,p.getUUID("ref"));if(previous==null)return null;
+            var last=RunSheet.load(previous);if(last==null||last.count()>n)return null;
+            if(Arrays.equals(last.values,run.values))return new Archive.Delta(0,0);
+            index=i;old=last.count();break;
+        }
+        if(index>=Archive.LIMIT)return null;
+        var data=run.save();data.putLong("base",base);data.putLong("time",time);
+        var p=new CompoundTag();var ref=UUID.randomUUID();p.putUUID("id",run.id);p.putUUID("ref",ref);
+        p.putLong("base",base);p.putLong("time",time);p.putInt("method",run.method);p.putInt("step",run.grid.step());
+        if(index==pages.size())pages.add(p);else pages.set(index,p);
+        sheets.put("s2:"+ref,data);item.put(RUNS,pages);setDirty();return new Archive.Delta(n-old,0);
+    }
     static final int CORE_LIMIT=64;
     CompoundTag core(CompoundTag item,int index,UUID sample){
         return observation(item,index,sample)==null?null:sheets.getCompound("c:"+sample).copy();

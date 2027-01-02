@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsugeology:rb_well"
+    },
+    {
+      "item": "tsugeology:rb_foot"
+    },
+    {
+      "item": "tsugeology:rb_foot"
+    },
+    {
+      "item": "tsugeology:rb_console"
+    },
+    {
+      "item": "tsugeology:rb_receiver"
+    },
+    {
+      "item": "tsugeology:rb_mast"
+    },
+    {
+      "item": "tsugeology:rb_mast"
+    },
+    {
+      "item": "tsugeology:rb_drive"
+    }
+  ],
+  "result": {
+    "id": "tsugeology:rb1",
+    "count": 1
+  }
+}

@@ -19,7 +19,9 @@ import net.neoforged.neoforge.client.event.*;
 public final class MastRenderer implements BlockEntityRenderer<GS> {
     private static final ModelResourceLocation ARM=ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("tsugeology","block/gs_mast_rotor"));
     private static final ModelResourceLocation PLATE=ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("tsugeology","block/gs_shaker_plate"));
-    @SubscribeEvent public static void model(ModelEvent.RegisterAdditional e){e.register(ARM);e.register(PLATE);}
+    private static ModelResourceLocation part(String id){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("tsugeology","block/"+id));}
+    private static final ModelResourceLocation[] HEAD={ARM,ARM,part("em_loop"),part("gr_mass"),part("seis_ram")};
+    @SubscribeEvent public static void model(ModelEvent.RegisterAdditional e){for(int i=1;i<HEAD.length;i++)e.register(HEAD[i]);e.register(PLATE);}
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerBlockEntityRenderer(GS.type.get(),ctx->new MastRenderer());}
     public AABB getRenderBoundingBox(GS gs){return new AABB(gs.getBlockPos()).expandTowards(0,2,0).inflate(.25,0,.25);}
     public void render(GS gs,float partial,PoseStack pose,MultiBufferSource out,int light,int overlay){
@@ -29,16 +31,25 @@ public final class MastRenderer implements BlockEntityRenderer<GS> {
         var mc=Minecraft.getInstance();
         // The shaker is enclosed by eight frames. Its moving collar rides above them.
         var base=gs.getBlockPos().below();var shaker=level.getBlockState(base);
-        if(shaker.is(GS.parts.get(1).get())){
+        int kind=gs.getBlockState().getValue(FieldMachine.KIND);if(kind<1||kind>4)return;
+        if(kind==4&&shaker.is(GS.parts.get(1).get())){
             double age=gs.impactTick<0?-1:level.getGameTime()-gs.impactTick+partial;
             pose.pushPose();pose.translate(0,Impact.lift(age),0);
             mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(),out.getBuffer(RenderType.solid()),shaker,
                 mc.getModelManager().getModel(PLATE),1,1,1,light,overlay);
             pose.popPose();
         }
-        pose.pushPose();pose.translate(.5,2,.5);pose.mulPose(Axis.YP.rotationDegrees((level.getGameTime()%80+partial)*4.5f));pose.translate(-.5,0,-.5);
+        float phase=(level.getGameTime()%80+partial)*4.5f;
+        pose.pushPose();pose.translate(.5,2,.5);
+        switch(kind){
+            case 1->pose.mulPose(Axis.YP.rotationDegrees(phase));
+            case 2->pose.mulPose(Axis.YP.rotationDegrees(45*(float)Math.sin(Math.toRadians(phase*2))));
+            case 3->pose.translate(0,.08*Math.sin(Math.toRadians(phase)),0);
+            case 4->pose.translate(0,Impact.lift(gs.impactTick<0?-1:level.getGameTime()-gs.impactTick+partial)*2,0);
+        }
+        pose.translate(-.5,0,-.5);
         mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(),out.getBuffer(RenderType.solid()),state,
-            mc.getModelManager().getModel(ARM),1,1,1,LevelRenderer.getLightColor(level,pos),overlay);
+            mc.getModelManager().getModel(HEAD[kind]),1,1,1,LevelRenderer.getLightColor(level,pos),overlay);
         pose.popPose();
     }
 }

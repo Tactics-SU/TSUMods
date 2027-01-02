@@ -18,8 +18,9 @@ public final class StationJade implements IWailaPlugin {
                 var h=rig.hole;t.putIntArray("rb1",new int[]{rig.status(),h.energy,h.size(),rig.collar(),rig.rods()});
             }
             if(a.getBlockEntity() instanceof GS gs){
-                var s=gs.scan;
-                t.putIntArray("gs1",new int[]{gs.fault,s.energy,s.method,s.ticks(),s.run?1:0,s.remaining,s.order.length,s.demand()});
+                var s=gs.scan;var run=gs.survey;
+                if(run!=null)t.putIntArray("gs1",new int[]{gs.fault,s.energy,run.method,run.ticks(),run.run?1:0,run.order.length-run.cursor,run.order.length,run.cost(GS.tuning)});
+                else t.putIntArray("gs1",new int[]{gs.fault,s.energy,s.method,s.ticks(),s.run?1:0,s.remaining,s.order.length,s.demand()});
             }
         }
     }
@@ -32,7 +33,7 @@ public final class StationJade implements IWailaPlugin {
                 tip.add(Component.translatable("geo.rb.count",rb[2],rb[4]));return;
             }
             int[] d=a.getServerData().getIntArray("gs1");if(d.length!=8)return;
-            int rate=d[7];
+            int rate=d[7];if(d[2]>=0&&d[2]<4)tip.add(Component.literal(Response.Method.values()[d[2]].name()));
             tip.add(Component.translatable("geo.state."+(d[0]!=0?d[0]:d[5]==0?7:d[4]==0?0:d[1]<rate?8:9)));
             tip.add(Component.literal(d[1]+" / "+Scan.CAP+" FE · "+d[7]+" FE/t"));
             tip.add(Component.literal((d[6]-d[5])+" / "+d[6]+" · "+((d[3]+19)/20)+" s"));

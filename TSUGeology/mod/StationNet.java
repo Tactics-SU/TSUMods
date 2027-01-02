@@ -53,17 +53,24 @@ final class StationNet {
         public Type<Core> type(){return TYPE;}
         static final StreamCodec<ByteBuf,Core> CODEC=net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG.map(Core::new,Core::sample);
     }
+    record Grid(CompoundTag data) implements CustomPacketPayload {
+        static final Type<Grid> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("tsugeology","survey_grid"));
+        public Type<Grid> type(){return TYPE;}
+        static final StreamCodec<ByteBuf,Grid> CODEC=net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG.map(Grid::new,Grid::data);
+    }
+    static volatile IPayloadHandler<Grid> gridReceiver=(s,c)->{};
     static volatile IPayloadHandler<Core> coreReceiver=(s,c)->{};
     static volatile IPayloadHandler<Sheet> pageReceiver=(s,c)->{};
     static volatile IPayloadHandler<View> receiver=(v,c)->{};
     static final Map<ServerPlayer,Integer> last=new WeakHashMap<>(),polls=new WeakHashMap<>(),corePolls=new WeakHashMap<>();
     static void network(PayloadRegistrar r){
+        r.playToClient(Grid.TYPE,Grid.CODEC,(s,c)->gridReceiver.handle(s,c));
         r.playToClient(Core.TYPE,Core.CODEC,(s,c)->coreReceiver.handle(s,c));
         r.playToClient(Sheet.TYPE,Sheet.CODEC,(s,c)->pageReceiver.handle(s,c));
         r.playToClient(View.TYPE,View.CODEC,(v,c)->receiver.handle(v,c));
         r.playToServer(Action.TYPE,Action.CODEC,(a,c)->{
             if(!(c.player() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive()||p.level().dimension()!=Level.OVERWORLD)return;
-            boolean poll=a.op==8||a.op==11;
+            boolean poll=a.op==8||a.op==11||a.op==12;
             var rate=a.op==11?corePolls:poll?polls:last;
             if(p.tickCount-rate.getOrDefault(p,-20)<(poll?2:1))return;
             rate.put(p,p.tickCount);
@@ -73,7 +80,17 @@ final class StationNet {
             }
             var stack=FieldSearch.held(p);if(stack.isEmpty())return;
             var t=tag(stack);var store=FieldStore.get(p.serverLevel());
-            if(a.op==10&&GpItem.charge(stack)>0){
+            if(a.op==13&&a.param>=0&&GpItem.charge(stack)>0){
+                var saved=store.survey(t,a.param>>>13,a.ref);if(saved==null)return;
+                var sheet=RunSheet.load(saved);int i=a.param&8191;
+                if(sheet==null||i>=sheet.values.length||sheet.values[i]<-100)return;
+                var point=BlockPos.of(saved.getLong("base")).offset(sheet.dx(i),0,sheet.dz(i));
+                t.putLong("gpWaypoint2",point.asLong());t.putInt("gpTarget",-1);
+                stack.set(DataComponents.CUSTOM_DATA,CustomData.of(t));
+            }else if(a.op==12&&GpItem.charge(stack)>0){
+                var grid=store.survey(t,a.param,a.ref);
+                if(grid!=null){grid.putUUID("ref",a.ref);c.reply(new Grid(grid));}
+            }else if(a.op==10&&GpItem.charge(stack)>0){
                 int added=0,duplicate=0,bad=0;var inv=p.getInventory();
                 for(int i=0;i<inv.getContainerSize();i++){
                     var box=inv.getItem(i);if(!(box.getItem() instanceof CoreBox))continue;
@@ -93,7 +110,7 @@ final class StationNet {
             }else if(a.op==7&&a.param>=0&&a.param<=3){
                 CustomData.update(DataComponents.CUSTOM_DATA,stack,n->n.putInt("gpLayer",a.param));
             }else if(a.op==5&&(a.param==-1||GpItem.charge(stack)>0&&store.navigate(t,a.param,a.ref))){
-                if(a.param==-1)t.putInt("gpTarget",-1);
+                t.remove("gpWaypoint2");if(a.param==-1)t.putInt("gpTarget",-1);
                 if(FieldTrace.enabled)FieldTrace.log("server course target={} {}",t.getInt("gpTarget"),FieldTrace.meta(t));
                 stack.set(DataComponents.CUSTOM_DATA,CustomData.of(t));
             }
@@ -112,6 +129,11 @@ final class StationNet {
     }
     static void send(ServerPlayer p,GS gs){
         var a=gs.scan;
+        if(gs.survey!=null){
+            var t=gs.survey.save();t.putInt("menu",p.containerMenu.containerId);t.putLong("base",gs.getBlockPos().asLong());
+            t.putInt("energy",a.energy);t.putInt("fault",gs.fault);t.putInt("rate",GS.tuning.methods().get(gs.survey.method).fePerTick());
+            PacketDistributor.sendToPlayer(p,new Grid(t));return;
+        }
         PacketDistributor.sendToPlayer(p,new View(p.containerMenu.containerId,gs.getBlockPos().asLong(),a.method,a.sector,a.energy,a.ticks(),gs.fault,a.run,gs.dockCharge(),a.fast,a.view(),a.focus));
     }
 }

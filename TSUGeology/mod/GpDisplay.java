@@ -43,7 +43,12 @@ public final class GpDisplay extends BlockEntityWithoutLevelRenderer {
     }
     @SubscribeEvent static void login(ClientPlayerNetworkEvent.LoggingIn e){
         last=null;silence=0;var connection=e.getConnection();
-        GpItem.display=()->Minecraft.getInstance().setScreen(new FieldScreen());
+        GpItem.display=()->{
+            var mc=Minecraft.getInstance();var stack=FieldSearch.held(mc.player);var legacy=new FieldScreen();
+            int n=StationNet.tag(stack).getList(FieldStore.RUNS,10).size();
+            mc.setScreen(n>0&&n<=Archive.LIMIT&&GpItem.charge(stack)>0?new GridView(legacy,n):legacy);
+        };
+        StationNet.gridReceiver=(s,c)->{if(c.connection()==connection)GridView.receive(s.data());};
         FieldPage.reset();
         StationNet.coreReceiver=(s,c)->{if(c.connection()==connection)CoreRecords.receive(s.sample());};
         StationNet.pageReceiver=(s,c)->{if(c.connection()==connection)FieldPage.receive(s);};
@@ -57,7 +62,7 @@ public final class GpDisplay extends BlockEntityWithoutLevelRenderer {
         };
     }
     @SubscribeEvent static void clone(ClientPlayerNetworkEvent.Clone e){last=null;silence=0;}
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e){last=null;GpItem.display=()->{};FieldSearch.receiver=(s,c)->{};StationNet.receiver=(v,c)->{};StationNet.pageReceiver=(s,c)->{};StationNet.coreReceiver=(s,c)->{};FieldPage.reset();}
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e){last=null;GpItem.display=()->{};FieldSearch.receiver=(s,c)->{};StationNet.receiver=(v,c)->{};StationNet.gridReceiver=(s,c)->{};StationNet.pageReceiver=(s,c)->{};StationNet.coreReceiver=(s,c)->{};FieldPage.reset();}
     @SubscribeEvent static void tick(ClientTickEvent.Post e){
         var mc=Minecraft.getInstance();var p=mc.player;
         var held=p==null?ItemStack.EMPTY:FieldSearch.active(p);
@@ -96,7 +101,7 @@ public final class GpDisplay extends BlockEntityWithoutLevelRenderer {
         label(pose,out,(GpItem.muted(stack)?"!":"")+GpItem.charge(stack)*100/GpItem.MAX+"%",43,1,1,MINT);
         int target=GpItem.target(stack);
         if(target>=0){
-            var t=StationNet.tag(stack);var pos=net.minecraft.core.BlockPos.of(t.getLong("gpBase"));
+            var t=StationNet.tag(stack);var pos=net.minecraft.core.BlockPos.of(t.getLong(t.contains("gpWaypoint2",4)?"gpWaypoint2":"gpBase"));
             double dx=pos.getX()+Detail.targetX(target)-player.getX(),dz=pos.getZ()+Detail.targetZ(target)-player.getZ();
             int sector=Math.floorMod(Math.round(Math.atan2(-dx,dz)*4/Math.PI),8);
             label(pose,out,Math.round(Math.hypot(dx,dz))+"m",2,15,1.4f,GOLD);

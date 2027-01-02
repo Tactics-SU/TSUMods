@@ -54,6 +54,17 @@ final class StationMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player,int button){
         if(!(player instanceof ServerPlayer p)||station==null||p.containerMenu!=this||!stillValid(p)||lastAction==p.tickCount)return false;
         lastAction=p.tickCount;var scan=station.scan;station.fault=station.inspect();
+        if(station.survey!=null&&button!=3){
+            var a=station.survey;if(station.fault!=0)return false;
+            switch(button){
+                case 1 -> {if(a.run)return false;a.select((a.sector+1)%4,a.azimuth);}
+                case 2 -> {if(a.run){a.cancel();a.run=false;}else if(a.cursor<a.order.length){a.fast=p.isCreative();a.run=true;}}
+                case 4 -> {if(a.run)return false;a.select(a.sector,(a.azimuth+1)%8);}
+                case 5 -> {if(a.run)return false;station.toggleGrid();report.set(0,0);}
+                default -> {return false;}
+            }
+            station.setChanged();StationNet.send(p,station);return true;
+        }
         switch(button){
             case 1 -> {if(!scan.run)scan.select(scan.method,scan.detailed()?scan.sector:(scan.sector+1)%9);}
             case 2 -> {if(scan.run)scan.run=false;else if(station.fault==0&&scan.remaining>0)scan.start(p.isCreative());}

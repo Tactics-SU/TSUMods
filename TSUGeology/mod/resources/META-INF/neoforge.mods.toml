@@ -3,12 +3,12 @@ loaderVersion="[4,)"
 license="LicenseRef-MITNC-1.0"
 [[mods]]
 modId="tsugeology"
-version="0.22.0-alpha.2"
+version="0.24.0"
 displayName="TSUGeology"
 authors="TSU"
 description="Finite deposits in new chunks, field sampling and a pilot resource map for existing TSUGeology worlds."
 [modproperties.tsugeology]
-tsucreative=["geology:field_guide","geology:hammer","geology:gp1","geology:gs_frame","geology:gs_shaker","geology:gs_console","geology:gs_mag","geology:gs_em","geology:gs_gr","geology:gs_mast","geology:rb_well","geology:rb_foot","geology:rb_console","geology:rb_receiver","geology:rb_mast","geology:rb_drive","geology:rb_rod","geology:rb_case","geology:rb_bit","geology:rkk","geology:rk1","geology:rkk_wheel","geology:ek1","geology:rkk_bucket"]
+tsucreative=["geology:field_guide","geology:hammer","geology:gp1","geology:ms1","geology:ems1","geology:grs1","geology:ss1","geology:rb1","geology:rb_rod","geology:rb_case","geology:rb_bit","geology:rkk","geology:rk1","geology:rkk_wheel","geology:ek1","geology:rkk_bucket"]
 
 [[mixins]]
 config="tsugeology.mixins.json"
@@ -22,9 +22,4 @@ side="BOTH"
 modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
-side="BOTH"
-[[dependencies.tsugeology]]
-modId="tsumultiblocks"
-type="required"
-versionRange="[0.1.0,)"
 side="BOTH"

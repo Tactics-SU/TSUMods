@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tsugeology:gs_shaker"
+    },
+    {
+      "item": "tsugeology:gs_console"
+    },
+    {
+      "item": "tsugeology:gs_mast"
+    },
+    {
+      "item": "tsugeology:gs_mag"
+    },
+    {
+      "item": "tsugeology:gs_frame"
+    },
+    {
+      "item": "tsugeology:gs_frame"
+    },
+    {
+      "item": "tsugeology:gs_frame"
+    },
+    {
+      "item": "tsugeology:gs_frame"
+    }
+  ],
+  "result": {
+    "id": "tsugeology:ms1",
+    "count": 1
+  }
+}

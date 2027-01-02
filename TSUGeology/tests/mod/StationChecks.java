@@ -1,8 +1,6 @@
 package tsu.geology.mod;
 
 import java.util.*;
-import su.tactics.multiblocks.api.Blueprint;
-import su.tactics.multiblocks.api.Inspection;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.neoforged.bus.api.BusBuilder;
@@ -13,7 +11,7 @@ import static tsu.geology.mod.MapChecks.check;
 
 class StationChecks {
     static void run(WorldPlan plan)throws Exception {
-        ArchiveChecks.run();
+        ArchiveChecks.run();RunChecks.run();
         var shock=new Impact();
         check(Impact.gain(0)==1&&Impact.gain(16)==.5&&Impact.gain(32)==0&&Impact.gain(64)==0);
         check(Impact.lift(-1)==0&&Impact.lift(1)>.09&&Impact.lift(8)==0);
@@ -25,26 +23,11 @@ class StationChecks {
         shock.strike(90,.5);check(shock.amplitude(90)==.5&&shock.amplitude(89)==0);
         System.out.println("GS impulse: R32, recoil, overlap cap and decay PASS");
         // Geometry only, no Minecraft block registry in this JVM.
-        var layout=StationLayout.create(i->null);
-        var at=new BlockPos(-16,86,32);
-        check(layout.cells().size()==13&&layout.origin().equals(BlockPos.ZERO));
-        for(var cell:layout.cells()){
-            var p=layout.world(at,net.minecraft.core.Direction.SOUTH,cell).subtract(at);
-            if(p.getY()==-1){check(p.equals(BlockPos.ZERO.below())&&cell.kind()==Blueprint.Kind.SUPPORT);continue;}
-            check(cell.kind()==Blueprint.Kind.PART);
-            if(p.getX()!=0||p.getZ()!=0){
-                check(p.getY()==0&&Math.abs(p.getX())<=1&&Math.abs(p.getZ())<=1&&cell.option("frame")!=null);
-            }else check(cell.key().equals(List.of("shaker","console","sensor","mast").get(p.getY())));
-            if(p.getY()==2)check(cell.choices().stream().map(Blueprint.Option::role).toList().equals(List.of("MAG","EM","GR")));
-        }
-        for(int i=0;i<3;i++){
-            var r=new Inspection.Result(Inspection.Status.VALID,List.of(),Map.of(List.of("MAG","EM","GR").get(i),List.of(at.above(2))),List.of());
-            check(StationLayout.fault(r)==0&&StationLayout.method(r)==i);
-        }
-        for(var e:Map.of("floor",3,"frame_-1_1",4,"shaker",2,"sensor",6,"mast",5).entrySet()){
-            var issues=List.of(new Inspection.Issue(Inspection.Error.WRONG_PART,e.getKey(),at,null));
-            check(StationLayout.fault(new Inspection.Result(Inspection.Status.INVALID,issues,Map.of(),List.of()))==e.getValue());
-            check(StationLayout.fault(new Inspection.Result(Inspection.Status.UNLOADED,issues,Map.of(),List.of()))==1);
+        for(int i=0;i<4;i++){
+            var cells=StationLayout.offsets(i);check(cells.size()==11);
+            check(cells.get(BlockPos.ZERO.below())==1&&cells.get(BlockPos.ZERO.above(2))==6);
+            check(cells.get(BlockPos.ZERO.above())==(i==3?7:i+3));
+            check(cells.values().stream().filter(n->n==0).count()==8);
         }
         var props=new Properties();try(var in=StationChecks.class.getResourceAsStream("/profiles/playable/exploration.properties")){props.load(in);}
         var bus=BusBuilder.builder().build();var sink=new consumer.Receiver();bus.addListener(sink::pulse);

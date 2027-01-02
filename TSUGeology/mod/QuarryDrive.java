@@ -143,7 +143,7 @@ final class QuarryDrive implements IEnergyStorage {
             if(now%4==0)l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,s),p.getX()+.5,p.getY()+.8,p.getZ()+.5,4,.28,.2,.28,.05);
             if(now-pulse>=40){
                 pulse=now;l.playSound(null,p,SoundEvents.PISTON_CONTRACT,SoundSource.BLOCKS,.8f,.55f);
-                NeoForge.EVENT_BUS.post(new GroundPulse(l,p,now,.55));
+                NeoForge.EVENT_BUS.post(new GroundPulse(l,p,now,.55,GroundPulse.Kind.QUARRY));
             }
         }
         int result=advance(id);
