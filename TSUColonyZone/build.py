@@ -5,6 +5,7 @@ import hashlib
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess as sp
 import tempfile
 import tomllib
@@ -14,7 +15,8 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src/main/java'
 RES = ROOT / 'src/main/resources'
 MC_SHA = '7afee521fbe6787eda14647542e926210eb528a3da79b4729aca08507d92cc9e'
-WRENCH_SDK_SHA = '35718511a5689bcb04d4ddfe0198354f14e74e00a512a87e89e9bbfc11aab3e0'
+CREATIVE = ROOT.parent / 'TSUCreative'
+CREATIVE_SHA = 'bc1646a2c87717724cb8245d154b565dc92e6b5bfa951dd073f5054e0e393533'
 
 
 def digest(path):
@@ -53,11 +55,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('libraries','minecolonies','javac','scratch'):
         parser.add_argument(key, type=Path)
-    parser.add_argument('--wrench-sdk', type=Path, required=True, help='path to the pinned Wrench Pickup API v1 SDK (compile only)')
     a = parser.parse_args()
     libraries, minecolonies, javac, scratch = (p.resolve(strict=True) for p in (a.libraries,a.minecolonies,a.javac,a.scratch))
-    wrench_sdk = a.wrench_sdk.resolve(strict=True)
-    if digest(wrench_sdk) != WRENCH_SDK_SHA: parser.error(f'Wrench SDK byte mismatch: {wrench_sdk}')
+    creative = CREATIVE / 'build/tsucreative-0.1.0.jar'
+    if digest(creative) != CREATIVE_SHA: parser.error(f'TSUCreative byte mismatch: {creative}')
     cp = []
     for line in (ROOT / 'build-deps.sha256').read_text(encoding='ascii').splitlines():
         sha, name = line.split('  ',1)
@@ -65,7 +66,7 @@ def main():
         if digest(jar) != sha: parser.error(f'dependency mismatch: {jar}')
         cp.append(jar)
     if digest(minecolonies) != MC_SHA: parser.error(f'MineColonies byte mismatch: {minecolonies}')
-    cp.extend((minecolonies, wrench_sdk))
+    cp.append(minecolonies)
     mod, = tomllib.loads((RES/'META-INF/neoforge.mods.toml').read_text(encoding='utf-8'))['mods']
     if mod['modId']!='tsucolonyzone' or not re.fullmatch(r'\d+\.\d+\.\d+(?:-[a-z0-9][a-z0-9.-]*)?',mod['version']):
         parser.error('unexpected mod identity')
@@ -73,6 +74,7 @@ def main():
     if target.exists() or target.is_symlink(): parser.error(f'won’t overwrite {target}')
     work = Path(tempfile.mkdtemp(prefix='build-',dir=scratch))
     classes, compiler = compile_sources(javac, work, cp, SRC.rglob('*.java'))
+    runpy.run_path(str(CREATIVE / 'jarjar.py'))['embed'](classes, creative)
     entries = {'LICENSE': ROOT / 'LICENSE'}
     for folder in (classes, RES):
         for file in folder.rglob('*'):

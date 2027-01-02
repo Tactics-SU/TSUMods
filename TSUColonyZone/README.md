@@ -1,4 +1,4 @@
-# TSU Colony Zone 0.2.2
+# TSU Colony Zone 0.3.0
 
 MineColonies pathfinding exclusion zones. Minecraft 1.21.1, NeoForge `[21.1.249,21.2)`, Java 25. Install the same mod and MineColonies on **both sides**. Author: DK · [MIT](LICENSE) · [Changelog](CHANGELOG.md).
 
@@ -7,14 +7,13 @@ MineColonies pathfinding exclusion zones. Minecraft 1.21.1, NeoForge `[21.1.249,
 Use Linux or WSL, JDK 25 on PATH, Python 3.11+ and a full TSUMods checkout. Set LIBS to the libraries directory of [Prism Launcher](https://prismlauncher.org/) after installing NeoForge **21.1.262** for Minecraft 1.21.1. Set MC to the full path of [minecolonies-1.1.1420-1.21.1.jar](https://www.curseforge.com/minecraft/mc-mods/minecolonies/files). From this directory:
 
 ```sh
-python3 -B ../TSUUniversalWrench/build_sdk.py "$LIBS"
-sdk=../TSUUniversalWrench/build/tsuwrench-pickup-api-v1-0.5.1-plain-drop-local.jar
+python3 -B ../TSUCreative/build.py "$LIBS"
 out=$(mktemp -d)
-python3 -B build.py "$LIBS" "$MC" "$JAVA_HOME/bin/javac" "$out" --wrench-sdk "$sdk"
-python3 -B test.py "$LIBS" "$MC" "$sdk" "$out/tsucolonyzone-0.2.2.jar"
+python3 -B build.py "$LIBS" "$MC" "$JAVA_HOME/bin/javac" "$out"
+python3 -B test.py "$LIBS" "$MC" "$out/tsucolonyzone-0.3.0.jar"
 ```
 
-Set JAVA_HOME to the JDK 25 installation. Expect a new JAR, a route reset check and two dependency checks. [Compile pins](build-deps.sha256) are not runtime requirements. The [SDK](../TSUUniversalWrench/README.md#build-sdk) is for compilation and tests only; never put it in mods. Recheck Mixins after changing MineColonies.
+Set JAVA_HOME to the JDK 25 installation. Expect a new JAR, route reset and dependency checks. [Compile pins](build-deps.sha256) are not runtime requirements. [TSUCreative 0.1.0](../TSUCreative/README.md) is embedded under its [own license](../TSUCreative/LICENSE); do not install it separately. No Wrench SDK required. Recheck Mixins after changing MineColonies.
 
 ## Как пользоваться
 
@@ -32,4 +31,4 @@ Set JAVA_HOME to the JDK 25 installation. Expect a new JAR, a route reset check 
 
 В игровом POC житель по уже применённому пути пересёк поставленную после расчёта зону. Мод не отменяет команды `/tp`, отзыв/перемещение NPC сторонними механизмами, толчки или физику мира и не меняет навигацию игрока, ванильных мобов и рейдеров. Это ограничение маршрутов, не непроницаемая область. Совместимость с заменами планировщика и нагрузка на очень большом числе зон не подтверждены.
 
-В игре Wrench опционален. Без совместимого API v1 слушатель табличек не подключается. Маркер объявлен в теге `tsuwrench:pickup_simple`. Протокол 3 несовместим с 0.1.0.
+Маркер и табличка доступны на вкладке Tactics SU. Wrench опционален. Для снятия обеих форм таблички ключом нужен Wrench со штатным демонтажем этих блоков (реализован в прототипе 0.6.0). На 0.5.4 останется только маркер через `tsuwrench:pickup_simple`; таблички можно ломать обычным способом. Протокол 3 несовместим с 0.1.0.

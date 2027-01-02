@@ -20,7 +20,6 @@
   "screen.tsucolonyzone.invalid_du": "Down + Up must be at least 0.",
   "screen.tsucolonyzone.pending": "Waiting for the server…",
   "screen.tsucolonyzone.rejected": "The server did not apply these offsets. Try again.",
-  "itemGroup.tsucolonyzone.zones": "TSU Colony Zone",
   "message.tsucolonyzone.denied": "Only the colony owner or a server operator can edit this zone.",
   "message.tsucolonyzone.reset_no_colony": "This block is outside a colony. No routes were reset.",
   "message.tsucolonyzone.reset_cooldown": "Please wait a moment before resetting routes again.",

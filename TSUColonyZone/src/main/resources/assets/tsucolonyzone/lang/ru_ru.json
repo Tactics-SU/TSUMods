@@ -20,7 +20,6 @@
   "screen.tsucolonyzone.invalid_du": "Сумма «Вниз + Вверх» должна быть не меньше 0.",
   "screen.tsucolonyzone.pending": "Ожидание ответа сервера…",
   "screen.tsucolonyzone.rejected": "Сервер не применил отступы. Попробуйте ещё раз.",
-  "itemGroup.tsucolonyzone.zones": "TSU Colony Zone",
   "message.tsucolonyzone.denied": "Только владелец колонии или оператор сервера может изменять эту зону.",
   "message.tsucolonyzone.reset_no_colony": "Блок вне колонии. Маршруты не сброшены.",
   "message.tsucolonyzone.reset_cooldown": "Подождите немного, прежде чем снова сбрасывать маршруты.",

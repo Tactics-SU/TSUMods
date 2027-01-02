@@ -4,10 +4,13 @@ license="MIT"
 
 [[mods]]
 modId="tsucolonyzone"
-version="0.2.2"
+version="0.3.0"
 displayName="TSU Colony Zone"
 authors="DK"
 description='''Zone markers and signs for MineColonies pathfinding.'''
+
+[modproperties.tsucolonyzone]
+tsucreative=["other:marker", "other:sign"]
 
 [[mixins]]
 config="tsucolonyzone.mixins.json"

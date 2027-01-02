@@ -1,22 +1,18 @@
 package su.tactics.tsucolonyzone;
 
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(TSUColonyZone.ID)
@@ -24,7 +20,6 @@ public final class TSUColonyZone {
     public static final String ID = "tsucolonyzone";
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     private static final DeferredBlock<MarkerBlock> MARKER = BLOCKS.register("marker",
         () -> new MarkerBlock(BlockBehaviour.Properties.of().strength(2).pushReaction(PushReaction.BLOCK), false));
@@ -32,25 +27,17 @@ public final class TSUColonyZone {
         () -> new ZoneSignBlock.Standing(signProperties()));
     private static final DeferredBlock<ZoneSignBlock.Wall> WALL_SIGN = BLOCKS.register("wall_sign",
         () -> new ZoneSignBlock.Wall(signProperties()));
-    private static final DeferredItem<BlockItem> MARKER_ITEM = ITEMS.register("marker", () -> new ZoneItem(MARKER.get()));
-    private static final DeferredItem<BlockItem> SIGN_ITEM = ITEMS.register("sign",
-        () -> new ZoneSignItem(SIGN.get(), WALL_SIGN.get()));
 
     private static BlockBehaviour.Properties signProperties() {
         return BlockBehaviour.Properties.of().strength(1).noCollission().pushReaction(PushReaction.BLOCK);
     }
 
     public TSUColonyZone(IEventBus modBus) {
-        TABS.register("zones", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.tsucolonyzone.zones"))
-            .icon(() -> MARKER_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> { output.accept(MARKER_ITEM.get()); output.accept(SIGN_ITEM.get()); })
-            .build());
+        ITEMS.register("marker", () -> new ZoneItem(MARKER.get()));
+        ITEMS.register("sign", () -> new ZoneSignItem(SIGN.get(), WALL_SIGN.get()));
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
-        TABS.register(modBus);
         modBus.addListener(ZoneNet::register);
-        WrenchCompat.installIfSupported(modBus);
         NeoForge.EVENT_BUS.addListener(ServerZones::onTick);
         NeoForge.EVENT_BUS.addListener(ServerZones::onLogin);
         NeoForge.EVENT_BUS.addListener(ServerZones::onDimension);
